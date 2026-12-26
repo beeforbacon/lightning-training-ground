@@ -1,0 +1,30 @@
+# Credentials and machine-local configuration
+.env
+.env.*
+!.env.example
+*.macaroon
+*.pem
+*.key
+tls.cert
+secrets/
+config/local*
+# Node state, wallets, evidence and logs
+.local/
+.lab/
+data/
+volumes/
+logs/
+exports/
+*.log
+*.db
+*.sqlite*
+# Build and runtime outputs
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+dist/
+build/
+coverage/
+.DS_Store

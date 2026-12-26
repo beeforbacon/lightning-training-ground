@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "platform": "linux-x86_64",
+  "network": "regtest",
+  "runtime": "project-local-native-processes",
+  "python_minimum": "3.12",
+  "bitcoin": {
+    "version": "31.3",
+    "archive": "bitcoin-31.3-x86_64-linux-gnu.tar.gz",
+    "url": "https://bitcoincore.org/bin/bitcoin-core-31.3/bitcoin-31.3-x86_64-linux-gnu.tar.gz",
+    "sha256": "864a06a5106e437a1b87b3c048cd7f14ee6140555262aae9d0e9e3b7bea87568",
+    "checksum_file": "bitcoin-SHA256SUMS",
+    "checksum_url": "https://bitcoincore.org/bin/bitcoin-core-31.3/SHA256SUMS",
+    "signature_file": "bitcoin-SHA256SUMS.asc",
+    "signature_url": "https://bitcoincore.org/bin/bitcoin-core-31.3/SHA256SUMS.asc",
+    "keys": [
+      {
+        "file": "fanquake.gpg",
+        "url": "https://raw.githubusercontent.com/bitcoin-core/guix.sigs/main/builder-keys/fanquake.gpg",
+        "fingerprint": "E777299FC265DD04793070EB944D35F9AC3DB76A"
+      },
+      {
+        "file": "achow101.gpg",
+        "url": "https://raw.githubusercontent.com/bitcoin-core/guix.sigs/main/builder-keys/achow101.gpg",
+        "fingerprint": "152812300785C96444D3334D17565732E08E5E41"
+      }
+    ],
+    "members": {
+      "bitcoind": "bitcoin-31.3/bin/bitcoind",
+      "bitcoin-cli": "bitcoin-31.3/bin/bitcoin-cli"
+    }
+  },
+  "lnd": {
+    "version": "0.22.0-beta",
+    "archive": "lnd-linux-amd64-v0.22.0-beta.tar.gz",
+    "url": "https://github.com/lightningnetwork/lnd/releases/download/v0.22.0-beta/lnd-linux-amd64-v0.22.0-beta.tar.gz",
+    "sha256": "dceb30aa6275a162d7940035bb9de40a57dafacd68584d2f426550059ebe84ed",
+    "checksum_file": "manifest-v0.22.0-beta.txt",
+    "checksum_url": "https://github.com/lightningnetwork/lnd/releases/download/v0.22.0-beta/manifest-v0.22.0-beta.txt",
+    "signature_file": "manifest-roasbeef-v0.22.0-beta.sig",
+    "signature_url": "https://github.com/lightningnetwork/lnd/releases/download/v0.22.0-beta/manifest-roasbeef-v0.22.0-beta.sig",
+    "keys": [
+      {
+        "file": "roasbeef.asc",
+        "url": "https://raw.githubusercontent.com/lightningnetwork/lnd/b3aca33426062d6d1c61aba51b71ab7d243f5a0f/scripts/keys/roasbeef.asc",
+        "fingerprint": "A5B61896952D9FDA83BC054CDC42612E89237182"
+      }
+    ],
+    "members": {
+      "lnd": "lnd-linux-amd64-v0.22.0-beta/lnd",
+      "lncli": "lnd-linux-amd64-v0.22.0-beta/lncli"
+    }
+  },
+  "baseline": "standalone-lnd"
+}

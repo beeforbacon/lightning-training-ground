@@ -1,0 +1,59 @@
+{
+  "scope": "Project rename verification: moved checkout, pinned tools, new node aliases and authenticated RPC, baseline payment and cleanup",
+  "checked_at_utc": "2026-10-23T00:42:33.016713+00:00",
+  "outcome": "passed",
+  "node_aliases": {
+    "alice": "training-ground-alice",
+    "router": "training-ground-router",
+    "bob": "training-ground-bob"
+  },
+  "checks": {
+    "owned_regtest_directory": true,
+    "bitcoin_regtest": true,
+    "bitcoin_has_no_peers": true,
+    "alice_regtest": true,
+    "alice_authenticated_rpc": true,
+    "alice_unauthenticated_rpc_rejected": true,
+    "alice_tls_and_macaroon_generated": true,
+    "alice_no_peers_or_channels": true,
+    "router_regtest": true,
+    "router_authenticated_rpc": true,
+    "router_unauthenticated_rpc_rejected": true,
+    "router_tls_and_macaroon_generated": true,
+    "router_no_peers_or_channels": true,
+    "bob_regtest": true,
+    "bob_authenticated_rpc": true,
+    "bob_unauthenticated_rpc_rejected": true,
+    "bob_tls_and_macaroon_generated": true,
+    "bob_no_peers_or_channels": true,
+    "local_listeners": true,
+    "owned_processes_stopped": true,
+    "clean_exit_codes": true,
+    "listeners_released": true,
+    "run_data_removed": true
+  },
+  "shutdown": {
+    "bob": 0,
+    "router": 0,
+    "alice": 0,
+    "bitcoin": 0
+  },
+  "versions": {
+    "bitcoin": "/Satoshi:31.1.0/",
+    "alice": "0.21.4-beta commit=v0.21.4-beta",
+    "router": "0.21.4-beta commit=v0.21.4-beta",
+    "bob": "0.21.4-beta commit=v0.21.4-beta"
+  },
+  "payment": {
+    "sender_status": "SUCCEEDED",
+    "receiver_state": "SETTLED",
+    "amount_sat": 10000,
+    "route": [
+      "alice",
+      "router",
+      "bob"
+    ],
+    "sender_history_verified": true
+  },
+  "historical_recordings": "Unmodified; previous verification results remain historical"
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "network": "regtest",
+  "observer_id": "node_0",
+  "captured_at_utc": "2026-10-20T01:04:52.611394+00:00",
+  "payment_history_limit": 20,
+  "evidence": {
+    "node": {
+      "state": "present",
+      "at_utc": "2026-10-20T01:04:52.556009+00:00",
+      "value": {
+        "id": "node_0",
+        "version": "0.21.4-beta",
+        "synced_to_chain": true
+      }
+    },
+    "peers": {
+      "state": "permission_denied",
+      "at_utc": "2026-10-20T01:04:52.574080+00:00",
+      "value": null
+    },
+    "channels": {
+      "state": "permission_denied",
+      "at_utc": "2026-10-20T01:04:52.592506+00:00",
+      "value": null
+    },
+    "payment": {
+      "state": "permission_denied",
+      "at_utc": "2026-10-20T01:04:52.611373+00:00",
+      "value": null
+    },
+    "request": {
+      "state": "not_collected",
+      "at_utc": null,
+      "value": null
+    },
+    "submission": {
+      "state": "not_collected",
+      "at_utc": null,
+      "value": null
+    },
+    "candidate_route": {
+      "state": "not_collected",
+      "at_utc": null,
+      "value": null
+    },
+    "invoice": {
+      "state": "not_collected",
+      "at_utc": null,
+      "value": null
+    }
+  }
+}

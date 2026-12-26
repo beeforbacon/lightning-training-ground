@@ -1,0 +1,434 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-10-22T17:46:51.311313+00:00",
+  "scope": "All eight connection states on actual disposable LND nodes via HTTP",
+  "outcome": "passed",
+  "snapshots": {
+    "110": {
+      "schema_version": 1,
+      "network": "regtest",
+      "observed_at_utc": "2026-10-22T17:47:10.704096+00:00",
+      "key": "110",
+      "peers": {
+        "alice": [
+          "router"
+        ],
+        "router": [
+          "alice",
+          "bob"
+        ],
+        "bob": [
+          "router"
+        ]
+      },
+      "links": [
+        {
+          "id": "alice-router",
+          "left": "alice",
+          "right": "router",
+          "connected": true,
+          "channel_count": 1,
+          "active": true,
+          "capacity_sat": 1000000
+        },
+        {
+          "id": "router-bob",
+          "left": "router",
+          "right": "bob",
+          "connected": true,
+          "channel_count": 1,
+          "active": true,
+          "capacity_sat": 1000000
+        },
+        {
+          "id": "alice-bob",
+          "left": "alice",
+          "right": "bob",
+          "connected": false,
+          "channel_count": 0,
+          "active": false,
+          "capacity_sat": 0
+        }
+      ],
+      "source": "Sequential ListPeers and ListChannels on all three owned LND nodes",
+      "unchanged_channels_and_balances": true
+    },
+    "111": {
+      "schema_version": 1,
+      "network": "regtest",
+      "observed_at_utc": "2026-10-22T17:47:07.329200+00:00",
+      "key": "111",
+      "peers": {
+        "alice": [
+          "bob",
+          "router"
+        ],
+        "router": [
+          "alice",
+          "bob"
+        ],
+        "bob": [
+          "alice",
+          "router"
+        ]
+      },
+      "links": [
+        {
+          "id": "alice-router",
+          "left": "alice",
+          "right": "router",
+          "connected": true,
+          "channel_count": 1,
+          "active": true,
+          "capacity_sat": 1000000
+        },
+        {
+          "id": "router-bob",
+          "left": "router",
+          "right": "bob",
+          "connected": true,
+          "channel_count": 1,
+          "active": true,
+          "capacity_sat": 1000000
+        },
+        {
+          "id": "alice-bob",
+          "left": "alice",
+          "right": "bob",
+          "connected": true,
+          "channel_count": 0,
+          "active": false,
+          "capacity_sat": 0
+        }
+      ],
+      "source": "Sequential ListPeers and ListChannels on all three owned LND nodes",
+      "unchanged_channels_and_balances": true
+    },
+    "101": {
+      "schema_version": 1,
+      "network": "regtest",
+      "observed_at_utc": "2026-10-22T17:47:08.002893+00:00",
+      "key": "101",
+      "peers": {
+        "alice": [
+          "bob",
+          "router"
+        ],
+        "router": [
+          "alice"
+        ],
+        "bob": [
+          "alice"
+        ]
+      },
+      "links": [
+        {
+          "id": "alice-router",
+          "left": "alice",
+          "right": "router",
+          "connected": true,
+          "channel_count": 1,
+          "active": true,
+          "capacity_sat": 1000000
+        },
+        {
+          "id": "router-bob",
+          "left": "router",
+          "right": "bob",
+          "connected": false,
+          "channel_count": 1,
+          "active": false,
+          "capacity_sat": 1000000
+        },
+        {
+          "id": "alice-bob",
+          "left": "alice",
+          "right": "bob",
+          "connected": true,
+          "channel_count": 0,
+          "active": false,
+          "capacity_sat": 0
+        }
+      ],
+      "source": "Sequential ListPeers and ListChannels on all three owned LND nodes",
+      "unchanged_channels_and_balances": true
+    },
+    "100": {
+      "schema_version": 1,
+      "network": "regtest",
+      "observed_at_utc": "2026-10-22T17:47:08.597621+00:00",
+      "key": "100",
+      "peers": {
+        "alice": [
+          "router"
+        ],
+        "router": [
+          "alice"
+        ],
+        "bob": []
+      },
+      "links": [
+        {
+          "id": "alice-router",
+          "left": "alice",
+          "right": "router",
+          "connected": true,
+          "channel_count": 1,
+          "active": true,
+          "capacity_sat": 1000000
+        },
+        {
+          "id": "router-bob",
+          "left": "router",
+          "right": "bob",
+          "connected": false,
+          "channel_count": 1,
+          "active": false,
+          "capacity_sat": 1000000
+        },
+        {
+          "id": "alice-bob",
+          "left": "alice",
+          "right": "bob",
+          "connected": false,
+          "channel_count": 0,
+          "active": false,
+          "capacity_sat": 0
+        }
+      ],
+      "source": "Sequential ListPeers and ListChannels on all three owned LND nodes",
+      "unchanged_channels_and_balances": true
+    },
+    "000": {
+      "schema_version": 1,
+      "network": "regtest",
+      "observed_at_utc": "2026-10-22T17:47:09.211977+00:00",
+      "key": "000",
+      "peers": {
+        "alice": [],
+        "router": [],
+        "bob": []
+      },
+      "links": [
+        {
+          "id": "alice-router",
+          "left": "alice",
+          "right": "router",
+          "connected": false,
+          "channel_count": 1,
+          "active": false,
+          "capacity_sat": 1000000
+        },
+        {
+          "id": "router-bob",
+          "left": "router",
+          "right": "bob",
+          "connected": false,
+          "channel_count": 1,
+          "active": false,
+          "capacity_sat": 1000000
+        },
+        {
+          "id": "alice-bob",
+          "left": "alice",
+          "right": "bob",
+          "connected": false,
+          "channel_count": 0,
+          "active": false,
+          "capacity_sat": 0
+        }
+      ],
+      "source": "Sequential ListPeers and ListChannels on all three owned LND nodes",
+      "unchanged_channels_and_balances": true
+    },
+    "001": {
+      "schema_version": 1,
+      "network": "regtest",
+      "observed_at_utc": "2026-10-22T17:47:09.486778+00:00",
+      "key": "001",
+      "peers": {
+        "alice": [
+          "bob"
+        ],
+        "router": [],
+        "bob": [
+          "alice"
+        ]
+      },
+      "links": [
+        {
+          "id": "alice-router",
+          "left": "alice",
+          "right": "router",
+          "connected": false,
+          "channel_count": 1,
+          "active": false,
+          "capacity_sat": 1000000
+        },
+        {
+          "id": "router-bob",
+          "left": "router",
+          "right": "bob",
+          "connected": false,
+          "channel_count": 1,
+          "active": false,
+          "capacity_sat": 1000000
+        },
+        {
+          "id": "alice-bob",
+          "left": "alice",
+          "right": "bob",
+          "connected": true,
+          "channel_count": 0,
+          "active": false,
+          "capacity_sat": 0
+        }
+      ],
+      "source": "Sequential ListPeers and ListChannels on all three owned LND nodes",
+      "unchanged_channels_and_balances": true
+    },
+    "011": {
+      "schema_version": 1,
+      "network": "regtest",
+      "observed_at_utc": "2026-10-22T17:47:09.778684+00:00",
+      "key": "011",
+      "peers": {
+        "alice": [
+          "bob"
+        ],
+        "router": [
+          "bob"
+        ],
+        "bob": [
+          "alice",
+          "router"
+        ]
+      },
+      "links": [
+        {
+          "id": "alice-router",
+          "left": "alice",
+          "right": "router",
+          "connected": false,
+          "channel_count": 1,
+          "active": false,
+          "capacity_sat": 1000000
+        },
+        {
+          "id": "router-bob",
+          "left": "router",
+          "right": "bob",
+          "connected": true,
+          "channel_count": 1,
+          "active": true,
+          "capacity_sat": 1000000
+        },
+        {
+          "id": "alice-bob",
+          "left": "alice",
+          "right": "bob",
+          "connected": true,
+          "channel_count": 0,
+          "active": false,
+          "capacity_sat": 0
+        }
+      ],
+      "source": "Sequential ListPeers and ListChannels on all three owned LND nodes",
+      "unchanged_channels_and_balances": true
+    },
+    "010": {
+      "schema_version": 1,
+      "network": "regtest",
+      "observed_at_utc": "2026-10-22T17:47:10.447909+00:00",
+      "key": "010",
+      "peers": {
+        "alice": [],
+        "router": [
+          "bob"
+        ],
+        "bob": [
+          "router"
+        ]
+      },
+      "links": [
+        {
+          "id": "alice-router",
+          "left": "alice",
+          "right": "router",
+          "connected": false,
+          "channel_count": 1,
+          "active": false,
+          "capacity_sat": 1000000
+        },
+        {
+          "id": "router-bob",
+          "left": "router",
+          "right": "bob",
+          "connected": true,
+          "channel_count": 1,
+          "active": true,
+          "capacity_sat": 1000000
+        },
+        {
+          "id": "alice-bob",
+          "left": "alice",
+          "right": "bob",
+          "connected": false,
+          "channel_count": 0,
+          "active": false,
+          "capacity_sat": 0
+        }
+      ],
+      "source": "Sequential ListPeers and ListChannels on all three owned LND nodes",
+      "unchanged_channels_and_balances": true
+    }
+  },
+  "assertions": {
+    "all_eight_actual_states": true,
+    "unchanged_channel_identity_capacity_balances": true,
+    "both_endpoint_agreement": true,
+    "same_request_does_not_repeat": true,
+    "stale_request_rejected": true,
+    "cross_activity_start_blocked": true,
+    "read_only_recovery": true,
+    "restore_initial_topology": true,
+    "explicit_reinspection": true,
+    "owned_lifecycle_cleanup": true
+  },
+  "versions": {
+    "bitcoin": "/Satoshi:31.1.0/",
+    "lnd": "0.21.4-beta commit=v0.21.4-beta"
+  },
+  "run_id": "check-huj91dt_",
+  "checks": {
+    "owned_regtest_directory": true,
+    "bitcoin_regtest": true,
+    "bitcoin_has_no_peers": true,
+    "alice_regtest": true,
+    "alice_authenticated_rpc": true,
+    "alice_unauthenticated_rpc_rejected": true,
+    "alice_tls_and_macaroon_generated": true,
+    "alice_no_peers_or_channels": true,
+    "router_regtest": true,
+    "router_authenticated_rpc": true,
+    "router_unauthenticated_rpc_rejected": true,
+    "router_tls_and_macaroon_generated": true,
+    "router_no_peers_or_channels": true,
+    "bob_regtest": true,
+    "bob_authenticated_rpc": true,
+    "bob_unauthenticated_rpc_rejected": true,
+    "bob_tls_and_macaroon_generated": true,
+    "bob_no_peers_or_channels": true,
+    "local_listeners": true,
+    "owned_processes_stopped": true,
+    "clean_exit_codes": true,
+    "listeners_released": true,
+    "run_data_removed": true
+  },
+  "timings_seconds": {
+    "startup": 6.936,
+    "exercise_and_listener_check": 13.879,
+    "teardown": 0.462,
+    "total": 21.277
+  }
+}

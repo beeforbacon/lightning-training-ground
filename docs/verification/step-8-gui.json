@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "checked_at_utc": "2026-10-22T16:21:02.019947+00:00",
+  "outcome": "passed",
+  "scope": "isolated regtest failure exercise",
+  "checks": {
+    "owned_regtest_directory": true,
+    "bitcoin_regtest": true,
+    "bitcoin_has_no_peers": true,
+    "alice_regtest": true,
+    "alice_authenticated_rpc": true,
+    "alice_unauthenticated_rpc_rejected": true,
+    "alice_tls_and_macaroon_generated": true,
+    "alice_no_peers_or_channels": true,
+    "router_regtest": true,
+    "router_authenticated_rpc": true,
+    "router_unauthenticated_rpc_rejected": true,
+    "router_tls_and_macaroon_generated": true,
+    "router_no_peers_or_channels": true,
+    "bob_regtest": true,
+    "bob_authenticated_rpc": true,
+    "bob_unauthenticated_rpc_rejected": true,
+    "bob_tls_and_macaroon_generated": true,
+    "bob_no_peers_or_channels": true,
+    "local_listeners": true,
+    "owned_processes_stopped": true,
+    "clean_exit_codes": true,
+    "listeners_released": true,
+    "run_data_removed": true
+  },
+  "versions": {
+    "bitcoin": "/Satoshi:31.1.0/",
+    "alice": "0.21.4-beta commit=v0.21.4-beta",
+    "router": "0.21.4-beta commit=v0.21.4-beta",
+    "bob": "0.21.4-beta commit=v0.21.4-beta"
+  },
+  "shutdown": {
+    "bob": 0,
+    "router": 0,
+    "alice": 0,
+    "bitcoin": 0
+  },
+  "scenario_id": "expired-invoice",
+  "run_id": "check-zzxvkvab",
+  "timings_seconds": {
+    "startup": 6.926,
+    "exercise_and_listener_check": 125.824,
+    "teardown": 0.475,
+    "total": 133.224
+  },
+  "validation_note": "Actual browser-controlled expiry lifecycle, including refresh at baseline. Timings include human interaction. Private scenario payload omitted."
+}

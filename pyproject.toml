@@ -1,0 +1,21 @@
+# Development tooling only. The project has no runtime dependencies beyond
+# Python 3 and a browser; nothing here is installed or imported at runtime.
+# Run: uvx ruff@0.17.8 format . && uvx ruff@0.17.8 check .   (see docs/PROCESS.md)
+
+[tool.ruff]
+line-length = 100
+# Oldest supported Python (docs/SETUP.md says 3.12+); the verified environment is 3.14.9.
+target-version = "py312"
+extend-exclude = [".local", ".lab", "dist"]
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "SIM", "I"]
+# The formatter owns line length; it leaves long string literals intact on purpose.
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests put scripts/ on sys.path before importing project modules.
+"tests/*" = ["E402"]

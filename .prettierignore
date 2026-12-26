@@ -1,0 +1,8 @@
+# Evidence and recordings are byte-exact; never reformat them.
+docs/verification/
+web/recordings/
+fixtures/
+versions.json
+.local/
+.lab/
+dist/

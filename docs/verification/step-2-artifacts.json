@@ -1,0 +1,28 @@
+{
+  "artifacts": {
+    "bitcoin": {
+      "version": "31.1",
+      "archive_sha256": "b80d9c3e04da78fb6f0569685673418cf686fadba9042d926d13fb87ff503f9e",
+      "valid_primary_signers": [
+        "152812300785C96444D3334D17565732E08E5E41",
+        "E777299FC265DD04793070EB944D35F9AC3DB76A"
+      ],
+      "binaries": {
+        "bitcoind": "986e63b3c8770f08d0059820ad3dd085d1ab9e1bea23946c243f858a06888a08",
+        "bitcoin-cli": "4e3a0fde23ec768a61cdd193602be937b29b6e8f21bcb614af87a2786bf86034"
+      }
+    },
+    "lnd": {
+      "version": "0.21.4-beta",
+      "archive_sha256": "beffe4949a5e46410d90c0e6d020a1b685468440b0004fc4d59740a6291178fb",
+      "valid_primary_signers": [
+        "A5B61896952D9FDA83BC054CDC42612E89237182"
+      ],
+      "binaries": {
+        "lnd": "f19efdbde7cbd449d8b3e67bf3e69d0fdc7e6fabed7bed7599829d201c5aa1e8",
+        "lncli": "7d53b3ab15b7f080c9698a668db7e3169438b9857301ecca5ed9137b3635ec1f"
+      }
+    }
+  },
+  "trust_bootstrap": "Pinned fingerprints from official upstream HTTPS repositories; no external web-of-trust certification."
+}

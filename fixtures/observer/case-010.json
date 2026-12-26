@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "network": "regtest",
+  "observer_id": "node_0",
+  "captured_at_utc": "2026-10-21T00:59:26.635160+00:00",
+  "payment_history_limit": 20,
+  "evidence": {
+    "node": {
+      "state": "present",
+      "at_utc": "2026-10-20T00:59:26.556342+00:00",
+      "value": {
+        "id": "node_0",
+        "version": "0.21.4-beta",
+        "synced_to_chain": true
+      }
+    },
+    "peers": {
+      "state": "present",
+      "at_utc": "2026-10-20T00:59:26.575809+00:00",
+      "value": [
+        "node_1"
+      ]
+    },
+    "channels": {
+      "state": "present",
+      "at_utc": "2026-10-20T00:59:26.594506+00:00",
+      "value": [
+        {
+          "id": "channel_0",
+          "peer_id": "node_1",
+          "active": true,
+          "capacity_sat": 1000000,
+          "local_balance_sat": 16528,
+          "local_reserve_sat": 10000,
+          "pending_htlc_count": 0,
+          "unsettled_balance_sat": 0
+        }
+      ]
+    },
+    "payment": {
+      "state": "present",
+      "at_utc": "2026-10-20T00:59:26.614635+00:00",
+      "value": {
+        "status": "FAILED",
+        "amount_msat": 10000000,
+        "fee_msat": 0,
+        "failure_reason": "FAILURE_REASON_INSUFFICIENT_BALANCE",
+        "created_unix": 1792457966,
+        "attempts": []
+      }
+    },
+    "invoice": {
+      "state": "present",
+      "at_utc": "2026-10-20T00:59:26.635135+00:00",
+      "value": {
+        "amount_msat": 10000000,
+        "created_unix": 1792457966,
+        "expiry_seconds": 600,
+        "destination_id": "node_2"
+      }
+    },
+    "request": {
+      "state": "present",
+      "at_utc": "2026-10-20T00:59:26.635156+00:00",
+      "value": {
+        "fee_limit_msat": 100000,
+        "max_parts": 1,
+        "timeout_seconds": 10,
+        "started_at_utc": "2026-10-20T00:59:26.348770+00:00",
+        "finished_at_utc": "2026-10-20T00:59:26.374420+00:00"
+      }
+    },
+    "submission": {
+      "state": "not_collected",
+      "at_utc": null,
+      "value": null
+    },
+    "candidate_route": {
+      "state": "not_collected",
+      "at_utc": null,
+      "value": null
+    }
+  }
+}

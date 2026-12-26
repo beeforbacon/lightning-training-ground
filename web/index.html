@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Investigate Lightning payment failures in a controlled regtest sandbox."
+    />
+    <title>Failure Lab · Lightning Training Ground</title>
+    <link rel="stylesheet" href="shared/tokens.css" /><link
+      rel="stylesheet"
+      href="style.css"
+    /><script src="shared/dom.js" defer></script
+    ><script src="shared/api.js" defer></script
+    ><script src="shared/format.js" defer></script
+    ><script src="app.js" defer></script>
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="welcome.html" aria-label="Lightning Training Ground home"
+        ><span class="brand-icon">ϟ</span
+        ><span>LIGHTNING<span class="brand-second">TRAINING GROUND</span></span></a
+      >
+      <div class="side-label">WORKSPACE</div>
+      <a class="scenario-nav foundation-link" href="basics.html"
+        ><strong>← Lightning basics</strong><small>Concepts before you start</small></a
+      >
+      <a class="scenario-nav foundation-link" href="foundations.html"
+        ><strong>← Network foundations</strong><small>Nodes, peers &amp; channels</small></a
+      >
+      <div class="side-current"
+        ><span>◈</span> Failure sandbox <span class="active-dot"></span
+      ></div>
+      <div class="side-label scenarios-label">SCENARIOS <span>03 / 03</span></div>
+      <nav id="scenario-buttons" aria-label="Lab scenarios">
+        <button class="scenario-nav selected" data-scenario="outbound-liquidity" aria-pressed="true"
+          ><span>01</span><strong>Outbound liquidity</strong
+          ><small>Channel balance and reserve</small></button
+        >
+        <button class="scenario-nav" data-scenario="disconnected-peer" aria-pressed="false"
+          ><span>02</span><strong>Disconnected peer</strong
+          ><small>Balance and connectivity</small></button
+        >
+        <button class="scenario-nav" data-scenario="expired-invoice" aria-pressed="false"
+          ><span>03</span><strong>Expired invoice</strong
+          ><small>Invoice validity and time</small></button
+        >
+      </nav>
+      <div class="side-bottom"
+        ><span class="outline-dot"></span> ISOLATED REGTEST<div
+          >Three controlled failures.<br />One local learning environment.</div
+        ><span class="version-label">REGTEST EDUCATION · v0.1</span></div
+      >
+    </aside>
+    <div class="main-shell">
+      <header class="topbar"
+        ><div
+          ><a href="welcome.html">Overview</a> <span>/</span> Failure sandbox <span>/</span>
+          <a href="help.html">Setup &amp; help</a></div
+        ><span class="environment"><span class="outline-dot"></span> REGTEST ONLY</span></header
+      >
+      <main>
+        <div class="eyebrow"
+          >THE FAILURE SANDBOX <span id="experiment-number">EXPERIMENT 001</span></div
+        >
+        <div class="title-row"
+          ><div
+            ><h1 id="lab-title" tabindex="-1">Outbound liquidity lab</h1
+            ><p class="intro" id="lab-intro"
+              >Explore how channel balance and reserves affect a payment.</p
+            ></div
+          ><span class="chapter" id="lab-index">01<span>/03</span></span></div
+        >
+        <div class="scenario-select-row"
+          ><label for="scenario-select">Scenario</label
+          ><select id="scenario-select"
+            ><option value="outbound-liquidity">01 · Outbound liquidity</option
+            ><option value="disconnected-peer">02 · Disconnected peer</option
+            ><option value="expired-invoice">03 · Expired invoice</option></select
+          ><span id="learning-objective"></span
+        ></div>
+        <section class="toolbar" aria-label="Experience controls">
+          <div class="segmented" role="group" aria-label="Execution mode"
+            ><button id="recorded-mode" aria-pressed="true">Recorded demo</button
+            ><button id="live-mode" aria-pressed="false">Live local lab</button></div
+          >
+          <label class="learning-mode"
+            >Learning mode
+            <select id="learning"
+              ><option value="guided">Guided</option
+              ><option value="exercise">Exercise</option></select
+            ></label
+          >
+        </section>
+        <div class="mode-banner"
+          ><span id="mode-label" class="mode-label">RECORDED REGTEST DEMO</span
+          ><p id="mode-description"
+            >Explore a verified recording. No nodes or payments run when you click.</p
+          ></div
+        >
+        <div id="connection-error" class="alert" role="alert" hidden></div>
+        <ol class="journey" aria-label="Experiment progress"
+          ><li data-step="baseline"><span>01</span> Baseline</li
+          ><li data-step="failure"><span>02</span> Failure</li
+          ><li data-step="repaired"><span>03</span> Repair</li
+          ><li data-step="verified"><span>04</span> Verify</li
+          ><li data-step="complete"><span>05</span> Reset</li></ol
+        >
+        <div class="color-key" aria-label="Concept color key"
+          ><span><i class="key-dot"></i> Channel balance</span
+          ><span><i class="key-dot reserve"></i> Reserved funds</span
+          ><span><i class="key-dot invoice"></i> Payment amount</span
+          ><span><i class="key-dot failure"></i> Failure</span
+          ><span><i class="key-dot success"></i> Verified success</span></div
+        >
+        <div class="workspace-grid">
+          <section class="panel topology-panel" aria-labelledby="topology-title">
+            <div class="panel-heading"
+              ><h2 id="topology-title">The payment path</h2
+              ><span class="mono">1 FORWARDER · 2 CHANNELS</span></div
+            >
+            <div
+              class="topology"
+              id="payment-topology"
+              role="img"
+              aria-label="Alice sends through Router to Bob across two channels; one forwarding intermediary."
+            >
+              <div class="node"
+                ><div class="node-circle">A</div><strong>Alice</strong><span>SENDER</span></div
+              ><div class="channel"
+                ><span>1,000,000 sat</span><div class="channel-line"><i></i></div
+                ><small id="channel-one">Awaiting evidence</small></div
+              ><div class="node"
+                ><div class="node-circle router">R</div><strong>Router</strong
+                ><span>FORWARDER</span></div
+              ><div class="channel"
+                ><span>1,000,000 sat</span><div class="channel-line"><i></i></div
+                ><small id="channel-two">Awaiting evidence</small></div
+              ><div class="node"
+                ><div class="node-circle">B</div><strong>Bob</strong><span>RECEIVER</span></div
+              >
+            </div>
+            <div class="topology-note"
+              ><span>↳</span> Fixed topology · one forwarding node · channel capacity stays
+              constant</div
+            >
+            <section class="path-liquidity" aria-labelledby="path-liquidity-title">
+              <div class="path-capacity"
+                ><div
+                  ><h3 id="path-liquidity-title">Total channel capacity</h3
+                  ><p>Across these two lab channels</p></div
+                ><strong id="path-capacity">— <small>sat</small></strong></div
+              >
+              <div id="channel-allocations" class="channel-allocations"></div>
+              <p class="path-balance-note"
+                >Each side’s balance includes its reserve. Total capacity is not the amount this
+                route can send. Balances shown here are known lab observations.</p
+              >
+            </section>
+            <div class="metrics"
+              ><div
+                ><span>PAYMENT AMOUNT</span
+                ><strong id="amount">10,000 <small>sat</small></strong></div
+              ><div
+                ><span>ALICE LOCAL BALANCE</span
+                ><strong id="balance">— <small>sat</small></strong></div
+              ><div
+                ><span>REQUIRED RESERVE</span
+                ><strong id="reserve">— <small>sat</small></strong></div
+              ></div
+            >
+            <section
+              id="invoice-timing"
+              class="invoice-timing"
+              hidden
+              aria-label="Invoice validity at submission"
+              ><h3>Original invoice timing</h3
+              ><div class="timing-grid"
+                ><div><span>EXPIRED AT</span><strong id="invoice-expires"></strong></div
+                ><div><span>SUBMITTED AT</span><strong id="invoice-attempt"></strong></div></div
+              ><p id="invoice-timing-result"></p
+            ></section>
+            <figure
+              id="balance-explainer"
+              class="balance-explainer"
+              hidden
+              aria-labelledby="balance-title"
+              ><div class="balance-heading"
+                ><h3 id="balance-title">Inside Alice’s balance</h3
+                ><span>LOCAL BALANCE BREAKDOWN</span></div
+              ><div class="balance-track" role="img" id="balance-diagram"
+                ><div id="reserve-segment" class="reserve-segment"></div
+                ><div class="remainder-segment"></div></div
+              ><figcaption
+                ><div class="balance-labels"
+                  ><span id="reserve-label"></span><span id="remainder-label"></span></div
+                ><div class="comparison-row"
+                  ><span>PAYMENT</span
+                  ><div class="comparison-track"
+                    ><div id="payment-segment" class="comparison-fill"></div></div
+                  ><span class="comparison-result" id="comparison-result"></span></div
+                ><p class="balance-equation" id="balance-equation"></p></figcaption
+            ></figure>
+            <details class="technical-evidence"
+              ><summary>Technical evidence <span>RPC observations &amp; sources</span></summary>
+              <div class="evidence-heading"
+                ><h3>Observed evidence</h3
+                ><span id="phase-badge" class="status-tag">NOT STARTED</span></div
+              >
+              <div class="evidence-wrap"
+                ><table class="evidence-table"
+                  ><caption class="sr-only"
+                    >Current phase evidence from the selected adapter</caption
+                  ><thead
+                    ><tr><th>Observation</th><th>Value</th><th>Source</th></tr></thead
+                  ><tbody id="evidence"></tbody></table
+              ></div>
+              <p class="perspective"
+                >LAB VIEW · Includes observations from each disposable node. Ordinary operators
+                cannot inspect arbitrary remote balances.</p
+              >
+            </details>
+          </section>
+          <section class="panel investigation" aria-labelledby="investigation-title">
+            <div class="panel-heading"
+              ><h2 id="investigation-title">Your investigation</h2
+              ><span class="mono">FOLLOW THE EVIDENCE</span></div
+            >
+            <div class="investigation-body"
+              ><span id="stage-kicker" class="eyebrow">START WITH SUCCESS</span
+              ><h3 id="stage-title" tabindex="-1">Establish a healthy baseline.</h3
+              ><p id="stage-story"></p>
+              <fieldset id="prediction" class="prediction" hidden
+                ><legend>Predict the outcome</legend
+                ><label for="prediction-select">After the described change, what will happen?</label
+                ><select id="prediction-select"
+                  ><option value="">Choose a prediction…</option
+                  ><option value="success">The payment will settle</option
+                  ><option value="failure">The payment will fail or be rejected</option
+                  ><option value="unknown">I need more evidence</option></select
+                ></fieldset
+              ><p id="prediction-feedback" class="feedback live-region" role="status"></p>
+              <div id="diagnosis" hidden
+                ><fieldset
+                  ><legend>Which explanation fits?</legend
+                  ><div id="diagnosis-options"></div></fieldset
+                ><div class="hint-row"
+                  ><button id="hint-button" class="text-button">Show a hint ↗</button
+                  ><button id="reveal-button" class="text-button">Reveal explanation</button></div
+                ><p id="hint" class="hint live-region" role="status" tabindex="-1"></p
+                ><p id="feedback" class="feedback live-region" role="status"></p
+                ><div id="explanation" class="explanation" tabindex="-1" hidden></div
+              ></div>
+              <div id="repair-choice" hidden
+                ><label for="repair-select">Choose a lab repair</label
+                ><select id="repair-select"
+                  ><option value="">Select a repair…</option
+                  ><option value="wallet">Add funds only to Alice’s on-chain wallet</option
+                  ><option value="balance"
+                    >Transfer 100,000 test sat from Router to Alice</option
+                  ></select
+                ><p id="repair-feedback" class="feedback live-region" role="status"></p
+              ></div>
+              <p
+                id="operation-message"
+                class="operation-message"
+                role="status"
+                aria-live="polite"
+              ></p>
+              <button id="primary-action" class="primary">View baseline <span>→</span></button
+              ><button id="cancel-action" class="text-button stop-button" hidden
+                >Stop live session</button
+              >
+              <div id="results" class="result-box live-region" role="status"></div
+              ><section id="transfer-question" class="transfer-question" hidden
+                ><h4>Apply the idea</h4><p id="transfer-text"></p
+                ><button id="next-scenario" class="text-button">Next scenario →</button></section
+              > </div
+            ><div class="investigation-foot"
+              ><span>↗</span> Successful repair requires a fresh payment and receiver
+              settlement.</div
+            >
+          </section>
+        </div>
+        <section class="panel bottom-panel"
+          ><details
+            ><summary>Recording provenance &amp; evidence limits <span>+</span></summary
+            ><div id="provenance"></div></details
+          ><div class="bottom-actions"
+            ><button id="export" class="text-button">↓ Export current evidence</button
+            ><span id="capture-time" class="mono">NO OBSERVATION YET</span></div
+          ></section
+        >
+        <footer
+          ><span>LIGHTNING TRAINING GROUND</span><span>Interactive Lightning education</span
+          ><span>Local preview · not a production diagnostic service</span></footer
+        >
+      </main>
+    </div>
+  </body>
+</html>

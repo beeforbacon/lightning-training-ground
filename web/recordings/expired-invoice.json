@@ -1,0 +1,484 @@
+{
+  "schema_version": 1,
+  "scenario_id": "expired-invoice",
+  "ui": {
+    "title": "Expired invoice",
+    "description": "Invoice validity and submission time",
+    "intro": "Compare invoice expiry with submission time and distinguish rejection from a stored payment failure.",
+    "change": "Create a three-second invoice, wait until it expires, then submit it exactly once.",
+    "repaired_title": "New invoice ready.",
+    "repaired_story": "Bob issued a new invoice. The expired invoice remains unpaid. Verify by paying the new invoice without changing channel balances or connectivity first.",
+    "explanation": "The invoice expired before submission. LND rejected the request before persisting a payment record. Channels stayed active and balances did not change. Missing history alone would not establish expiry.",
+    "repairs": {
+      "retry": {
+        "label": "Retry the original expired invoice",
+        "correct": false,
+        "feedback": "Retrying does not extend a signed invoice\u2019s validity. Ask Bob for a new invoice."
+      },
+      "invoice": {
+        "label": "Request a new invoice from Bob",
+        "correct": true
+      }
+    },
+    "repair_action": "Issue a new invoice"
+  },
+  "provenance": {
+    "kind": "recorded_regtest",
+    "source": "docs/verification/step-5-expired-invoice.json",
+    "source_sha256": "b80ed60fe4e4dde1f1e6fffe47b8104268e634cc43e2bf016dac0843d6f9a63d",
+    "run_id": "check-xhjirchl",
+    "captured_at_utc": "2026-10-20T00:24:19.528529+00:00",
+    "producing_revision": null,
+    "revision_note": "The original report did not record its producing Git revision.",
+    "versions": {
+      "bitcoin": "/Satoshi:31.1.0/",
+      "alice": "0.21.4-beta commit=v0.21.4-beta",
+      "router": "0.21.4-beta commit=v0.21.4-beta",
+      "bob": "0.21.4-beta commit=v0.21.4-beta"
+    },
+    "lifecycle_checks": {
+      "owned_regtest_directory": true,
+      "bitcoin_regtest": true,
+      "bitcoin_has_no_peers": true,
+      "alice_regtest": true,
+      "alice_authenticated_rpc": true,
+      "alice_unauthenticated_rpc_rejected": true,
+      "alice_tls_and_macaroon_generated": true,
+      "alice_no_peers_or_channels": true,
+      "router_regtest": true,
+      "router_authenticated_rpc": true,
+      "router_unauthenticated_rpc_rejected": true,
+      "router_tls_and_macaroon_generated": true,
+      "router_no_peers_or_channels": true,
+      "bob_regtest": true,
+      "bob_authenticated_rpc": true,
+      "bob_unauthenticated_rpc_rejected": true,
+      "bob_tls_and_macaroon_generated": true,
+      "bob_no_peers_or_channels": true,
+      "local_listeners": true,
+      "owned_processes_stopped": true,
+      "clean_exit_codes": true,
+      "listeners_released": true,
+      "run_data_removed": true
+    }
+  },
+  "lesson": {
+    "title": "Expired Invoice Exercise",
+    "objective": "Establish expiry from invoice timestamps at submission time, distinguish an RPC rejection from a persisted payment failure, and verify a new invoice.",
+    "story": "A healthy route paid Bob successfully. Alice later submits another invoice, but no new payment appears in her history. Which evidence explains the rejection?",
+    "hints": [
+      "An absent payment record does not mean that no request was made. Check the submission result layer.",
+      "Compare invoice creation time plus expiry with the observed submission time.",
+      "An unpaid invoice may be OPEN or CANCELED. Neither state by itself establishes whether it was valid when submitted."
+    ],
+    "diagnoses": {
+      "expiry": {
+        "label": "The invoice had expired before submission.",
+        "correct": true,
+        "feedback": "Supported: decoded creation time plus expiry precedes the attempt, and the pinned RPC rejects it as expired before recording a payment. A new invoice later settles."
+      },
+      "connectivity": {
+        "label": "Alice had no active first hop.",
+        "correct": false,
+        "feedback": "Peer/channel observations show the expected active topology before and after submission. A new invoice then settles without reconnecting."
+      },
+      "unpaid": {
+        "label": "Every unpaid invoice is expired.",
+        "correct": false,
+        "feedback": "Unpaid is a settlement observation. Establish expiry separately from creation time, validity duration, and the relevant attempt time."
+      }
+    },
+    "takeaway": "Check invoice validity at the attempt time. An application rejection can occur before a payment/HTLC record exists; do not invent a payment failure enum for that case.",
+    "transfer_question": "Would an invoice that is expired now prove that it was already expired when a payment was attempted yesterday?"
+  },
+  "stages": {
+    "baseline": {
+      "schema_version": 1,
+      "scenario_id": "expired-invoice",
+      "phase": "baseline",
+      "network": "regtest",
+      "observed_at_utc": "2026-10-20T00:24:36.295326+00:00",
+      "channels": {
+        "alice": [
+          {
+            "peer": "router",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 986528,
+            "remote_balance_sat": 10001,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          }
+        ],
+        "router": [
+          {
+            "peer": "alice",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 10001,
+            "remote_balance_sat": 986528,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          },
+          {
+            "peer": "bob",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 986530,
+            "remote_balance_sat": 10000,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          }
+        ],
+        "bob": [
+          {
+            "peer": "router",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 10000,
+            "remote_balance_sat": 986530,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          }
+        ]
+      },
+      "payment_path": {
+        "channel_count": 2,
+        "forwarding_node_count": 1,
+        "total_capacity_sat": 2000000,
+        "links": [
+          {
+            "left": "alice",
+            "right": "router",
+            "capacity_sat": 1000000,
+            "left_balance_sat": 986528,
+            "right_balance_sat": 10001,
+            "other_allocation_sat": 3471,
+            "source_node": "alice",
+            "active": true
+          },
+          {
+            "left": "router",
+            "right": "bob",
+            "capacity_sat": 1000000,
+            "left_balance_sat": 986530,
+            "right_balance_sat": 10000,
+            "other_allocation_sat": 3470,
+            "source_node": "router",
+            "active": true
+          }
+        ]
+      },
+      "repair": null,
+      "snapshot_reused": false,
+      "payment": {
+        "sender_status": "SUCCEEDED",
+        "receiver_state": "SETTLED",
+        "amount_sat": 10000,
+        "fee_msat": 1010,
+        "receiver_paid_msat": 10000000,
+        "route": [
+          "alice",
+          "router",
+          "bob"
+        ]
+      },
+      "visibility": "Known lab ground truth: sequential observations from each disposable node. Remote balances are not generally public.",
+      "source": "ListChannels"
+    },
+    "failure": {
+      "schema_version": 1,
+      "scenario_id": "expired-invoice",
+      "phase": "failure",
+      "network": "regtest",
+      "observed_at_utc": "2026-10-20T00:24:40.475778+00:00",
+      "channels": {
+        "alice": [
+          {
+            "peer": "router",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 986528,
+            "remote_balance_sat": 10001,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          }
+        ],
+        "router": [
+          {
+            "peer": "alice",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 10001,
+            "remote_balance_sat": 986528,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          },
+          {
+            "peer": "bob",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 986530,
+            "remote_balance_sat": 10000,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          }
+        ],
+        "bob": [
+          {
+            "peer": "router",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 10000,
+            "remote_balance_sat": 986530,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          }
+        ]
+      },
+      "payment_path": {
+        "channel_count": 2,
+        "forwarding_node_count": 1,
+        "total_capacity_sat": 2000000,
+        "links": [
+          {
+            "left": "alice",
+            "right": "router",
+            "capacity_sat": 1000000,
+            "left_balance_sat": 986528,
+            "right_balance_sat": 10001,
+            "other_allocation_sat": 3471,
+            "source_node": "alice",
+            "active": true
+          },
+          {
+            "left": "router",
+            "right": "bob",
+            "capacity_sat": 1000000,
+            "left_balance_sat": 986530,
+            "right_balance_sat": 10000,
+            "other_allocation_sat": 3470,
+            "source_node": "router",
+            "active": true
+          }
+        ]
+      },
+      "repair": null,
+      "snapshot_reused": false,
+      "payment": {
+        "receiver_state": "CANCELED",
+        "receiver_paid_msat": 0,
+        "source_rpc": "Router.SendPaymentV2",
+        "observed_at_utc": "2026-10-20T00:24:40.475778+00:00",
+        "failure_reason": null,
+        "result_layer": "RPC application rejection before payment persistence",
+        "grpc_code": "Unknown",
+        "sanitized_description": "invoice expired.",
+        "sender_payment_record": "absent",
+        "invoice_creation_unix": 1792455876,
+        "invoice_expiry_seconds": 3,
+        "invoice_expires_unix": 1792455879,
+        "attempt_started_unix": 1792455880.2830572,
+        "invoice_expired_at_attempt": true
+      },
+      "visibility": "Known lab ground truth: sequential observations from each disposable node. Remote balances are not generally public.",
+      "source": "ListChannels; Router.SendPaymentV2"
+    },
+    "repaired": {
+      "schema_version": 1,
+      "scenario_id": "expired-invoice",
+      "phase": "repaired",
+      "network": "regtest",
+      "observed_at_utc": null,
+      "channels": {
+        "alice": [
+          {
+            "peer": "router",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 986528,
+            "remote_balance_sat": 10001,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          }
+        ],
+        "router": [
+          {
+            "peer": "alice",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 10001,
+            "remote_balance_sat": 986528,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          },
+          {
+            "peer": "bob",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 986530,
+            "remote_balance_sat": 10000,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          }
+        ],
+        "bob": [
+          {
+            "peer": "router",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 10000,
+            "remote_balance_sat": 986530,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          }
+        ]
+      },
+      "payment_path": {
+        "channel_count": 2,
+        "forwarding_node_count": 1,
+        "total_capacity_sat": 2000000,
+        "links": [
+          {
+            "left": "alice",
+            "right": "router",
+            "capacity_sat": 1000000,
+            "left_balance_sat": 986528,
+            "right_balance_sat": 10001,
+            "other_allocation_sat": 3471,
+            "source_node": "alice",
+            "active": true
+          },
+          {
+            "left": "router",
+            "right": "bob",
+            "capacity_sat": 1000000,
+            "left_balance_sat": 986530,
+            "right_balance_sat": 10000,
+            "other_allocation_sat": 3470,
+            "source_node": "router",
+            "active": true
+          }
+        ]
+      },
+      "repair": {
+        "action": "Issue a new invoice; do not extend or retry the expired invoice"
+      },
+      "snapshot_reused": true,
+      "payment": {},
+      "visibility": "Known lab ground truth: sequential observations from each disposable node. Remote balances are not generally public.",
+      "source": "ListChannels"
+    },
+    "verified": {
+      "schema_version": 1,
+      "scenario_id": "expired-invoice",
+      "phase": "verified",
+      "network": "regtest",
+      "observed_at_utc": "2026-10-20T00:24:41.092591+00:00",
+      "channels": {
+        "alice": [
+          {
+            "peer": "router",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 976527,
+            "remote_balance_sat": 20002,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          }
+        ],
+        "router": [
+          {
+            "peer": "alice",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 20002,
+            "remote_balance_sat": 976527,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          },
+          {
+            "peer": "bob",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 976530,
+            "remote_balance_sat": 20000,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          }
+        ],
+        "bob": [
+          {
+            "peer": "router",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 20000,
+            "remote_balance_sat": 976530,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          }
+        ]
+      },
+      "payment_path": {
+        "channel_count": 2,
+        "forwarding_node_count": 1,
+        "total_capacity_sat": 2000000,
+        "links": [
+          {
+            "left": "alice",
+            "right": "router",
+            "capacity_sat": 1000000,
+            "left_balance_sat": 976527,
+            "right_balance_sat": 20002,
+            "other_allocation_sat": 3471,
+            "source_node": "alice",
+            "active": true
+          },
+          {
+            "left": "router",
+            "right": "bob",
+            "capacity_sat": 1000000,
+            "left_balance_sat": 976530,
+            "right_balance_sat": 20000,
+            "other_allocation_sat": 3470,
+            "source_node": "router",
+            "active": true
+          }
+        ]
+      },
+      "repair": null,
+      "snapshot_reused": false,
+      "payment": {
+        "sender_status": "SUCCEEDED",
+        "receiver_state": "SETTLED",
+        "amount_sat": 10000,
+        "fee_msat": 1010,
+        "route": [
+          "alice",
+          "router",
+          "bob"
+        ],
+        "source": "Sender ListPayments and receiver LookupInvoice",
+        "observed_at_utc": "2026-10-20T00:24:40.939462+00:00"
+      },
+      "visibility": "Known lab ground truth: sequential observations from each disposable node. Remote balances are not generally public.",
+      "source": "ListChannels; Sender ListPayments and receiver LookupInvoice"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+# The common gate from docs/PROCESS.md, minus anything that needs a running node.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.12', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -q
+
+  style:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: uvx ruff@0.17.8 format --check .
+      - run: uvx ruff@0.17.8 check .
+      - run: npx --yes prettier@3.10.3 --check "web/**/*.{js,css,html}"
+      - run: for f in web/*.js web/shared/*.js; do node --check "$f"; done

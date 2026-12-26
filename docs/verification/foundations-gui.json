@@ -1,0 +1,73 @@
+{
+  "checked_at_utc": "2026-10-22T17:55:27.701670+00:00",
+  "outcome": "passed",
+  "run_id": "check-omyjqnod",
+  "checks": {
+    "owned_regtest_directory": true,
+    "bitcoin_regtest": true,
+    "bitcoin_has_no_peers": true,
+    "alice_regtest": true,
+    "alice_authenticated_rpc": true,
+    "alice_unauthenticated_rpc_rejected": true,
+    "alice_tls_and_macaroon_generated": true,
+    "alice_no_peers_or_channels": true,
+    "router_regtest": true,
+    "router_authenticated_rpc": true,
+    "router_unauthenticated_rpc_rejected": true,
+    "router_tls_and_macaroon_generated": true,
+    "router_no_peers_or_channels": true,
+    "bob_regtest": true,
+    "bob_authenticated_rpc": true,
+    "bob_unauthenticated_rpc_rejected": true,
+    "bob_tls_and_macaroon_generated": true,
+    "bob_no_peers_or_channels": true,
+    "local_listeners": true,
+    "owned_processes_stopped": true,
+    "clean_exit_codes": true,
+    "listeners_released": true,
+    "run_data_removed": true
+  },
+  "versions": {
+    "bitcoin": "/Satoshi:31.1.0/",
+    "alice": "0.21.4-beta commit=v0.21.4-beta",
+    "router": "0.21.4-beta commit=v0.21.4-beta",
+    "bob": "0.21.4-beta commit=v0.21.4-beta"
+  },
+  "timings_seconds": {
+    "startup": 6.941,
+    "exercise_and_listener_check": 73.172,
+    "teardown": 0.476,
+    "total": 80.588
+  },
+  "scope": "F1 actual in-app-browser GUI live controls, separate fresh run from API recording",
+  "review_recorded_at_utc": "2026-10-22T18:01:10.833176+00:00",
+  "gui_assertions": {
+    "start_from_gui": true,
+    "connect_unfunded_pair": true,
+    "disconnect_funded_pair": true,
+    "same_network_after_refresh": true,
+    "restore_connections": true,
+    "explicit_reinspection": true,
+    "stop_and_verify_cleanup": true,
+    "all_eight_recorded_gui_counts": true,
+    "keyboard_pair_action_reset": true,
+    "mobile_no_horizontal_overflow": true,
+    "static_no_backend_replay": true,
+    "static_live_mode_unavailable_guidance": true,
+    "static_failure_lab_link": true
+  },
+  "viewports_reviewed": [
+    {
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "width": 375,
+      "height": 900
+    }
+  ],
+  "limits": [
+    "One in-app browser; second engine not checked",
+    "Nathaniel and independent learner acceptance remain pending"
+  ]
+}

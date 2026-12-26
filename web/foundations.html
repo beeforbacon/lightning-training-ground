@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore peer connections and funded channels in an interactive Lightning regtest lesson."
+    />
+    <title>Nodes, peers &amp; channels · Lightning Training Ground</title>
+    <link rel="stylesheet" href="shared/tokens.css" /><link
+      rel="stylesheet"
+      href="style.css"
+    /><link rel="stylesheet" href="foundations.css" />
+    <script src="shared/dom.js" defer></script
+    ><script src="shared/api.js" defer></script
+    ><script src="shared/format.js" defer></script
+    ><script src="foundations.js" defer></script>
+  </head>
+  <body class="foundations-page">
+    <aside class="sidebar">
+      <a class="brand" href="welcome.html"
+        ><span class="brand-icon">ϟ</span
+        ><span>LIGHTNING<span class="brand-second">TRAINING GROUND</span></span></a
+      >
+      <div class="side-label">LEARNING SPACE</div>
+      <nav class="foundation-nav" aria-label="Learning areas">
+        <a href="basics.html"
+          ><span>00</span> Lightning basics<small>Concepts before you start</small></a
+        >
+        <a class="selected" href="foundations.html" aria-current="page"
+          ><span>01</span> Network foundations<small>Nodes, peers &amp; channels</small></a
+        >
+        <a href="index.html"
+          ><span>02</span> Failure Lab<small>Three experiments to explore</small></a
+        >
+      </nav>
+      <div class="side-bottom"
+        ><span class="outline-dot"></span> PRACTICE ENVIRONMENT<div
+          >Try a change.<br />Inspect what happened.<br />Reset whenever you like.</div
+        ><span class="version-label">FOUNDATIONS · FIRST ACTIVITY</span></div
+      >
+    </aside>
+    <div class="main-shell">
+      <header class="topbar"
+        ><div><a href="welcome.html">Overview</a> <span>/</span> Network foundations</div
+        ><a href="help.html">Setup &amp; help</a></header
+      >
+      <main>
+        <div class="eyebrow">NETWORK FOUNDATIONS <span>ACTIVITY 01</span></div>
+        <div class="title-row"
+          ><div
+            ><h1>Nodes, peers &amp; channels</h1
+            ><p class="intro">Change the connections. See what happens to the channels.</p></div
+          ></div
+        >
+        <div class="foundation-mode-row">
+          <div class="segmented" role="group" aria-label="Execution mode"
+            ><button id="practice-mode" aria-pressed="true">Recorded demo</button
+            ><button id="foundation-live-mode" aria-pressed="false">Live local lab</button></div
+          >
+          <span class="foundation-scope">3 NODES · 2 FUNDED CHANNELS</span>
+        </div>
+        <div class="mode-banner"
+          ><span id="foundation-mode-label" class="mode-label">RECORDED REGTEST DEMO</span
+          ><p id="foundation-mode-description"
+            >Replays observations captured from real regtest nodes. Clicking runs no nodes, commands
+            or payments.</p
+          ></div
+        >
+        <div id="foundation-error" class="alert" role="alert" hidden></div>
+        <div class="foundation-layout">
+          <section class="panel network-panel" aria-labelledby="network-heading">
+            <div class="panel-heading"
+              ><h2 id="network-heading">Your practice network</h2
+              ><span id="network-status" class="mono">LOADING OBSERVATIONS</span></div
+            >
+            <div class="backend-strip"
+              ><span class="backend-icon">₿</span
+              ><div
+                ><strong>Bitcoin Core</strong
+                ><span>Shared Bitcoin regtest blockchain for all three Lightning nodes</span></div
+              ><span class="backend-tag">BACKEND</span></div
+            >
+            <div class="network-map" id="network-map">
+              <svg viewBox="0 0 800 370" role="img" aria-labelledby="map-title map-description">
+                <title id="map-title">Lightning nodes, connections and channels</title>
+                <desc id="map-description">Loading verified node observations.</desc>
+                <g class="network-edge" id="edge-alice-router">
+                  <path class="peer-wire" d="M140 140 H360" />
+                  <path class="funded-wire" d="M140 181 H360" />
+                </g>
+                <g class="network-edge" id="edge-router-bob">
+                  <path class="peer-wire" d="M440 140 H660" />
+                  <path class="funded-wire" d="M440 181 H660" />
+                </g>
+                <g class="network-edge" id="edge-alice-bob">
+                  <path class="peer-wire" d="M100 203 C100 345 700 345 700 203" />
+                </g>
+              </svg>
+              <button
+                class="map-node map-alice"
+                data-node="alice"
+                aria-label="Inspect Alice"
+                aria-pressed="false"
+                ><span>A</span><strong>Alice</strong><small>LIGHTNING NODE</small></button
+              >
+              <button
+                class="map-node map-router"
+                data-node="router"
+                aria-label="Inspect Router"
+                aria-pressed="false"
+                ><span>R</span><strong>Router</strong><small>LIGHTNING NODE</small></button
+              >
+              <button
+                class="map-node map-bob"
+                data-node="bob"
+                aria-label="Inspect Bob"
+                aria-pressed="false"
+                ><span>B</span><strong>Bob</strong><small>LIGHTNING NODE</small></button
+              >
+              <button
+                class="map-pair pair-alice-router"
+                data-pair="alice-router"
+                aria-pressed="false"
+                >Alice ↔ Router <span class="map-peer-status">Peer: —</span
+                ><span class="map-channel-status">Channel: —</span></button
+              >
+              <button class="map-pair pair-router-bob" data-pair="router-bob" aria-pressed="false"
+                >Router ↔ Bob <span class="map-peer-status">Peer: —</span
+                ><span class="map-channel-status">Channel: —</span></button
+              >
+              <button class="map-pair pair-alice-bob" data-pair="alice-bob" aria-pressed="true"
+                >Alice ↔ Bob <span class="map-peer-status">Peer: —</span
+                ><span class="map-channel-status">Channel: —</span></button
+              >
+            </div>
+            <div class="network-legend"
+              ><span><i class="legend-peer"></i> Peer connection</span
+              ><span><i class="legend-channel"></i> Active funded channel</span
+              ><span><i class="legend-inactive"></i> Inactive funded channel</span></div
+            >
+            <div class="network-counts"
+              ><div><strong id="peer-count">—</strong><span>peer connections</span></div
+              ><div><strong id="funded-count">—</strong><span>funded channels</span></div
+              ><div><strong id="active-count">—</strong><span>active channels</span></div></div
+            >
+            <p class="network-note" id="node-inspection" aria-live="polite"
+              >Each Lightning node uses the Bitcoin backend. Select a node to inspect it, or select
+              a pair to change its connection.</p
+            >
+          </section>
+          <section class="panel connection-panel" aria-labelledby="pair-title">
+            <div class="panel-heading"
+              ><h2>Explore a connection</h2><span class="mono">YOUR CONTROLS</span></div
+            >
+            <div class="connection-body">
+              <label for="pair-select">Node pair</label
+              ><select id="pair-select"
+                ><option value="alice-bob">Alice ↔ Bob</option
+                ><option value="alice-router">Alice ↔ Router</option
+                ><option value="router-bob">Router ↔ Bob</option></select
+              >
+              <h3 id="pair-title" tabindex="-1">Alice ↔ Bob</h3>
+              <dl class="pair-facts"
+                ><div><dt>Peer connection</dt><dd id="pair-connected">—</dd></div
+                ><div><dt>Funded channel</dt><dd id="pair-funded">—</dd></div></dl
+              >
+              <p id="pair-explanation" aria-live="polite">Loading observations…</p>
+              <a
+                id="pair-next"
+                class="pair-next"
+                href="index.html?scenario=disconnected-peer"
+                hidden
+                >See what an inactive channel does to a payment: Failure Lab · Disconnected peer
+                →</a
+              >
+              <div class="next-command"
+                ><div class="next-command-heading"
+                  ><h4>lncli command</h4><span id="next-command-node"></span></div
+                ><pre id="next-command">Loading command preview…</pre><p id="next-command-note"></p
+              ></div>
+              <button id="connection-action" class="primary" disabled>Loading sandbox…</button>
+              <div class="foundation-secondary"
+                ><button id="restore-network" class="text-button" disabled
+                  >↺ Reset connections</button
+                ><button id="inspect-network" class="text-button" hidden>Check nodes</button></div
+              >
+              <button id="start-foundation" class="primary" hidden>Start live lab →</button
+              ><button id="stop-foundation" class="text-button stop-button" hidden
+                >Stop live session</button
+              >
+              <button id="view-command-results" class="text-button command-results-link"
+                >View commands &amp; results ↓</button
+              >
+              <p
+                id="foundation-operation"
+                class="foundation-operation"
+                role="status"
+                aria-live="polite"
+                >Loading the recorded demo…</p
+              >
+              <p id="foundation-cleanup" class="foundation-operation foundation-cleanup" hidden></p>
+            </div>
+            <div class="connection-foot"
+              >This activity changes connections only. The two prepared channels stay funded.</div
+            >
+          </section>
+        </div>
+        <details id="command-details" class="panel command-details"
+          ><summary>Commands &amp; results <span id="command-count">No commands yet</span></summary>
+          <div class="command-details-body">
+            <section class="command-plan-section" aria-labelledby="command-plan-title"
+              ><h3 id="command-plan-title">Next action preview</h3
+              ><label for="command-plan-action">Preview a control</label
+              ><select id="command-plan-action"
+                ><option value="connection">Selected pair’s connection button</option
+                ><option value="reset">Reset connections</option
+                ><option value="inspect">Check nodes</option></select
+              ><pre id="command-plan"></pre>
+              <p
+                >Each line names the node running that command. This is the planned first pass. LND
+                answers connect and disconnect with “initiated” before the change takes effect, so
+                check passes repeat until both nodes agree; the captured trace marks each pass. A
+                reset skips connection changes that are already correct.</p
+              >
+              <p
+                >Shown commands omit the lab-managed RPC endpoint, TLS certificate and macaroon
+                options. Run them in the corresponding node’s configured regtest context. Recorded
+                examples replace node keys and ports with placeholders such as
+                <code>$BOB_PUBKEY</code>.</p
+              ></section
+            >
+            <section class="command-log-section" aria-labelledby="command-log-heading"
+              ><span id="command-log-label" class="eyebrow"></span
+              ><h3 id="command-log-heading">No node commands captured yet</h3
+              ><p id="command-log-context"></p><div id="command-results"></div
+            ></section>
+          </div>
+          <div class="command-lifecycle"
+            ><strong>Setup, stopping and viewing</strong
+            ><p
+              >Start live lab prepares processes, test-wallet funding, channels and a baseline
+              payment through a sequence of operations. The trace here starts with node checks after
+              that preparation; it is not a complete setup transcript. Stop live session shuts down
+              the lab’s owned processes and verifies cleanup; it does not run an
+              <code>lncli stop</code> command. Selecting a node or pair only changes the view and
+              sends no command.</p
+            ></div
+          >
+        </details>
+        <section class="exploration-section" aria-labelledby="try-heading"
+          ><div class="exploration-heading"
+            ><h2 id="try-heading">Things to try</h2
+            ><span>Choose any starting point. There’s no required order.</span></div
+          ><div class="try-grid">
+            <button class="try-card" data-try="alice-bob"
+              ><span>01 / CONNECT</span><strong>Connect Alice and Bob</strong
+              ><p>They have no direct channel. Watch the connection and channel counts.</p
+              ><small>Select this pair →</small></button
+            >
+            <button class="try-card" data-try="alice-router"
+              ><span>02 / DISCONNECT</span><strong>Disconnect Alice and Router</strong
+              ><p
+                >They share a funded channel. See what remains when its connection goes away. The
+                lab delays LND’s automatic reconnects so the change stays visible.</p
+              ><small>Select this pair →</small></button
+            >
+            <button class="try-card" data-try="router-bob"
+              ><span>03 / COMPARE</span><strong>Change more than one connection</strong
+              ><p>Try a different network shape, then reset and compare with the starting state.</p
+              ><small>Select Router and Bob →</small></button
+            >
+          </div></section
+        >
+        <section class="panel operator-panel" aria-labelledby="operator-heading"
+          ><div class="panel-heading"
+            ><h2 id="operator-heading">On your node</h2
+            ><span class="mono">OPERATOR REFERENCE</span></div
+          ><div class="operator-body"
+            ><div class="operator-grid">
+              <div class="operator-card"
+                ><code>lncli listpeers --list_errors</code
+                ><p
+                  >See which peers are connected right now, along with recent disconnect or
+                  connection errors for each peer.</p
+                ></div
+              >
+              <div class="operator-card"
+                ><code>lncli listchannels --inactive_only</code
+                ><p
+                  >List funded channels whose peer is disconnected. The channel still exists, but it
+                  cannot send or route payments while inactive.</p
+                ></div
+              >
+              <div class="operator-card"
+                ><code>lncli getinfo</code
+                ><p
+                  >Watch <code>num_inactive_channels</code> alongside
+                  <code>num_active_channels</code> and <code>num_peers</code> as a quick daily
+                  health check.</p
+                ></div
+              >
+            </div>
+            <p class="operator-guidance"
+              ><strong>Operator guidance (not an LND rule):</strong> Brief disconnects are normal
+              while LND retries automatically. If a channel stays inactive for hours or days, check
+              your own internet or Tor connection, inspect <code>listpeers --list_errors</code>, and
+              check whether the peer is offline or moved to a new address before deciding whether to
+              wait or close.</p
+            ></div
+          ></section
+        >
+        <details class="panel foundation-evidence"
+          ><summary
+            >Observations &amp; how this works <span>Sources, scope and execution</span></summary
+          ><div class="foundation-evidence-body"
+            ><p id="foundation-provenance"></p
+            ><div class="evidence-wrap"
+              ><table class="evidence-table"
+                ><caption>Last observed connection and channel state</caption
+                ><thead
+                  ><tr
+                    ><th>Node pair</th><th>Connection</th><th>Channel</th><th>Capacity</th></tr
+                  ></thead
+                ><tbody id="foundation-evidence-rows"></tbody></table></div
+            ><p
+              >A peer connection lets two nodes communicate. Opening a payment channel is a
+              separate, funded operation. Disconnecting a peer does not close its channel. “Active”
+              here is the reported channel state; it does not guarantee that a payment of any amount
+              will succeed.</p
+            ><p
+              >Live setup prepares Alice → Router → Bob and verifies one 10,000-sat payment before
+              you explore, so Router keeps a small forwarding fee and each channel’s balances are
+              already split. No payments are sent by the connection controls. In production, LND
+              treats channel peers as persistent and retries lost connections automatically (LND
+              0.22.0 defaults: <code>minbackoff=1s</code>, <code>maxbackoff=1h</code>). These
+              disposable nodes set both to one hour so your changes remain observable. Reset
+              restores connections; stopping the session removes its owned resources. Idle live
+              sessions stop after five minutes.</p
+            ><p
+              >This is a small, known lab topology. It does not represent every public-network
+              condition. The Bitcoin backend is shared; the displayed peer connections are between
+              Lightning nodes.</p
+            ></div
+          ></details
+        >
+        <footer
+          ><a href="welcome.html">Overview</a><a href="index.html">Explore Failure Lab →</a
+          ><span>OPEN SOURCE · REGTEST EDUCATION</span></footer
+        >
+      </main>
+    </div>
+  </body>
+</html>

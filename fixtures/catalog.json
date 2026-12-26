@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-10-20T01:04:57.914446+00:00",
+  "source_runs": {
+    "outbound-liquidity": {
+      "run_id": "check-xeb7nql_",
+      "source_input_sha256": "84b9bad862f9ba19b94a30ceda47a41d6a7d7ebc82131651170da33899a99b90"
+    },
+    "disconnected-peer": {
+      "run_id": "check-wgdwt7ez",
+      "source_input_sha256": "7f7dd821f60d730b8d5df2dc5d391ec9ff137393508cb167eb44f867506e002f"
+    },
+    "expired-invoice": {
+      "run_id": "check-v7hp3n8x",
+      "source_input_sha256": "fa4ed020475e8c54a348335cf4a89cc4c9e3ee4e4fc8ef8a113e7f5bd23eda65"
+    },
+    "healthy": {
+      "run_id": "check-lbu8gy8v",
+      "source_input_sha256": "75ba6e813ae8fa9f02d6ea6cd4246b50f8ebdb46baa71a7c2267485f07838234"
+    },
+    "restricted": {
+      "run_id": "check-lbu8gy8v",
+      "source_input_sha256": "08f2f783cc3afd1f70e12060bf112a218b48773ee095008d31da383b517d7517"
+    }
+  },
+  "cases": [
+    {
+      "id": "case-001",
+      "origin": "recorded_regtest",
+      "source": "reliability/healthy",
+      "input_sha256": "75ba6e813ae8fa9f02d6ea6cd4246b50f8ebdb46baa71a7c2267485f07838234"
+    },
+    {
+      "id": "case-002",
+      "origin": "recorded_regtest",
+      "source": "outbound-liquidity",
+      "input_sha256": "84b9bad862f9ba19b94a30ceda47a41d6a7d7ebc82131651170da33899a99b90"
+    },
+    {
+      "id": "case-003",
+      "origin": "recorded_regtest",
+      "source": "disconnected-peer",
+      "input_sha256": "7f7dd821f60d730b8d5df2dc5d391ec9ff137393508cb167eb44f867506e002f"
+    },
+    {
+      "id": "case-004",
+      "origin": "recorded_regtest",
+      "source": "expired-invoice",
+      "input_sha256": "fa4ed020475e8c54a348335cf4a89cc4c9e3ee4e4fc8ef8a113e7f5bd23eda65"
+    },
+    {
+      "id": "case-005",
+      "origin": "synthetic",
+      "source": "reliability/healthy; replace outcome and supply hypothetical request/route",
+      "input_sha256": "a063700479682ef28646b262186631e078bf7d2fb40206606d47d3136961cf03"
+    },
+    {
+      "id": "case-006",
+      "origin": "synthetic",
+      "source": "case-005; raise hypothetical fee ceiling only",
+      "input_sha256": "6e18129d66946650555a0fbddaaa51255af99881f73e3a687ec870ca68210683"
+    },
+    {
+      "id": "case-007",
+      "origin": "synthetic",
+      "source": "case-005; remove original request context",
+      "input_sha256": "8659f751e13175b5e5ba329937c5ead11349d161887ce7ee2f35e0631b88e7aa"
+    },
+    {
+      "id": "case-008",
+      "origin": "synthetic",
+      "source": "outbound-liquidity; supply hypothetical budget and candidate quote",
+      "input_sha256": "ac01c34bcbe8218d137551e84e21ee8b8cc951e79de93eed5d9675a8f7fc3229"
+    },
+    {
+      "id": "case-009",
+      "origin": "synthetic",
+      "source": "reliability/healthy; replace outcome with hypothetical remote failure",
+      "input_sha256": "e1d8a7968c0b6b02f0661b340d3276ceb16f63a9a0a40abba39232e02e84f306"
+    },
+    {
+      "id": "case-010",
+      "origin": "synthetic",
+      "source": "outbound-liquidity; simulate delayed receipt by one day",
+      "input_sha256": "55b4132bf08494b434e7edd1b507f30db5fc5ae862048c563c58b381f045dc10"
+    },
+    {
+      "id": "case-011",
+      "origin": "recorded_regtest",
+      "source": "reliability/restricted",
+      "input_sha256": "08f2f783cc3afd1f70e12060bf112a218b48773ee095008d31da383b517d7517"
+    },
+    {
+      "id": "case-012",
+      "origin": "synthetic",
+      "source": "reliability/healthy; simulate read failure after identity check",
+      "input_sha256": "db64d546691c3b217f6ae8daee95283406f2e7d5b6ccf073d170d931386a1e4f"
+    },
+    {
+      "id": "case-013",
+      "origin": "synthetic",
+      "source": "reliability/healthy; change current chain-sync observation",
+      "input_sha256": "d63593a5562d3fa5c69c638ac9292c5c4fd6ebcbe5bd050e7dfc38942cac7a3b"
+    },
+    {
+      "id": "case-014",
+      "origin": "synthetic",
+      "source": "reliability/healthy; replace outcome and remove invoice/request",
+      "input_sha256": "b143a722137b23c4b24d29b0ebdde6faecbcc80e6192a8b68b463b43eb8c612f"
+    }
+  ]
+}

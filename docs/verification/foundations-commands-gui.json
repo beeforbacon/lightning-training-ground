@@ -1,0 +1,673 @@
+{
+  "checked_at_utc": "2026-10-22T18:51:46.398501+00:00",
+  "outcome": "passed",
+  "run_id": "check-5fzgmgpu",
+  "versions": {
+    "bitcoin": "/Satoshi:31.1.0/",
+    "alice": "0.21.4-beta commit=v0.21.4-beta",
+    "router": "0.21.4-beta commit=v0.21.4-beta",
+    "bob": "0.21.4-beta commit=v0.21.4-beta"
+  },
+  "checks": {
+    "owned_regtest_directory": true,
+    "bitcoin_regtest": true,
+    "bitcoin_has_no_peers": true,
+    "alice_regtest": true,
+    "alice_authenticated_rpc": true,
+    "alice_unauthenticated_rpc_rejected": true,
+    "alice_tls_and_macaroon_generated": true,
+    "alice_no_peers_or_channels": true,
+    "router_regtest": true,
+    "router_authenticated_rpc": true,
+    "router_unauthenticated_rpc_rejected": true,
+    "router_tls_and_macaroon_generated": true,
+    "router_no_peers_or_channels": true,
+    "bob_regtest": true,
+    "bob_authenticated_rpc": true,
+    "bob_unauthenticated_rpc_rejected": true,
+    "bob_tls_and_macaroon_generated": true,
+    "bob_no_peers_or_channels": true,
+    "local_listeners": true,
+    "owned_processes_stopped": true,
+    "clean_exit_codes": true,
+    "listeners_released": true,
+    "run_data_removed": true
+  },
+  "timings_seconds": {
+    "startup": 6.952,
+    "exercise_and_listener_check": 82.824,
+    "teardown": 0.394,
+    "total": 90.171
+  },
+  "scope": "C1 fresh actual GUI live run, separate from command recording capture",
+  "gui_assertions": {
+    "preview_equals_observed_connect_command": true,
+    "actual_returned_connect_response": true,
+    "unchanged_command_and_output_after_refresh": true,
+    "six_inspection_commands": true,
+    "reset_includes_readiness_retries": true,
+    "cleanup_verified": true,
+    "all_24_recorded_gui_branches": true,
+    "mobile_no_horizontal_overflow": true,
+    "keyboard_recorded_inspection": true,
+    "static_no_api_command_replay": true,
+    "static_console_errors_absent": true
+  },
+  "last_trace": {
+    "id": "2b35f6b5b8c43ed2",
+    "action": "reset",
+    "pair": null,
+    "from_key": "111",
+    "to_key": "110",
+    "state": "complete",
+    "entries": [
+      {
+        "node": "alice",
+        "command": "lncli --network=regtest listpeers",
+        "outcome": "returned",
+        "output": {
+          "peers": [
+            {
+              "pub_key": "<bob_pubkey>"
+            },
+            {
+              "pub_key": "<router_pubkey>"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.068518+00:00"
+      },
+      {
+        "node": "router",
+        "command": "lncli --network=regtest listpeers",
+        "outcome": "returned",
+        "output": {
+          "peers": [
+            {
+              "pub_key": "<alice_pubkey>"
+            },
+            {
+              "pub_key": "<bob_pubkey>"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.087965+00:00"
+      },
+      {
+        "node": "bob",
+        "command": "lncli --network=regtest listpeers",
+        "outcome": "returned",
+        "output": {
+          "peers": [
+            {
+              "pub_key": "<router_pubkey>"
+            },
+            {
+              "pub_key": "<alice_pubkey>"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.106535+00:00"
+      },
+      {
+        "node": "alice",
+        "command": "lncli --network=regtest listchannels",
+        "outcome": "returned",
+        "output": {
+          "channels": [
+            {
+              "remote_pubkey": "<router_pubkey>",
+              "active": true,
+              "capacity": "1000000",
+              "local_balance": "986528",
+              "remote_balance": "10001"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.126425+00:00"
+      },
+      {
+        "node": "router",
+        "command": "lncli --network=regtest listchannels",
+        "outcome": "returned",
+        "output": {
+          "channels": [
+            {
+              "remote_pubkey": "<alice_pubkey>",
+              "active": true,
+              "capacity": "1000000",
+              "local_balance": "10001",
+              "remote_balance": "986528"
+            },
+            {
+              "remote_pubkey": "<bob_pubkey>",
+              "active": true,
+              "capacity": "1000000",
+              "local_balance": "986530",
+              "remote_balance": "10000"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.147200+00:00"
+      },
+      {
+        "node": "bob",
+        "command": "lncli --network=regtest listchannels",
+        "outcome": "returned",
+        "output": {
+          "channels": [
+            {
+              "remote_pubkey": "<router_pubkey>",
+              "active": true,
+              "capacity": "1000000",
+              "local_balance": "10000",
+              "remote_balance": "986530"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.167594+00:00"
+      },
+      {
+        "node": "alice",
+        "command": "lncli --network=regtest listpeers",
+        "outcome": "returned",
+        "output": {
+          "peers": [
+            {
+              "pub_key": "<bob_pubkey>"
+            },
+            {
+              "pub_key": "<router_pubkey>"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.187125+00:00"
+      },
+      {
+        "node": "router",
+        "command": "lncli --network=regtest listpeers",
+        "outcome": "returned",
+        "output": {
+          "peers": [
+            {
+              "pub_key": "<alice_pubkey>"
+            },
+            {
+              "pub_key": "<bob_pubkey>"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.206849+00:00"
+      },
+      {
+        "node": "bob",
+        "command": "lncli --network=regtest listpeers",
+        "outcome": "returned",
+        "output": {
+          "peers": [
+            {
+              "pub_key": "<router_pubkey>"
+            },
+            {
+              "pub_key": "<alice_pubkey>"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.227031+00:00"
+      },
+      {
+        "node": "alice",
+        "command": "lncli --network=regtest listpeers",
+        "outcome": "returned",
+        "output": {
+          "peers": [
+            {
+              "pub_key": "<router_pubkey>"
+            },
+            {
+              "pub_key": "<bob_pubkey>"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.248767+00:00"
+      },
+      {
+        "node": "router",
+        "command": "lncli --network=regtest listpeers",
+        "outcome": "returned",
+        "output": {
+          "peers": [
+            {
+              "pub_key": "<alice_pubkey>"
+            },
+            {
+              "pub_key": "<bob_pubkey>"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.268779+00:00"
+      },
+      {
+        "node": "bob",
+        "command": "lncli --network=regtest listpeers",
+        "outcome": "returned",
+        "output": {
+          "peers": [
+            {
+              "pub_key": "<alice_pubkey>"
+            },
+            {
+              "pub_key": "<router_pubkey>"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.288217+00:00"
+      },
+      {
+        "node": "alice",
+        "command": "lncli --network=regtest listchannels",
+        "outcome": "returned",
+        "output": {
+          "channels": [
+            {
+              "remote_pubkey": "<router_pubkey>",
+              "active": true,
+              "capacity": "1000000",
+              "local_balance": "986528",
+              "remote_balance": "10001"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.313000+00:00"
+      },
+      {
+        "node": "router",
+        "command": "lncli --network=regtest listchannels",
+        "outcome": "returned",
+        "output": {
+          "channels": [
+            {
+              "remote_pubkey": "<alice_pubkey>",
+              "active": true,
+              "capacity": "1000000",
+              "local_balance": "10001",
+              "remote_balance": "986528"
+            },
+            {
+              "remote_pubkey": "<bob_pubkey>",
+              "active": true,
+              "capacity": "1000000",
+              "local_balance": "986530",
+              "remote_balance": "10000"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.332992+00:00"
+      },
+      {
+        "node": "bob",
+        "command": "lncli --network=regtest listchannels",
+        "outcome": "returned",
+        "output": {
+          "channels": [
+            {
+              "remote_pubkey": "<router_pubkey>",
+              "active": true,
+              "capacity": "1000000",
+              "local_balance": "10000",
+              "remote_balance": "986530"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.352399+00:00"
+      },
+      {
+        "node": "alice",
+        "command": "lncli --network=regtest listpeers",
+        "outcome": "returned",
+        "output": {
+          "peers": [
+            {
+              "pub_key": "<router_pubkey>"
+            },
+            {
+              "pub_key": "<bob_pubkey>"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.371366+00:00"
+      },
+      {
+        "node": "router",
+        "command": "lncli --network=regtest listpeers",
+        "outcome": "returned",
+        "output": {
+          "peers": [
+            {
+              "pub_key": "<alice_pubkey>"
+            },
+            {
+              "pub_key": "<bob_pubkey>"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.390441+00:00"
+      },
+      {
+        "node": "bob",
+        "command": "lncli --network=regtest listpeers",
+        "outcome": "returned",
+        "output": {
+          "peers": [
+            {
+              "pub_key": "<alice_pubkey>"
+            },
+            {
+              "pub_key": "<router_pubkey>"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.416124+00:00"
+      },
+      {
+        "node": "alice",
+        "command": "lncli --network=regtest listpeers",
+        "outcome": "returned",
+        "output": {
+          "peers": [
+            {
+              "pub_key": "<router_pubkey>"
+            },
+            {
+              "pub_key": "<bob_pubkey>"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.435433+00:00"
+      },
+      {
+        "node": "router",
+        "command": "lncli --network=regtest listpeers",
+        "outcome": "returned",
+        "output": {
+          "peers": [
+            {
+              "pub_key": "<alice_pubkey>"
+            },
+            {
+              "pub_key": "<bob_pubkey>"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.453406+00:00"
+      },
+      {
+        "node": "bob",
+        "command": "lncli --network=regtest listpeers",
+        "outcome": "returned",
+        "output": {
+          "peers": [
+            {
+              "pub_key": "<router_pubkey>"
+            },
+            {
+              "pub_key": "<alice_pubkey>"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.472240+00:00"
+      },
+      {
+        "node": "alice",
+        "command": "lncli --network=regtest disconnect <bob_pubkey>",
+        "outcome": "returned",
+        "output": {
+          "status": "disconnect initiated"
+        },
+        "output_scope": "cli_response",
+        "observed_at_utc": "2026-10-22T18:53:14.491535+00:00"
+      },
+      {
+        "node": "alice",
+        "command": "lncli --network=regtest listchannels",
+        "outcome": "returned",
+        "output": {
+          "channels": [
+            {
+              "remote_pubkey": "<router_pubkey>",
+              "active": true,
+              "capacity": "1000000",
+              "local_balance": "986528",
+              "remote_balance": "10001"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.510864+00:00"
+      },
+      {
+        "node": "router",
+        "command": "lncli --network=regtest listchannels",
+        "outcome": "returned",
+        "output": {
+          "channels": [
+            {
+              "remote_pubkey": "<alice_pubkey>",
+              "active": true,
+              "capacity": "1000000",
+              "local_balance": "10001",
+              "remote_balance": "986528"
+            },
+            {
+              "remote_pubkey": "<bob_pubkey>",
+              "active": true,
+              "capacity": "1000000",
+              "local_balance": "986530",
+              "remote_balance": "10000"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.530965+00:00"
+      },
+      {
+        "node": "bob",
+        "command": "lncli --network=regtest listchannels",
+        "outcome": "returned",
+        "output": {
+          "channels": [
+            {
+              "remote_pubkey": "<router_pubkey>",
+              "active": true,
+              "capacity": "1000000",
+              "local_balance": "10000",
+              "remote_balance": "986530"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.549192+00:00"
+      },
+      {
+        "node": "alice",
+        "command": "lncli --network=regtest listpeers",
+        "outcome": "returned",
+        "output": {
+          "peers": [
+            {
+              "pub_key": "<router_pubkey>"
+            },
+            {
+              "pub_key": "<bob_pubkey>"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.568425+00:00"
+      },
+      {
+        "node": "router",
+        "command": "lncli --network=regtest listpeers",
+        "outcome": "returned",
+        "output": {
+          "peers": [
+            {
+              "pub_key": "<alice_pubkey>"
+            },
+            {
+              "pub_key": "<bob_pubkey>"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.587663+00:00"
+      },
+      {
+        "node": "bob",
+        "command": "lncli --network=regtest listpeers",
+        "outcome": "returned",
+        "output": {
+          "peers": [
+            {
+              "pub_key": "<router_pubkey>"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.607564+00:00"
+      },
+      {
+        "node": "alice",
+        "command": "lncli --network=regtest listchannels",
+        "outcome": "returned",
+        "output": {
+          "channels": [
+            {
+              "remote_pubkey": "<router_pubkey>",
+              "active": true,
+              "capacity": "1000000",
+              "local_balance": "986528",
+              "remote_balance": "10001"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.879790+00:00"
+      },
+      {
+        "node": "router",
+        "command": "lncli --network=regtest listchannels",
+        "outcome": "returned",
+        "output": {
+          "channels": [
+            {
+              "remote_pubkey": "<alice_pubkey>",
+              "active": true,
+              "capacity": "1000000",
+              "local_balance": "10001",
+              "remote_balance": "986528"
+            },
+            {
+              "remote_pubkey": "<bob_pubkey>",
+              "active": true,
+              "capacity": "1000000",
+              "local_balance": "986530",
+              "remote_balance": "10000"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.898937+00:00"
+      },
+      {
+        "node": "bob",
+        "command": "lncli --network=regtest listchannels",
+        "outcome": "returned",
+        "output": {
+          "channels": [
+            {
+              "remote_pubkey": "<router_pubkey>",
+              "active": true,
+              "capacity": "1000000",
+              "local_balance": "10000",
+              "remote_balance": "986530"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.918543+00:00"
+      },
+      {
+        "node": "alice",
+        "command": "lncli --network=regtest listpeers",
+        "outcome": "returned",
+        "output": {
+          "peers": [
+            {
+              "pub_key": "<router_pubkey>"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.937296+00:00"
+      },
+      {
+        "node": "router",
+        "command": "lncli --network=regtest listpeers",
+        "outcome": "returned",
+        "output": {
+          "peers": [
+            {
+              "pub_key": "<alice_pubkey>"
+            },
+            {
+              "pub_key": "<bob_pubkey>"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.956970+00:00"
+      },
+      {
+        "node": "bob",
+        "command": "lncli --network=regtest listpeers",
+        "outcome": "returned",
+        "output": {
+          "peers": [
+            {
+              "pub_key": "<router_pubkey>"
+            }
+          ]
+        },
+        "output_scope": "selected_json_fields",
+        "observed_at_utc": "2026-10-22T18:53:14.979155+00:00"
+      }
+    ],
+    "omitted_count": 0
+  },
+  "limitations": [
+    "In-app browser only; second engine pending",
+    "Nathaniel and independent learner review pending"
+  ]
+}

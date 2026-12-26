@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="The bare basics of Lightning before you run a node: why it exists, channels, paying through other nodes and what node software does."
+    />
+    <title>Lightning basics · Lightning Training Ground</title>
+    <link rel="stylesheet" href="shared/tokens.css" /><link
+      rel="stylesheet"
+      href="style.css"
+    /><link rel="stylesheet" href="foundations.css" /><link rel="stylesheet" href="basics.css" />
+    <script src="shared/dom.js" defer></script
+    ><script src="shared/format.js" defer></script
+    ><script src="basics.js" defer></script>
+  </head>
+  <body class="foundations-page basics-page">
+    <aside class="sidebar">
+      <a class="brand" href="welcome.html"
+        ><span class="brand-icon">ϟ</span
+        ><span>LIGHTNING<span class="brand-second">TRAINING GROUND</span></span></a
+      >
+      <div class="side-label">LEARNING SPACE</div>
+      <nav class="foundation-nav" aria-label="Learning areas">
+        <a class="selected" href="basics.html" aria-current="page"
+          ><span>00</span> Lightning basics<small>Concepts before you start</small></a
+        >
+        <a href="foundations.html"
+          ><span>01</span> Network foundations<small>Nodes, peers &amp; channels</small></a
+        >
+        <a href="index.html"
+          ><span>02</span> Failure Lab<small>Three experiments to explore</small></a
+        >
+      </nav>
+      <div class="side-bottom"
+        ><span class="outline-dot"></span> CONCEPT ILLUSTRATIONS<div
+          >Step through each picture.<br />Try the other choice.<br />Start over whenever you
+          like.</div
+        ><span class="version-label">STAGE 00 · BEFORE YOU START</span></div
+      >
+    </aside>
+    <div class="main-shell">
+      <header class="topbar"
+        ><div><a href="welcome.html">Overview</a> <span>/</span> Lightning basics</div
+        ><a href="help.html">Setup &amp; help</a></header
+      >
+      <main>
+        <div class="eyebrow">LIGHTNING BASICS <span>STAGE 00</span></div>
+        <div class="title-row"
+          ><div
+            ><h1>Lightning basics</h1
+            ><p class="intro"
+              >The ideas you need before you run or manage a Lightning node. Five short parts.</p
+            ></div
+          ></div
+        >
+        <div class="mode-banner"
+          ><span class="mode-label">CONCEPT ILLUSTRATION</span
+          ><p
+            >These pictures explain ideas. No nodes, commands or payments run on this page, and the
+            amounts are examples. From Network foundations on, you work with real test nodes.</p
+          ></div
+        >
+
+        <nav class="basics-parts" aria-label="Parts of Lightning basics">
+          <a href="#bitcoin" data-part="bitcoin"><span>START</span>Bitcoin background</a>
+          <a href="#why" data-part="why"><span>0.1</span>Why Lightning exists</a>
+          <a href="#channel" data-part="channel"><span>0.2</span>A channel is a shared balance</a>
+          <a href="#through" data-part="through"><span>0.3</span>Paying through other nodes</a>
+          <a href="#node" data-part="node"><span>0.4</span>What node software is</a>
+        </nav>
+
+        <!-- Bitcoin primer -->
+        <section id="bitcoin" class="basics-part" aria-labelledby="bitcoin-heading">
+          <div class="part-heading"
+            ><span class="eyebrow">START HERE</span
+            ><h2 id="bitcoin-heading" tabindex="-1">Bitcoin background</h2
+            ><p
+              >Lightning is built on Bitcoin. You don’t need to own any bitcoin for this course, and
+              you don’t need to be an expert. These five ideas come up everywhere.</p
+            ></div
+          >
+          <div class="primer-grid">
+            <article class="primer-card"
+              ><span class="primer-icon" aria-hidden="true">₿</span><h3>Bitcoin and sats</h3
+              ><p
+                >Bitcoin is the currency. Amounts in Lightning are usually counted in
+                <strong>sats</strong> (satoshis).</p
+              ><p class="primer-fact">1 bitcoin = 100,000,000 sats</p></article
+            >
+            <article class="primer-card"
+              ><span class="primer-icon" aria-hidden="true">⇄</span><h3>A transaction</h3
+              ><p
+                >A signed message that moves bitcoin from one owner to another. Everyone on the
+                network can check it.</p
+              ></article
+            >
+            <article class="primer-card"
+              ><span class="primer-icon" aria-hidden="true">▦</span><h3>Blocks and confirmations</h3
+              ><p
+                >Transactions wait until a miner puts them in a <strong>block</strong>. Each block
+                added on top is one more <strong>confirmation</strong>, which makes the payment
+                harder to reverse.</p
+              ><p class="primer-fact">A new block about every 10 minutes, on average</p></article
+            >
+            <article class="primer-card"
+              ><span class="primer-icon" aria-hidden="true">⛁</span><h3>On-chain fees</h3
+              ><p
+                >Each transaction pays a fee to the miner. Fees rise when many people want space in
+                the next blocks.</p
+              ></article
+            >
+            <article class="primer-card"
+              ><span class="primer-icon" aria-hidden="true">⚿</span><h3>Keys and the seed</h3
+              ><p
+                >Private keys control funds. A <strong>seed</strong> (a list of words) backs them
+                up. Whoever has the keys or the seed controls the money.</p
+              ></article
+            >
+          </div>
+          <p class="part-note"
+            ><strong>On-chain</strong> means “recorded in the Bitcoin blockchain”. Keep that word in
+            mind: the next part compares on-chain payments with Lightning payments.</p
+          >
+          <div class="part-foot"
+            ><a
+              class="read-more"
+              href="https://github.com/lnbook/lnbook/blob/develop/appendix_bitcoin_fundamentals_review.asciidoc"
+              >Read more: Bitcoin fundamentals review (Mastering the Lightning Network)</a
+            ><a class="next-part" href="#why">Next: Why Lightning exists →</a></div
+          >
+        </section>
+
+        <!-- 0.1 Why Lightning exists -->
+        <section id="why" class="basics-part" aria-labelledby="why-heading" hidden>
+          <div class="part-heading"
+            ><span class="eyebrow">PART 0.1</span
+            ><h2 id="why-heading" tabindex="-1">Why Lightning exists</h2
+            ><p
+              >Bitcoin is very good at secure, final settlement, but it can’t carry everyone’s
+              everyday payments. Lightning adds a fast payments layer on top of it.</p
+            ></div
+          >
+          <div class="panel scene">
+            <div class="panel-heading"
+              ><h3>Two layers, one currency</h3
+              ><span class="illustration-tag">ILLUSTRATION</span></div
+            >
+            <div class="layers">
+              <div class="layer layer-ln"
+                ><span class="layer-tag">LAYER 2 · PAYMENTS</span><h4>Lightning</h4
+                ><p
+                  >Fast everyday payments between people who have channels. Payments are final in
+                  seconds, fees are usually tiny, and the payments aren’t recorded on Bitcoin.</p
+                ></div
+              >
+              <div class="layer-links" aria-hidden="true"
+                ><span>↑ Open a channel: move bitcoin in</span
+                ><span>↓ Close a channel: settle back</span></div
+              >
+              <div class="layer layer-btc"
+                ><span class="layer-tag">LAYER 1 · SETTLEMENT</span><h4>Bitcoin</h4
+                ><p
+                  >Every node checks and stores every transaction, forever. That makes it secure and
+                  final, but space is limited: a few thousand transactions per block, and a new
+                  block about every 10 minutes.</p
+                ></div
+              >
+            </div>
+          </div>
+          <div class="problem-grid">
+            <article class="problem"
+              ><h3>Limited space</h3
+              ><p
+                >A few thousand transactions per block can’t cover the world’s coffees, tips and app
+                payments.</p
+              ><p class="answer"
+                ><strong>Lightning:</strong> payments aren’t recorded on Bitcoin, so they don’t
+                compete for block space.</p
+              ></article
+            >
+            <article class="problem"
+              ><h3>Waiting</h3
+              ><p
+                >An on-chain payment is safe to count on only after it’s in a block. A shop can’t
+                make a customer wait 10 minutes or more at the till.</p
+              ><p class="answer"
+                ><strong>Lightning:</strong> a payment is final within seconds and can’t be
+                reversed.</p
+              ></article
+            >
+            <article class="problem"
+              ><h3>Fees</h3
+              ><p
+                >When blocks are busy, on-chain fees rise, and the fee can be more than a small
+                payment is worth.</p
+              ><p class="answer"
+                ><strong>Lightning:</strong> fees are usually tiny, so small and frequent payments
+                make sense.</p
+              ></article
+            >
+          </div>
+          <div class="takeaway wide-takeaway"
+            ><h3>Why this matters for Bitcoin</h3
+            ><p
+              >Bitcoin stays small enough that anyone can run a node and check the rules, while
+              Lightning carries the everyday payments. Both use the same bitcoin: Lightning isn’t a
+              new coin, and users keep control of their funds. It also makes new uses practical:
+              paying per article or per second of streaming, tips, and payments between machines.</p
+            ></div
+          >
+          <h3 class="try-heading">Try it: same payment, two ways</h3>
+          <p class="try-intro"
+            >Alice and Bob already share a Lightning channel. Pay Bob both ways and compare what
+            happens on Bitcoin.</p
+          >
+          <div class="panel scene">
+            <div class="panel-heading"
+              ><h3>Same payment, two ways</h3
+              ><span class="illustration-tag">ILLUSTRATION</span></div
+            >
+            <div class="why-lanes">
+              <div class="lane">
+                <h4>On-chain</h4>
+                <div class="chain" id="why-chain" aria-label="Bitcoin blockchain"></div>
+                <div class="waiting" aria-label="Waiting for a block"
+                  ><span class="waiting-label">WAITING FOR A BLOCK</span
+                  ><div id="why-waiting" class="waiting-items"></div
+                ></div>
+                <div class="scene-actions"
+                  ><button id="why-onchain" class="action"
+                    >Alice pays Bob 5,000 sats on-chain</button
+                  ><button id="why-mine" class="action secondary"
+                    >Add the next block<small>about 10 min on average</small></button
+                  ></div
+                >
+              </div>
+              <div class="lane">
+                <h4>Over Lightning</h4>
+                <div class="channel-card">
+                  <div class="channel-ends"><span>Alice</span><span>Bob</span></div>
+                  <div class="balance-bar" id="why-bar"></div>
+                  <div class="channel-amounts" id="why-amounts"></div>
+                  <p class="channel-caption">Channel opened in block 3 · capacity 100,000 sats</p>
+                </div>
+                <div class="scene-actions"
+                  ><button id="why-ln" class="action"
+                    >Alice pays Bob 5,000 sats over Lightning</button
+                  ><button id="why-ln-many" class="action secondary"
+                    >Send 10 small payments<small>1,000 sats each</small></button
+                  ></div
+                >
+              </div>
+            </div>
+            <dl class="scene-counts" id="why-counts"></dl>
+            <p class="scene-status" id="why-status" role="status" aria-live="polite"></p>
+            <div class="scene-foot"
+              ><button id="why-reset" class="text-button">Start over</button></div
+            >
+          </div>
+          <div class="takeaway-grid">
+            <div class="takeaway"
+              ><h3>What Lightning changes</h3
+              ><p
+                >Payments inside a channel don’t wait for blocks or pay a miner. Only opening and
+                closing the channel are recorded on Bitcoin.</p
+              ></div
+            >
+            <div class="takeaway"
+              ><h3>What it costs</h3
+              ><ul
+                ><li>Opening a channel is itself an on-chain transaction, with a fee.</li
+                ><li>Your node has to be online to send and receive.</li
+                ><li>You can only send what’s on your side of a channel.</li></ul
+              ></div
+            >
+          </div>
+          <div class="mixup"
+            ><strong>Common mix-up:</strong> “Lightning is a separate coin” or “every Lightning
+            payment is a Bitcoin transaction.” Lightning moves the same bitcoin, and most payments
+            never touch the chain.</div
+          >
+          <dl class="terms"
+            ><div
+              ><dt>Lightning</dt
+              ><dd>A payments layer on top of Bitcoin, for fast payments inside channels.</dd></div
+            ><div
+              ><dt>Settlement</dt
+              ><dd
+                >The point where a payment is final. On Bitcoin, that’s when it’s recorded in a
+                block.</dd
+              ></div
+            ><div
+              ><dt>Channel</dt
+              ><dd
+                >Bitcoin two people lock together so they can pay each other. Part 0.2 explains
+                how.</dd
+              ></div
+            ></dl
+          >
+          <div class="part-foot"
+            ><a
+              class="read-more"
+              href="https://github.com/lnbook/lnbook/blob/develop/01_introduction.asciidoc"
+              >Read more: Introduction (Mastering the Lightning Network)</a
+            ><a class="next-part" href="#channel">Next: A channel is a shared balance →</a></div
+          >
+        </section>
+
+        <!-- 0.2 A channel is a shared balance -->
+        <section id="channel" class="basics-part" aria-labelledby="channel-heading" hidden>
+          <div class="part-heading"
+            ><span class="eyebrow">PART 0.2</span
+            ><h2 id="channel-heading" tabindex="-1">A channel is a shared balance</h2
+            ><p
+              >A channel is how two people pay each other without recording every payment on
+              Bitcoin. Here’s what it actually is, in three steps.</p
+            ></div
+          >
+          <ol class="channel-steps">
+            <li
+              ><span class="step-where onchain">ON-CHAIN · RECORDED ON BITCOIN</span
+              ><h3>1 · Open</h3
+              ><p
+                >Alice puts bitcoin into a shared account that needs <strong>both</strong> Alice’s
+                and Bob’s signatures to spend (a “2-of-2 multisig”). This one transaction is
+                recorded on Bitcoin.</p
+              ></li
+            >
+            <li
+              ><span class="step-where offchain">OFF-CHAIN · NOT RECORDED ON BITCOIN</span
+              ><h3>2 · Pay</h3
+              ><p
+                >Each payment is a new transaction that both sign, saying how the money is split
+                now. They keep it instead of broadcasting it, and cancel the previous version.</p
+              ></li
+            >
+            <li
+              ><span class="step-where onchain">ON-CHAIN · RECORDED ON BITCOIN</span
+              ><h3>3 · Close</h3
+              ><p
+                >Either of them records the latest split on Bitcoin. Each gets their share back in
+                their own wallet.</p
+              ></li
+            >
+          </ol>
+          <h3 class="try-heading">Try it</h3>
+          <p class="try-intro"
+            >Alice opened a channel with Bob and put in 100,000 sats. Send payments both ways, then
+            close it, or see what happens if Alice tries to cheat.</p
+          >
+          <div class="panel scene">
+            <div class="panel-heading"
+              ><h3>One channel, two sides</h3
+              ><span class="illustration-tag">ILLUSTRATION</span></div
+            >
+            <div class="channel-stage">
+              <div class="party">Alice</div>
+              <div class="channel-card wide">
+                <div class="balance-bar large" id="channel-bar"></div>
+                <div class="channel-amounts" id="channel-amounts"></div>
+                <p class="channel-caption" id="channel-capacity"></p>
+              </div>
+              <div class="party">Bob</div>
+            </div>
+            <div
+              class="versions"
+              id="channel-versions"
+              aria-label="Signed versions of the split"
+            ></div>
+            <div class="mini-chain" id="channel-chain" aria-label="Bitcoin blockchain"></div>
+            <div class="scene-controls">
+              <div class="amount-choice" role="group" aria-label="Payment amount"
+                ><span>Amount</span><button data-amount="1000" aria-pressed="false">1,000</button
+                ><button data-amount="10000" aria-pressed="true">10,000</button
+                ><button data-amount="25000" aria-pressed="false">25,000</button></div
+              >
+              <div class="scene-actions row"
+                ><button id="channel-a2b" class="action">Alice pays Bob</button
+                ><button id="channel-b2a" class="action">Bob pays Alice</button
+                ><button id="channel-close" class="action secondary">Close the channel</button
+                ><button id="channel-cheat" class="action secondary"
+                  >What if Alice broadcasts an old version?</button
+                ></div
+              >
+            </div>
+            <dl class="scene-counts" id="channel-counts"></dl>
+            <p class="scene-status" id="channel-status" role="status" aria-live="polite"></p>
+            <div class="scene-foot"
+              ><button id="channel-reset" class="text-button"
+                >Open a new channel (start over)</button
+              ></div
+            >
+          </div>
+          <div class="takeaway-grid">
+            <div class="takeaway"
+              ><h3>Why can’t someone use an old version?</h3
+              ><p
+                >When Alice and Bob cancel an old version, each gives the other a key that punishes
+                anyone who uses it. If Alice broadcasts an old version, her share is time-locked for
+                a while, so Bob’s node has time to notice and take the whole channel balance.
+                Cheating risks losing everything. It only works if Bob’s node is online and
+                watching, which is one reason node operators keep their nodes running.</p
+              ></div
+            >
+            <div class="trivia"
+              ><span class="trivia-tag">QUICK QUESTION</span
+              ><h3
+                >This channel holds 100,000 sats. What’s the most it can move over its whole
+                life?</h3
+              ><button
+                id="channel-trivia-toggle"
+                class="text-button"
+                aria-expanded="false"
+                aria-controls="channel-trivia-answer"
+              >
+                Show the answer </button
+              ><div id="channel-trivia-answer" hidden
+                ><p
+                  ><strong>There’s no fixed limit.</strong> Sats can go back and forth as many times
+                  as the two sides like, so a 100,000-sat channel can move millions over its life.
+                  Only each single payment is limited, by what the sender has on their side. Watch
+                  “Total moved” in the scene above.</p
+                ><p
+                  >That’s also why nobody knows exactly how much the Lightning Network moves. Anyone
+                  can see how much bitcoin is locked in public channels, but the payments inside
+                  them aren’t published.</p
+                ></div
+              ></div
+            >
+          </div>
+          <div class="mixup"
+            ><strong>Common mix-up:</strong> “every payment is recorded on Bitcoin” or “paying
+            changes the channel’s size.” The total stays fixed; only the split between the two sides
+            moves. Bitcoin records the channel opening and closing, not the payments in
+            between.</div
+          >
+          <dl class="terms"
+            ><div
+              ><dt>Capacity</dt
+              ><dd>The total amount locked in the channel. Payments don’t change it.</dd></div
+            ><div
+              ><dt>Your side</dt
+              ><dd
+                >The part of the capacity you can send. The other side is what you can receive.</dd
+              ></div
+            ><div
+              ><dt>2-of-2 multisig</dt
+              ><dd>A bitcoin address that needs both people’s signatures to spend from it.</dd></div
+            ></dl
+          >
+          <details class="deeper"
+            ><summary>The technical names, if you want them</summary
+            ><p
+              >The opening transaction is the <strong>funding transaction</strong>. Each signed
+              version of the split is a <strong>commitment transaction</strong>. Cancelling an old
+              one is <strong>revocation</strong>, and taking the balance after a cheat is the
+              <strong>penalty</strong> (or justice) transaction. A <strong>watchtower</strong> is a
+              service that watches for cheating while your node is offline. Closing by broadcasting
+              your latest version alone is a <strong>force close</strong>; closing together with the
+              other side is a cooperative close.</p
+            ></details
+          >
+          <p class="part-note"
+            >Simplified: real channels keep a small amount on each side that can’t be sent. You’ll
+            see why in Failure Lab →
+            <a href="index.html?scenario=outbound-liquidity">Outbound liquidity</a>.</p
+          >
+          <div class="part-foot"
+            ><a
+              class="read-more"
+              href="https://github.com/lnbook/lnbook/blob/develop/07_payment_channels.asciidoc"
+              >Read more: Payment channels (Mastering the Lightning Network)</a
+            ><a class="next-part" href="#through">Next: Paying through other nodes →</a></div
+          >
+        </section>
+
+        <!-- 0.3 Paying through other nodes -->
+        <section id="through" class="basics-part" aria-labelledby="through-heading" hidden>
+          <div class="part-heading"
+            ><span class="eyebrow">PART 0.3</span
+            ><h2 id="through-heading" tabindex="-1">Paying through a node you don’t trust</h2
+            ><p
+              >Alice wants to pay Bob 10,000 sats, but she has no channel with Bob. Router has a
+              channel with each of them. Step through the payment.</p
+            ></div
+          >
+          <div class="panel scene">
+            <div class="panel-heading"
+              ><h3>Alice → Router → Bob</h3><span class="illustration-tag">ILLUSTRATION</span></div
+            >
+            <ol class="steps" id="through-steps" aria-label="Payment steps"></ol>
+            <div class="route">
+              <div class="route-node" id="node-alice"
+                ><strong>Alice</strong><small>Pays</small></div
+              >
+              <div class="route-channel"
+                ><div class="balance-bar" id="through-bar-ar"></div
+                ><div class="channel-amounts" id="through-amounts-ar"></div
+                ><div class="lock-slot" id="through-lock-ar"></div
+              ></div>
+              <div class="route-node" id="node-router"
+                ><strong>Router</strong><small>Forwards · fee 10&nbsp;sats</small></div
+              >
+              <div class="route-channel"
+                ><div class="balance-bar" id="through-bar-rb"></div
+                ><div class="channel-amounts" id="through-amounts-rb"></div
+                ><div class="lock-slot" id="through-lock-rb"></div
+              ></div>
+              <div class="route-node" id="node-bob"
+                ><strong>Bob</strong><small>Gets paid</small></div
+              >
+            </div>
+            <div class="secret-row" id="through-secret"></div>
+            <div class="scene-actions row" id="through-actions"></div>
+            <p class="scene-status" id="through-status" role="status" aria-live="polite"></p>
+            <div class="scene-foot"
+              ><button id="through-reset" class="text-button">Start over</button></div
+            >
+          </div>
+          <div class="mixup"
+            ><strong>Common mix-up:</strong> “The node in the middle holds my money, or could take
+            it.” Router can only claim Alice’s payment with Bob’s secret, and Bob reveals it only
+            when he gets paid. Either everyone is paid, or nobody is.</div
+          >
+          <dl class="terms"
+            ><div
+              ><dt>Invoice</dt
+              ><dd>A payment request from the receiver. It carries the lock.</dd></div
+            ><div
+              ><dt>Routing node</dt
+              ><dd>A node that forwards other people’s payments, usually for a small fee.</dd></div
+            ><div
+              ><dt>HTLC</dt
+              ><dd
+                >Hash time-locked contract: the lock (“hash”) plus a deadline (“time lock”) that
+                returns the money if nobody claims it.</dd
+              ></div
+            ></dl
+          >
+          <details class="deeper"
+            ><summary>The technical names, if you want them</summary
+            ><p
+              >Bob’s secret is the <strong>payment preimage</strong>. The lock is the
+              <strong>payment hash</strong>, a fingerprint of the secret: anyone can check that a
+              secret fits it, but nobody can work out the secret from it. The deadline is a block
+              height, and each hop gets a slightly shorter one so refunds unwind from Bob back to
+              Alice. The preimage also serves as Alice’s proof of payment.</p
+            ><p
+              >Router also needed enough sats on its side of the Router–Bob channel to forward the
+              payment. That’s liquidity, which later stages cover in depth.</p
+            ></details
+          >
+          <div class="part-foot"
+            ><a
+              class="read-more"
+              href="https://github.com/lnbook/lnbook/blob/develop/08_routing_htlcs.asciidoc"
+              >Read more: Routing on a network of payment channels (Mastering the Lightning
+              Network)</a
+            ><a class="next-part" href="#node">Next: What node software is →</a></div
+          >
+        </section>
+
+        <!-- 0.4 What Lightning node software is -->
+        <section id="node" class="basics-part" aria-labelledby="node-heading" hidden>
+          <div class="part-heading"
+            ><span class="eyebrow">PART 0.4</span
+            ><h2 id="node-heading" tabindex="-1">What Lightning node software is</h2
+            ><p
+              >Alice, Router and Bob are each a Lightning node: software running on a computer.
+              Select each part to see what it does and why it matters to you.</p
+            ></div
+          >
+          <div class="panel scene">
+            <div class="panel-heading"
+              ><h3>Inside a Lightning node</h3
+              ><span class="illustration-tag">ILLUSTRATION</span></div
+            >
+            <div class="node-layout">
+              <div class="node-stack" role="group" aria-label="Parts of a Lightning node">
+                <button class="stack-part stack-you" data-part-id="you" aria-pressed="false"
+                  >You and your apps<small>Commands, dashboards, wallets</small></button
+                >
+                <div class="stack-server">
+                  <span class="stack-label">YOUR SERVER · RUNS ALL THE TIME</span>
+                  <button class="stack-part stack-ln" data-part-id="ln" aria-pressed="true"
+                    >Lightning node software<small>For example LND</small></button
+                  >
+                  <button class="stack-part stack-btc" data-part-id="btc" aria-pressed="false"
+                    >Bitcoin node<small>For example Bitcoin Core</small></button
+                  >
+                </div>
+                <button class="stack-part stack-peers" data-part-id="peers" aria-pressed="false"
+                  >Peers<small>Other Lightning nodes</small></button
+                >
+                <button class="stack-part stack-chain" data-part-id="chain" aria-pressed="false"
+                  >Bitcoin network<small>Miners and the Bitcoin blockchain</small></button
+                >
+              </div>
+              <div class="node-detail" id="node-detail" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="view-row">
+            <h3>Running one: what you’re responsible for</h3>
+            <div class="segmented" role="group" aria-label="Point of view"
+              ><button data-view="operator" aria-pressed="true">Operator</button
+              ><button data-view="manager" aria-pressed="false">Manager</button></div
+            >
+          </div>
+          <div class="duty-grid" id="duty-operator">
+            <article class="duty"
+              ><span>01</span><h4>Stay online</h4
+              ><p
+                >Peers can’t reach a node that’s offline, so payments to it or through it fail.
+                Channels stay funded but can’t be used.</p
+              ><a href="foundations.html">Network foundations</a> ·
+              <a href="index.html?scenario=disconnected-peer"
+                >Failure Lab: Disconnected peer</a
+              ></article
+            >
+            <article class="duty"
+              ><span>02</span><h4>Liquidity in the right place</h4
+              ><p
+                >You can send only what’s on your side of your channels, and receive only what’s on
+                the other side.</p
+              ><a href="index.html?scenario=outbound-liquidity"
+                >Failure Lab: Outbound liquidity</a
+              ></article
+            >
+            <article class="duty"
+              ><span>03</span><h4>Keys and backups</h4
+              ><p
+                >The seed restores on-chain funds. Channel funds need a separate channel backup.
+                Never restore an old copy of the node’s data: it can lose funds.</p
+              ><em>Covered in a later stage</em></article
+            >
+          </div>
+          <div class="duty-grid" id="duty-manager" hidden>
+            <article class="duty"
+              ><span>COSTS</span><h4>What it costs</h4
+              ><ul
+                ><li>On-chain fees to open and close channels.</li
+                ><li>Bitcoin locked in channels instead of available elsewhere.</li
+                ><li>A server that stays online, and staff time to watch it.</li></ul
+              ></article
+            >
+            <article class="duty"
+              ><span>RISKS</span><h4>What can go wrong</h4
+              ><ul
+                ><li>The keys sit on an internet-connected machine (a hot wallet).</li
+                ><li>Downtime means failed payments.</li
+                ><li>A lost seed or channel backup can mean lost funds.</li></ul
+              ></article
+            >
+            <article class="duty"
+              ><span>ASK</span><h4>Questions for your team</h4
+              ><ul
+                ><li
+                  >How are the seed and channel backups stored, and has a restore been
+                  practised?</li
+                ><li>How will we know if the node goes offline?</li
+                ><li>How much is locked in channels, and why there?</li></ul
+              ></article
+            >
+          </div>
+          <div class="mixup"
+            ><strong>Common mix-up:</strong> “A Lightning node is just a wallet app.” It’s server
+            software that stays online, holds keys, keeps channels open with peers and depends on a
+            Bitcoin node. Running it is an ongoing job.</div
+          >
+          <dl class="terms"
+            ><div
+              ><dt>Node software</dt
+              ><dd>The program that runs a Lightning node. This course uses LND.</dd></div
+            ><div><dt>Peer</dt><dd>Another Lightning node yours is connected to.</dd></div></dl
+          >
+          <div class="part-foot"
+            ><a
+              class="read-more"
+              href="https://github.com/lnbook/lnbook/blob/develop/05_node_operations.asciidoc"
+              >Read more: Operating a Lightning node (Mastering the Lightning Network)</a
+            ><a class="next-part primary-next" href="foundations.html"
+              >Continue: Network foundations, on real test nodes →</a
+            ></div
+          >
+        </section>
+
+        <footer
+          ><a href="welcome.html">Overview</a><a href="foundations.html">Network foundations →</a
+          ><span>OPEN SOURCE · CONCEPT ILLUSTRATIONS</span></footer
+        >
+      </main>
+    </div>
+  </body>
+</html>

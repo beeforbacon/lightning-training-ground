@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "network": "regtest",
+  "observer_id": "node_0",
+  "captured_at_utc": "2026-10-20T01:04:52.475741+00:00",
+  "payment_history_limit": 20,
+  "evidence": {
+    "node": {
+      "state": "present",
+      "at_utc": "2026-10-20T01:04:52.398791+00:00",
+      "value": {
+        "id": "node_0",
+        "version": "0.21.4-beta",
+        "synced_to_chain": true
+      }
+    },
+    "peers": {
+      "state": "present",
+      "at_utc": "2026-10-20T01:04:52.417721+00:00",
+      "value": [
+        "node_1"
+      ]
+    },
+    "channels": {
+      "state": "present",
+      "at_utc": "2026-10-20T01:04:52.438834+00:00",
+      "value": [
+        {
+          "id": "channel_0",
+          "peer_id": "node_1",
+          "active": true,
+          "capacity_sat": 1000000,
+          "local_balance_sat": 986528,
+          "local_reserve_sat": 10000,
+          "pending_htlc_count": 0,
+          "unsettled_balance_sat": 0
+        }
+      ]
+    },
+    "payment": {
+      "state": "present",
+      "at_utc": "2026-10-20T01:04:52.456535+00:00",
+      "value": {
+        "status": "FAILED",
+        "amount_msat": 10000000,
+        "fee_msat": 0,
+        "failure_reason": "FAILURE_REASON_NO_ROUTE",
+        "created_unix": 1792458291,
+        "attempts": []
+      }
+    },
+    "invoice": {
+      "state": "present",
+      "at_utc": "2026-10-20T01:04:52.475716+00:00",
+      "value": {
+        "amount_msat": 10000000,
+        "created_unix": 1792458291,
+        "expiry_seconds": 600,
+        "destination_id": "node_2"
+      }
+    },
+    "request": {
+      "state": "not_collected",
+      "at_utc": null,
+      "value": null
+    },
+    "submission": {
+      "state": "not_collected",
+      "at_utc": null,
+      "value": null
+    },
+    "candidate_route": {
+      "state": "present",
+      "at_utc": "2026-10-20T01:04:52.475741+00:00",
+      "value": {
+        "amount_msat": 10000000,
+        "fee_msat": 2000
+      }
+    }
+  }
+}

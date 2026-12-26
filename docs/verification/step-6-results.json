@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-10-20T01:05:23.739445+00:00",
+  "outcome": "passed",
+  "unit_test_count": 66,
+  "fixture_count": 14,
+  "accepted_run_count": 8,
+  "failed_development_attempt_count": 2,
+  "timings_seconds": {
+    "startup": {
+      "sample_count": 8,
+      "minimum": 6.924,
+      "median": 6.95,
+      "maximum": 6.964
+    },
+    "exercise_and_listener_check": {
+      "sample_count": 8,
+      "minimum": 8.957,
+      "median": 10.696,
+      "maximum": 14.484
+    },
+    "teardown": {
+      "sample_count": 8,
+      "minimum": 0.393,
+      "median": 0.468,
+      "maximum": 0.525
+    },
+    "total": {
+      "sample_count": 8,
+      "minimum": 16.364,
+      "median": 18.117,
+      "maximum": 21.916
+    }
+  },
+  "runs": [
+    {
+      "kind": "outbound-liquidity",
+      "run_id": "check-nibt73ez",
+      "checked_at_utc": "2026-10-20T00:58:52.133375+00:00",
+      "outcome": "passed",
+      "versions": {
+        "bitcoin": "/Satoshi:31.1.0/",
+        "alice": "0.21.4-beta commit=v0.21.4-beta",
+        "router": "0.21.4-beta commit=v0.21.4-beta",
+        "bob": "0.21.4-beta commit=v0.21.4-beta"
+      },
+      "checks": {
+        "owned_regtest_directory": true,
+        "bitcoin_regtest": true,
+        "bitcoin_has_no_peers": true,
+        "alice_regtest": true,
+        "alice_authenticated_rpc": true,
+        "alice_unauthenticated_rpc_rejected": true,
+        "alice_tls_and_macaroon_generated": true,
+        "alice_no_peers_or_channels": true,
+        "router_regtest": true,
+        "router_authenticated_rpc": true,
+        "router_unauthenticated_rpc_rejected": true,
+        "router_tls_and_macaroon_generated": true,
+        "router_no_peers_or_channels": true,
+        "bob_regtest": true,
+        "bob_authenticated_rpc": true,
+        "bob_unauthenticated_rpc_rejected": true,
+        "bob_tls_and_macaroon_generated": true,
+        "bob_no_peers_or_channels": true,
+        "local_listeners": true,
+        "owned_processes_stopped": true,
+        "clean_exit_codes": true,
+        "listeners_released": true,
+        "run_data_removed": true
+      },
+      "shutdown": {
+        "bob": 0,
+        "router": 0,
+        "alice": 0,
+        "bitcoin": 0
+      },
+      "timings_seconds": {
+        "startup": 6.934,
+        "exercise_and_listener_check": 10.539,
+        "teardown": 0.476,
+        "total": 17.948
+      },
+      "baseline_elapsed_seconds": 8.58,
+      "node_identity_commitment": "fdb973ceb31dbda37cf1ccde35b063995cc867f51a61ea583e3d1cb9f000d6ed",
+      "observer_input_sha256": "8c8033400923451bb7dc57c67bbbe28365bdc1f6523c99da16fe3a70d8a82edb"
+    },
+    {
+      "kind": "outbound-liquidity",
+      "run_id": "check-xeb7nql_",
+      "checked_at_utc": "2026-10-20T00:59:10.173812+00:00",
+      "outcome": "passed",
+      "versions": {
+        "bitcoin": "/Satoshi:31.1.0/",
+        "alice": "0.21.4-beta commit=v0.21.4-beta",
+        "router": "0.21.4-beta commit=v0.21.4-beta",
+        "bob": "0.21.4-beta commit=v0.21.4-beta"
+      },
+      "checks": {
+        "owned_regtest_directory": true,
+        "bitcoin_regtest": true,
+        "bitcoin_has_no_peers": true,
+        "alice_regtest": true,
+        "alice_authenticated_rpc": true,
+        "alice_unauthenticated_rpc_rejected": true,
+        "alice_tls_and_macaroon_generated": true,
+        "alice_no_peers_or_channels": true,
+        "router_regtest": true,
+        "router_authenticated_rpc": true,
+        "router_unauthenticated_rpc_rejected": true,
+        "router_tls_and_macaroon_generated": true,
+        "router_no_peers_or_channels": true,
+        "bob_regtest": true,
+        "bob_authenticated_rpc": true,
+        "bob_unauthenticated_rpc_rejected": true,
+        "bob_tls_and_macaroon_generated": true,
+        "bob_no_peers_or_channels": true,
+        "local_listeners": true,
+        "owned_processes_stopped": true,
+        "clean_exit_codes": true,
+        "listeners_released": true,
+        "run_data_removed": true
+      },
+      "shutdown": {
+        "bob": 0,
+        "router": 0,
+        "alice": 0,
+        "bitcoin": 0
+      },
+      "timings_seconds": {
+        "startup": 6.924,
+        "exercise_and_listener_check": 10.55,
+        "teardown": 0.525,
+        "total": 18.0
+      },
+      "baseline_elapsed_seconds": 8.537,
+      "node_identity_commitment": "08327740e414349e7806bad7be22fb76650301e4927eb16ea8f92c1c4724d793",
+      "observer_input_sha256": "84b9bad862f9ba19b94a30ceda47a41d6a7d7ebc82131651170da33899a99b90"
+    },
+    {
+      "kind": "disconnected-peer",
+      "run_id": "check-82k8k87y",
+      "checked_at_utc": "2026-10-20T00:59:56.631359+00:00",
+      "outcome": "passed",
+      "versions": {
+        "bitcoin": "/Satoshi:31.1.0/",
+        "alice": "0.21.4-beta commit=v0.21.4-beta",
+        "router": "0.21.4-beta commit=v0.21.4-beta",
+        "bob": "0.21.4-beta commit=v0.21.4-beta"
+      },
+      "checks": {
+        "owned_regtest_directory": true,
+        "bitcoin_regtest": true,
+        "bitcoin_has_no_peers": true,
+        "alice_regtest": true,
+        "alice_authenticated_rpc": true,
+        "alice_unauthenticated_rpc_rejected": true,
+        "alice_tls_and_macaroon_generated": true,
+        "alice_no_peers_or_channels": true,
+        "router_regtest": true,
+        "router_authenticated_rpc": true,
+        "router_unauthenticated_rpc_rejected": true,
+        "router_tls_and_macaroon_generated": true,
+        "router_no_peers_or_channels": true,
+        "bob_regtest": true,
+        "bob_authenticated_rpc": true,
+        "bob_unauthenticated_rpc_rejected": true,
+        "bob_tls_and_macaroon_generated": true,
+        "bob_no_peers_or_channels": true,
+        "local_listeners": true,
+        "owned_processes_stopped": true,
+        "clean_exit_codes": true,
+        "listeners_released": true,
+        "run_data_removed": true
+      },
+      "shutdown": {
+        "bob": 0,
+        "router": 0,
+        "alice": 0,
+        "bitcoin": 0
+      },
+      "timings_seconds": {
+        "startup": 6.956,
+        "exercise_and_listener_check": 11.429,
+        "teardown": 0.479,
+        "total": 18.864
+      },
+      "baseline_elapsed_seconds": 9.714,
+      "node_identity_commitment": "804a68adcd967081e1b2749e3e0187ef75dfec612e8b18ff650445f53ad0fb95",
+      "observer_input_sha256": "9a21b4a648f91c93a6846c1821e2f19fcb0307405c4553d66c7a6a512a200e51"
+    },
+    {
+      "kind": "disconnected-peer",
+      "run_id": "check-wgdwt7ez",
+      "checked_at_utc": "2026-10-20T01:00:15.585575+00:00",
+      "outcome": "passed",
+      "versions": {
+        "bitcoin": "/Satoshi:31.1.0/",
+        "alice": "0.21.4-beta commit=v0.21.4-beta",
+        "router": "0.21.4-beta commit=v0.21.4-beta",
+        "bob": "0.21.4-beta commit=v0.21.4-beta"
+      },
+      "checks": {
+        "owned_regtest_directory": true,
+        "bitcoin_regtest": true,
+        "bitcoin_has_no_peers": true,
+        "alice_regtest": true,
+        "alice_authenticated_rpc": true,
+        "alice_unauthenticated_rpc_rejected": true,
+        "alice_tls_and_macaroon_generated": true,
+        "alice_no_peers_or_channels": true,
+        "router_regtest": true,
+        "router_authenticated_rpc": true,
+        "router_unauthenticated_rpc_rejected": true,
+        "router_tls_and_macaroon_generated": true,
+        "router_no_peers_or_channels": true,
+        "bob_regtest": true,
+        "bob_authenticated_rpc": true,
+        "bob_unauthenticated_rpc_rejected": true,
+        "bob_tls_and_macaroon_generated": true,
+        "bob_no_peers_or_channels": true,
+        "local_listeners": true,
+        "owned_processes_stopped": true,
+        "clean_exit_codes": true,
+        "listeners_released": true,
+        "run_data_removed": true
+      },
+      "shutdown": {
+        "bob": 0,
+        "router": 0,
+        "alice": 0,
+        "bitcoin": 0
+      },
+      "timings_seconds": {
+        "startup": 6.934,
+        "exercise_and_listener_check": 10.842,
+        "teardown": 0.458,
+        "total": 18.234
+      },
+      "baseline_elapsed_seconds": 9.111,
+      "node_identity_commitment": "b2537df788cc95ef72b3d2b1e98248a9e9177c050ff43cf02daa7a6310ac15eb",
+      "observer_input_sha256": "7f7dd821f60d730b8d5df2dc5d391ec9ff137393508cb167eb44f867506e002f"
+    },
+    {
+      "kind": "expired-invoice",
+      "run_id": "check-9vfg87b6",
+      "checked_at_utc": "2026-10-20T01:01:23.759625+00:00",
+      "outcome": "passed",
+      "versions": {
+        "bitcoin": "/Satoshi:31.1.0/",
+        "alice": "0.21.4-beta commit=v0.21.4-beta",
+        "router": "0.21.4-beta commit=v0.21.4-beta",
+        "bob": "0.21.4-beta commit=v0.21.4-beta"
+      },
+      "checks": {
+        "owned_regtest_directory": true,
+        "bitcoin_regtest": true,
+        "bitcoin_has_no_peers": true,
+        "alice_regtest": true,
+        "alice_authenticated_rpc": true,
+        "alice_unauthenticated_rpc_rejected": true,
+        "alice_tls_and_macaroon_generated": true,
+        "alice_no_peers_or_channels": true,
+        "router_regtest": true,
+        "router_authenticated_rpc": true,
+        "router_unauthenticated_rpc_rejected": true,
+        "router_tls_and_macaroon_generated": true,
+        "router_no_peers_or_channels": true,
+        "bob_regtest": true,
+        "bob_authenticated_rpc": true,
+        "bob_unauthenticated_rpc_rejected": true,
+        "bob_tls_and_macaroon_generated": true,
+        "bob_no_peers_or_channels": true,
+        "local_listeners": true,
+        "owned_processes_stopped": true,
+        "clean_exit_codes": true,
+        "listeners_released": true,
+        "run_data_removed": true
+      },
+      "shutdown": {
+        "bob": 0,
+        "router": 0,
+        "alice": 0,
+        "bitcoin": 0
+      },
+      "timings_seconds": {
+        "startup": 6.945,
+        "exercise_and_listener_check": 14.481,
+        "teardown": 0.46,
+        "total": 21.887
+      },
+      "baseline_elapsed_seconds": 9.719,
+      "node_identity_commitment": "0f57271d4c39baefc72a7ce910e9696a6de1915ec73624b569ad8a4b27320d89",
+      "observer_input_sha256": "8a3e955cec44b9982e0db888215819d004d608bb554331cbef7bf801d8346809"
+    },
+    {
+      "kind": "expired-invoice",
+      "run_id": "check-v7hp3n8x",
+      "checked_at_utc": "2026-10-20T01:01:45.736387+00:00",
+      "outcome": "passed",
+      "versions": {
+        "bitcoin": "/Satoshi:31.1.0/",
+        "alice": "0.21.4-beta commit=v0.21.4-beta",
+        "router": "0.21.4-beta commit=v0.21.4-beta",
+        "bob": "0.21.4-beta commit=v0.21.4-beta"
+      },
+      "checks": {
+        "owned_regtest_directory": true,
+        "bitcoin_regtest": true,
+        "bitcoin_has_no_peers": true,
+        "alice_regtest": true,
+        "alice_authenticated_rpc": true,
+        "alice_unauthenticated_rpc_rejected": true,
+        "alice_tls_and_macaroon_generated": true,
+        "alice_no_peers_or_channels": true,
+        "router_regtest": true,
+        "router_authenticated_rpc": true,
+        "router_unauthenticated_rpc_rejected": true,
+        "router_tls_and_macaroon_generated": true,
+        "router_no_peers_or_channels": true,
+        "bob_regtest": true,
+        "bob_authenticated_rpc": true,
+        "bob_unauthenticated_rpc_rejected": true,
+        "bob_tls_and_macaroon_generated": true,
+        "bob_no_peers_or_channels": true,
+        "local_listeners": true,
+        "owned_processes_stopped": true,
+        "clean_exit_codes": true,
+        "listeners_released": true,
+        "run_data_removed": true
+      },
+      "shutdown": {
+        "bob": 0,
+        "router": 0,
+        "alice": 0,
+        "bitcoin": 0
+      },
+      "timings_seconds": {
+        "startup": 6.956,
+        "exercise_and_listener_check": 14.484,
+        "teardown": 0.476,
+        "total": 21.916
+      },
+      "baseline_elapsed_seconds": 9.991,
+      "node_identity_commitment": "f80c9c2d17fb99753dd6620e9ccc94dbadf8dc49a1938f155c3350180073ae6b",
+      "observer_input_sha256": "fa4ed020475e8c54a348335cf4a89cc4c9e3ee4e4fc8ef8a113e7f5bd23eda65"
+    },
+    {
+      "kind": "read-only-permissions-and-tls",
+      "run_id": "check-fkzf2_v8",
+      "checked_at_utc": "2026-10-20T01:04:20.058286+00:00",
+      "outcome": "passed",
+      "versions": {
+        "bitcoin": "/Satoshi:31.1.0/",
+        "alice": "0.21.4-beta commit=v0.21.4-beta",
+        "router": "0.21.4-beta commit=v0.21.4-beta",
+        "bob": "0.21.4-beta commit=v0.21.4-beta"
+      },
+      "checks": {
+        "owned_regtest_directory": true,
+        "bitcoin_regtest": true,
+        "bitcoin_has_no_peers": true,
+        "alice_regtest": true,
+        "alice_authenticated_rpc": true,
+        "alice_unauthenticated_rpc_rejected": true,
+        "alice_tls_and_macaroon_generated": true,
+        "alice_no_peers_or_channels": true,
+        "router_regtest": true,
+        "router_authenticated_rpc": true,
+        "router_unauthenticated_rpc_rejected": true,
+        "router_tls_and_macaroon_generated": true,
+        "router_no_peers_or_channels": true,
+        "bob_regtest": true,
+        "bob_authenticated_rpc": true,
+        "bob_unauthenticated_rpc_rejected": true,
+        "bob_tls_and_macaroon_generated": true,
+        "bob_no_peers_or_channels": true,
+        "local_listeners": true,
+        "owned_processes_stopped": true,
+        "clean_exit_codes": true,
+        "listeners_released": true,
+        "run_data_removed": true
+      },
+      "shutdown": {
+        "bob": 0,
+        "router": 0,
+        "alice": 0,
+        "bitcoin": 0
+      },
+      "timings_seconds": {
+        "startup": 6.964,
+        "exercise_and_listener_check": 8.957,
+        "teardown": 0.443,
+        "total": 16.364
+      },
+      "baseline_elapsed_seconds": 8.716,
+      "node_identity_commitment": "bb4ff12e3c34919da6b6745be71327dcee38f80d9aeaabf13409edfe99be268d",
+      "capability_checks": {
+        "readonly_reads_succeeded": true,
+        "readonly_mutation_denied": true,
+        "rpc_healthy_after_denial": true,
+        "restricted_reads_explicitly_denied": true,
+        "correct_tls_trust_succeeded": true,
+        "wrong_tls_trust_rejected": true
+      },
+      "healthy_input_sha256": "a3528422044344052802e849a0af5d1a4970405417a4448baa64ca5488c23a2b",
+      "restricted_input_sha256": "99903f4135d137f1bc94b5d63873a56ed4475f4b0f4500664324aa6d0873a271"
+    },
+    {
+      "kind": "read-only-permissions-and-tls",
+      "run_id": "check-lbu8gy8v",
+      "checked_at_utc": "2026-10-20T01:04:36.511919+00:00",
+      "outcome": "passed",
+      "versions": {
+        "bitcoin": "/Satoshi:31.1.0/",
+        "alice": "0.21.4-beta commit=v0.21.4-beta",
+        "router": "0.21.4-beta commit=v0.21.4-beta",
+        "bob": "0.21.4-beta commit=v0.21.4-beta"
+      },
+      "checks": {
+        "owned_regtest_directory": true,
+        "bitcoin_regtest": true,
+        "bitcoin_has_no_peers": true,
+        "alice_regtest": true,
+        "alice_authenticated_rpc": true,
+        "alice_unauthenticated_rpc_rejected": true,
+        "alice_tls_and_macaroon_generated": true,
+        "alice_no_peers_or_channels": true,
+        "router_regtest": true,
+        "router_authenticated_rpc": true,
+        "router_unauthenticated_rpc_rejected": true,
+        "router_tls_and_macaroon_generated": true,
+        "router_no_peers_or_channels": true,
+        "bob_regtest": true,
+        "bob_authenticated_rpc": true,
+        "bob_unauthenticated_rpc_rejected": true,
+        "bob_tls_and_macaroon_generated": true,
+        "bob_no_peers_or_channels": true,
+        "local_listeners": true,
+        "owned_processes_stopped": true,
+        "clean_exit_codes": true,
+        "listeners_released": true,
+        "run_data_removed": true
+      },
+      "shutdown": {
+        "bob": 0,
+        "router": 0,
+        "alice": 0,
+        "bitcoin": 0
+      },
+      "timings_seconds": {
+        "startup": 6.963,
+        "exercise_and_listener_check": 9.054,
+        "teardown": 0.393,
+        "total": 16.411
+      },
+      "baseline_elapsed_seconds": 8.81,
+      "node_identity_commitment": "a6acdb25cd7ea866e6eb1878e621949b3fd003364b6a2ab435ab09f4d10d7bd4",
+      "capability_checks": {
+        "readonly_reads_succeeded": true,
+        "readonly_mutation_denied": true,
+        "rpc_healthy_after_denial": true,
+        "restricted_reads_explicitly_denied": true,
+        "correct_tls_trust_succeeded": true,
+        "wrong_tls_trust_rejected": true
+      },
+      "healthy_input_sha256": "75ba6e813ae8fa9f02d6ea6cd4246b50f8ebdb46baa71a7c2267485f07838234",
+      "restricted_input_sha256": "08f2f783cc3afd1f70e12060bf112a218b48773ee095008d31da383b517d7517"
+    }
+  ],
+  "failed_development_attempts": [
+    {
+      "run_id": "check-xvilcr_i",
+      "outcome": "failed",
+      "checks": {
+        "owned_regtest_directory": true,
+        "bitcoin_regtest": true,
+        "bitcoin_has_no_peers": true,
+        "alice_regtest": true,
+        "alice_authenticated_rpc": true,
+        "alice_unauthenticated_rpc_rejected": true,
+        "alice_tls_and_macaroon_generated": true,
+        "alice_no_peers_or_channels": true,
+        "router_regtest": true,
+        "router_authenticated_rpc": true,
+        "router_unauthenticated_rpc_rejected": true,
+        "router_tls_and_macaroon_generated": true,
+        "router_no_peers_or_channels": true,
+        "bob_regtest": true,
+        "bob_authenticated_rpc": true,
+        "bob_unauthenticated_rpc_rejected": true,
+        "bob_tls_and_macaroon_generated": true,
+        "bob_no_peers_or_channels": true,
+        "owned_processes_stopped": true,
+        "clean_exit_codes": true,
+        "listeners_released": true
+      },
+      "timings_seconds": {
+        "startup": 6.95,
+        "exercise_and_listener_check": 9.751,
+        "teardown": 0.474,
+        "total": 17.175
+      },
+      "shutdown": {
+        "bob": 0,
+        "router": 0,
+        "alice": 0,
+        "bitcoin": 0
+      },
+      "reason": "Exporter did not handle successful HTLC failure=null; fixed before acceptance."
+    },
+    {
+      "run_id": "check-fax524l8",
+      "outcome": "failed",
+      "checks": {
+        "owned_regtest_directory": true,
+        "bitcoin_regtest": true,
+        "bitcoin_has_no_peers": true,
+        "alice_regtest": true,
+        "alice_authenticated_rpc": true,
+        "alice_unauthenticated_rpc_rejected": true,
+        "alice_tls_and_macaroon_generated": true,
+        "alice_no_peers_or_channels": true,
+        "router_regtest": true,
+        "router_authenticated_rpc": true,
+        "router_unauthenticated_rpc_rejected": true,
+        "router_tls_and_macaroon_generated": true,
+        "router_no_peers_or_channels": true,
+        "bob_regtest": true,
+        "bob_authenticated_rpc": true,
+        "bob_unauthenticated_rpc_rejected": true,
+        "bob_tls_and_macaroon_generated": true,
+        "bob_no_peers_or_channels": true,
+        "owned_processes_stopped": true,
+        "clean_exit_codes": true,
+        "listeners_released": true
+      },
+      "timings_seconds": {
+        "startup": 6.934,
+        "exercise_and_listener_check": 9.503,
+        "teardown": 0.374,
+        "total": 16.811
+      },
+      "shutdown": {
+        "bob": 0,
+        "router": 0,
+        "alice": 0,
+        "bitcoin": 0
+      },
+      "reason": "Info-only permission denial adapter did not recognize pinned RPC error category; fixed before acceptance."
+    }
+  ],
+  "limits": [
+    "One Ubuntu host and pinned software combination; not a reliability-rate or causal-accuracy estimate.",
+    "Timings exclude artifact installation, integrity hashing before startup, and human review.",
+    "Five recorded observer fixtures and nine synthetic development cases; no held-out calibration dataset.",
+    "No mainnet access, operational Inspector, diagnostic engine, UI, clean-machine operator trial, or completed worksheet review."
+  ]
+}

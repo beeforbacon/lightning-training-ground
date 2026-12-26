@@ -1,0 +1,38 @@
+name: Bug report
+description: Something in the app, a lab script or the docs is wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Never paste seeds, keys, macaroons, auth headers or logs from a mainnet node.
+        Security problems go through private reporting (see SECURITY.md), not here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open ...\n2. Click ...\n3. See ..."
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Page, lesson or script
+      placeholder: e.g. Lightning basics 0.3, scripts/check_stack.py
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, browser, Python version, and the commit you ran.
+  - type: textarea
+    id: output
+    attributes:
+      label: Sanitized output
+      description: Regtest output only, with credentials removed.
+      render: text

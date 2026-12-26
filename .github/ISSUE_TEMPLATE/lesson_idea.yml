@@ -1,0 +1,38 @@
+name: Lesson idea
+description: Propose a lesson or a change to the curriculum.
+labels: [lesson idea]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Lessons follow docs/LESSON_DESIGN.md and need an approved specification before
+        any code is written. A short, concrete proposal is enough to start.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What should the learner be able to do afterwards?
+      placeholder: One observable action on a real (regtest) node.
+    validations:
+      required: true
+  - type: textarea
+    id: misconception
+    attributes:
+      label: What do learners usually get wrong here?
+  - type: input
+    id: stage
+    attributes:
+      label: Where does it fit in docs/CURRICULUM.md?
+      placeholder: e.g. Stage 3, after the outbound liquidity lesson
+  - type: dropdown
+    id: audience
+    attributes:
+      label: Audience
+      multiple: true
+      options:
+        - Operator
+        - Manager
+  - type: textarea
+    id: evidence
+    attributes:
+      label: How would a regtest lab show it really happened?
+      description: Which node state, RPC results or events prove the outcome.

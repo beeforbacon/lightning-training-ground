@@ -1,0 +1,481 @@
+{
+  "schema_version": 1,
+  "scenario_id": "disconnected-peer",
+  "ui": {
+    "title": "Disconnected peer",
+    "description": "Stored balance and connectivity",
+    "intro": "Explore why a funded channel cannot carry a payment while its peer is disconnected.",
+    "change": "Disconnect Alice from Router, then submit a fresh 10,000-sat invoice for Bob.",
+    "repaired_title": "Peer connection restored.",
+    "repaired_story": "Alice reconnected to Router. The same channel is active and balances are unchanged. Verify the path by paying a fresh invoice for Bob.",
+    "explanation": "Alice\u2019s only peer is absent and her stored channel is inactive. Its capacity and balances remain unchanged. The disconnected channel cannot carry the payment; the failure enum alone does not establish this cause.",
+    "repairs": {
+      "fund": {
+        "label": "Add more balance without reconnecting",
+        "correct": false,
+        "feedback": "More balance does not restore the disconnected transport. The existing channel already has enough balance for this controlled payment."
+      },
+      "reconnect": {
+        "label": "Reconnect Alice to Router",
+        "correct": true
+      }
+    },
+    "repair_action": "Reconnect the existing peer"
+  },
+  "provenance": {
+    "kind": "recorded_regtest",
+    "source": "docs/verification/step-5-disconnected-peer.json",
+    "source_sha256": "2300c462624a7840d0bd06655e33573bec4401e3bea702d88b36590b31a01394",
+    "run_id": "check-cxhb9xuf",
+    "captured_at_utc": "2026-10-20T00:22:55.774174+00:00",
+    "producing_revision": null,
+    "revision_note": "The original report did not record its producing Git revision.",
+    "versions": {
+      "bitcoin": "/Satoshi:31.1.0/",
+      "alice": "0.21.4-beta commit=v0.21.4-beta",
+      "router": "0.21.4-beta commit=v0.21.4-beta",
+      "bob": "0.21.4-beta commit=v0.21.4-beta"
+    },
+    "lifecycle_checks": {
+      "owned_regtest_directory": true,
+      "bitcoin_regtest": true,
+      "bitcoin_has_no_peers": true,
+      "alice_regtest": true,
+      "alice_authenticated_rpc": true,
+      "alice_unauthenticated_rpc_rejected": true,
+      "alice_tls_and_macaroon_generated": true,
+      "alice_no_peers_or_channels": true,
+      "router_regtest": true,
+      "router_authenticated_rpc": true,
+      "router_unauthenticated_rpc_rejected": true,
+      "router_tls_and_macaroon_generated": true,
+      "router_no_peers_or_channels": true,
+      "bob_regtest": true,
+      "bob_authenticated_rpc": true,
+      "bob_unauthenticated_rpc_rejected": true,
+      "bob_tls_and_macaroon_generated": true,
+      "bob_no_peers_or_channels": true,
+      "local_listeners": true,
+      "owned_processes_stopped": true,
+      "clean_exit_codes": true,
+      "listeners_released": true,
+      "run_data_removed": true
+    }
+  },
+  "lesson": {
+    "title": "Disconnected Peer Exercise",
+    "objective": "Distinguish an unavailable first hop from insufficient raw balance, verify the topology, and reconnect before checking a fresh payment.",
+    "story": "The baseline worked. A new payment now fails, even though Alice still has ample local balance. Which connection and channel observations matter?",
+    "hints": [
+      "Compare Alice\u2019s peer list with her channel activity; a stored channel can exist without an active connection.",
+      "Check whether Alice has another usable first hop in this particular topology.",
+      "A generic payment failure does not identify the cause by itself. Compare connectivity, balance, invoice timing, and the reconnect intervention."
+    ],
+    "diagnoses": {
+      "connectivity": {
+        "label": "Alice\u2019s only first hop is unavailable.",
+        "correct": true,
+        "feedback": "Supported in this lab: Router is absent from Alice\u2019s peer list and their channel is inactive. The balance and fresh invoice are controls; reconnecting restores payment."
+      },
+      "balance": {
+        "label": "Alice\u2019s raw balance is below the invoice amount.",
+        "correct": false,
+        "feedback": "The captured raw balance and reserve-only bound exceed the principal and fee budget. That is a control here, not a general routing guarantee."
+      },
+      "capacity": {
+        "label": "Disconnecting permanently deletes the channel capacity.",
+        "correct": false,
+        "feedback": "The channel remains stored with the same capacity. After reconnection it becomes active and a fresh payment settles."
+      }
+    },
+    "takeaway": "A stored channel, a connected peer, and a usable payment path are different observations. An inactive first hop can block this topology without proving that every public-network payment would fail.",
+    "transfer_question": "If Alice had another active channel, would losing Router necessarily block every payment? What extra evidence would you inspect?"
+  },
+  "stages": {
+    "baseline": {
+      "schema_version": 1,
+      "scenario_id": "disconnected-peer",
+      "phase": "baseline",
+      "network": "regtest",
+      "observed_at_utc": "2026-10-20T00:23:12.709360+00:00",
+      "channels": {
+        "alice": [
+          {
+            "peer": "router",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 986528,
+            "remote_balance_sat": 10001,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          }
+        ],
+        "router": [
+          {
+            "peer": "bob",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 986530,
+            "remote_balance_sat": 10000,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          },
+          {
+            "peer": "alice",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 10001,
+            "remote_balance_sat": 986528,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          }
+        ],
+        "bob": [
+          {
+            "peer": "router",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 10000,
+            "remote_balance_sat": 986530,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          }
+        ]
+      },
+      "payment_path": {
+        "channel_count": 2,
+        "forwarding_node_count": 1,
+        "total_capacity_sat": 2000000,
+        "links": [
+          {
+            "left": "alice",
+            "right": "router",
+            "capacity_sat": 1000000,
+            "left_balance_sat": 986528,
+            "right_balance_sat": 10001,
+            "other_allocation_sat": 3471,
+            "source_node": "alice",
+            "active": true
+          },
+          {
+            "left": "router",
+            "right": "bob",
+            "capacity_sat": 1000000,
+            "left_balance_sat": 986530,
+            "right_balance_sat": 10000,
+            "other_allocation_sat": 3470,
+            "source_node": "router",
+            "active": true
+          }
+        ]
+      },
+      "repair": null,
+      "snapshot_reused": false,
+      "payment": {
+        "sender_status": "SUCCEEDED",
+        "receiver_state": "SETTLED",
+        "amount_sat": 10000,
+        "fee_msat": 1010,
+        "receiver_paid_msat": 10000000,
+        "route": [
+          "alice",
+          "router",
+          "bob"
+        ]
+      },
+      "visibility": "Known lab ground truth: sequential observations from each disposable node. Remote balances are not generally public.",
+      "source": "ListChannels"
+    },
+    "failure": {
+      "schema_version": 1,
+      "scenario_id": "disconnected-peer",
+      "phase": "failure",
+      "network": "regtest",
+      "observed_at_utc": "2026-10-20T00:23:13.456086+00:00",
+      "channels": {
+        "alice": [
+          {
+            "peer": "router",
+            "active": false,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 986528,
+            "remote_balance_sat": 10001,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          }
+        ],
+        "router": [
+          {
+            "peer": "bob",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 986530,
+            "remote_balance_sat": 10000,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          },
+          {
+            "peer": "alice",
+            "active": false,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 10001,
+            "remote_balance_sat": 986528,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          }
+        ],
+        "bob": [
+          {
+            "peer": "router",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 10000,
+            "remote_balance_sat": 986530,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          }
+        ]
+      },
+      "payment_path": {
+        "channel_count": 2,
+        "forwarding_node_count": 1,
+        "total_capacity_sat": 2000000,
+        "links": [
+          {
+            "left": "alice",
+            "right": "router",
+            "capacity_sat": 1000000,
+            "left_balance_sat": 986528,
+            "right_balance_sat": 10001,
+            "other_allocation_sat": 3471,
+            "source_node": "alice",
+            "active": false
+          },
+          {
+            "left": "router",
+            "right": "bob",
+            "capacity_sat": 1000000,
+            "left_balance_sat": 986530,
+            "right_balance_sat": 10000,
+            "other_allocation_sat": 3470,
+            "source_node": "router",
+            "active": true
+          }
+        ]
+      },
+      "repair": null,
+      "snapshot_reused": false,
+      "payment": {
+        "sender_status": "FAILED",
+        "receiver_state": "OPEN",
+        "receiver_paid_msat": 0,
+        "source": "Alice ListPayments and Bob LookupInvoice",
+        "source_rpc": "Lightning.ListPayments",
+        "observed_at_utc": "2026-10-20T00:23:13.456099+00:00",
+        "failure_reason": "FAILURE_REASON_INSUFFICIENT_BALANCE",
+        "invoice_fresh_at_check": true,
+        "result_layer": "LND payment outcome",
+        "invoice_creation_unix": 1792455793,
+        "invoice_expiry_seconds": 600
+      },
+      "visibility": "Known lab ground truth: sequential observations from each disposable node. Remote balances are not generally public.",
+      "source": "ListChannels; Alice ListPayments and Bob LookupInvoice"
+    },
+    "repaired": {
+      "schema_version": 1,
+      "scenario_id": "disconnected-peer",
+      "phase": "repaired",
+      "network": "regtest",
+      "observed_at_utc": "2026-10-20T00:23:13.600680+00:00",
+      "channels": {
+        "alice": [
+          {
+            "peer": "router",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 986528,
+            "remote_balance_sat": 10001,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          }
+        ],
+        "router": [
+          {
+            "peer": "bob",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 986530,
+            "remote_balance_sat": 10000,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          },
+          {
+            "peer": "alice",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 10001,
+            "remote_balance_sat": 986528,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          }
+        ],
+        "bob": [
+          {
+            "peer": "router",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 10000,
+            "remote_balance_sat": 986530,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          }
+        ]
+      },
+      "payment_path": {
+        "channel_count": 2,
+        "forwarding_node_count": 1,
+        "total_capacity_sat": 2000000,
+        "links": [
+          {
+            "left": "alice",
+            "right": "router",
+            "capacity_sat": 1000000,
+            "left_balance_sat": 986528,
+            "right_balance_sat": 10001,
+            "other_allocation_sat": 3471,
+            "source_node": "alice",
+            "active": true
+          },
+          {
+            "left": "router",
+            "right": "bob",
+            "capacity_sat": 1000000,
+            "left_balance_sat": 986530,
+            "right_balance_sat": 10000,
+            "other_allocation_sat": 3470,
+            "source_node": "router",
+            "active": true
+          }
+        ]
+      },
+      "repair": {
+        "action": "Explicit Alice -> Router peer reconnect"
+      },
+      "snapshot_reused": false,
+      "payment": {},
+      "visibility": "Known lab ground truth: sequential observations from each disposable node. Remote balances are not generally public.",
+      "source": "ListChannels"
+    },
+    "verified": {
+      "schema_version": 1,
+      "scenario_id": "disconnected-peer",
+      "phase": "verified",
+      "network": "regtest",
+      "observed_at_utc": "2026-10-20T00:23:14.214833+00:00",
+      "channels": {
+        "alice": [
+          {
+            "peer": "router",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 976527,
+            "remote_balance_sat": 20002,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          }
+        ],
+        "router": [
+          {
+            "peer": "bob",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 976530,
+            "remote_balance_sat": 20000,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          },
+          {
+            "peer": "alice",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 20002,
+            "remote_balance_sat": 976527,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          }
+        ],
+        "bob": [
+          {
+            "peer": "router",
+            "active": true,
+            "capacity_sat": 1000000,
+            "local_balance_sat": 20000,
+            "remote_balance_sat": 976530,
+            "local_reserve_sat": 10000,
+            "unsettled_balance_sat": 0,
+            "pending_htlc_count": 0
+          }
+        ]
+      },
+      "payment_path": {
+        "channel_count": 2,
+        "forwarding_node_count": 1,
+        "total_capacity_sat": 2000000,
+        "links": [
+          {
+            "left": "alice",
+            "right": "router",
+            "capacity_sat": 1000000,
+            "left_balance_sat": 976527,
+            "right_balance_sat": 20002,
+            "other_allocation_sat": 3471,
+            "source_node": "alice",
+            "active": true
+          },
+          {
+            "left": "router",
+            "right": "bob",
+            "capacity_sat": 1000000,
+            "left_balance_sat": 976530,
+            "right_balance_sat": 20000,
+            "other_allocation_sat": 3470,
+            "source_node": "router",
+            "active": true
+          }
+        ]
+      },
+      "repair": null,
+      "snapshot_reused": false,
+      "payment": {
+        "sender_status": "SUCCEEDED",
+        "receiver_state": "SETTLED",
+        "amount_sat": 10000,
+        "fee_msat": 1010,
+        "route": [
+          "alice",
+          "router",
+          "bob"
+        ],
+        "source": "Sender ListPayments and receiver LookupInvoice",
+        "observed_at_utc": "2026-10-20T00:23:14.053730+00:00"
+      },
+      "visibility": "Known lab ground truth: sequential observations from each disposable node. Remote balances are not generally public.",
+      "source": "ListChannels; Sender ListPayments and receiver LookupInvoice"
+    }
+  }
+}

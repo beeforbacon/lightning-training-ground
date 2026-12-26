@@ -1,0 +1,170 @@
+{
+  "case-001": {
+    "conditions": [
+      "stored_payment_succeeded"
+    ],
+    "unknowns": [
+      "original_request_settings",
+      "remote_balances"
+    ],
+    "scope": "Recorded outcome; current channels do not guarantee the next payment.",
+    "probability": null,
+    "probability_reason": "No calibrated causal model or representative evaluation dataset."
+  },
+  "case-002": {
+    "conditions": [
+      "principal_exceeds_local_reserve_only_bound"
+    ],
+    "unknowns": [
+      "remote_balances",
+      "complete_historical_cause"
+    ],
+    "scope": "Active settled first-hop snapshot after the failed attempt; reserve-only bound is not exact spendable balance.",
+    "probability": null,
+    "probability_reason": "No calibrated causal model or representative evaluation dataset."
+  },
+  "case-003": {
+    "conditions": [
+      "no_active_local_first_hop"
+    ],
+    "unknowns": [
+      "remote_balances",
+      "complete_historical_cause"
+    ],
+    "scope": "At collection Alice has one stored inactive channel and no peers; this does not describe every public route.",
+    "probability": null,
+    "probability_reason": "No calibrated causal model or representative evaluation dataset."
+  },
+  "case-004": {
+    "conditions": [
+      "invoice_expired_at_submission",
+      "rpc_expiry_rejection",
+      "no_payment_in_bounded_history"
+    ],
+    "unknowns": [
+      "remote_balances"
+    ],
+    "scope": "Captured request timing plus decoded invoice and allowlisted rejection; missing history alone is insufficient.",
+    "probability": null,
+    "probability_reason": "No calibrated causal model or representative evaluation dataset."
+  },
+  "case-005": {
+    "conditions": [
+      "candidate_fee_exceeds_payer_budget"
+    ],
+    "unknowns": [
+      "other_routes",
+      "complete_historical_cause"
+    ],
+    "scope": "One fixed candidate route is excluded; this is not proof every route is excluded.",
+    "probability": null,
+    "probability_reason": "No calibrated causal model or representative evaluation dataset."
+  },
+  "case-006": {
+    "conditions": [
+      "candidate_fee_within_payer_budget"
+    ],
+    "unknowns": [
+      "why_payment_failed",
+      "other_routes"
+    ],
+    "scope": "For this fixed route a higher ceiling removes this exclusion; it does not guarantee payment success.",
+    "probability": null,
+    "probability_reason": "No calibrated causal model or representative evaluation dataset."
+  },
+  "case-007": {
+    "conditions": [],
+    "unknowns": [
+      "original_request_settings",
+      "fee_budget_exclusion"
+    ],
+    "scope": "Unknown fee ceiling is not a zero ceiling.",
+    "probability": null,
+    "probability_reason": "No calibrated causal model or representative evaluation dataset."
+  },
+  "case-008": {
+    "conditions": [
+      "principal_exceeds_local_reserve_only_bound",
+      "candidate_fee_exceeds_payer_budget"
+    ],
+    "unknowns": [
+      "other_routes",
+      "complete_historical_cause"
+    ],
+    "scope": "Overlapping constraints; conditions do not form mutually exclusive probabilities.",
+    "probability": null,
+    "probability_reason": "No calibrated causal model or representative evaluation dataset."
+  },
+  "case-009": {
+    "conditions": [
+      "temporary_channel_failure_reported"
+    ],
+    "unknowns": [
+      "remote_liquidity",
+      "remote_htlc_constraints",
+      "unique_remote_cause"
+    ],
+    "scope": "A remote transient error does not uniquely identify liquidity; do not infer remote balances.",
+    "probability": null,
+    "probability_reason": "No calibrated causal model or representative evaluation dataset."
+  },
+  "case-010": {
+    "conditions": [
+      "old_observations"
+    ],
+    "unknowns": [
+      "current_channel_state"
+    ],
+    "scope": "captured_at_utc is receipt/completion time; per-source times remain old. Do not present old state as current.",
+    "probability": null,
+    "probability_reason": "No calibrated causal model or representative evaluation dataset."
+  },
+  "case-011": {
+    "conditions": [
+      "collector_permission_denied"
+    ],
+    "unknowns": [
+      "channel_state",
+      "payment_outcome",
+      "invoice_context"
+    ],
+    "scope": "GetInfo succeeds; unavailable reads do not establish unhealthy channels or payment failures.",
+    "probability": null,
+    "probability_reason": "No calibrated causal model or representative evaluation dataset."
+  },
+  "case-012": {
+    "conditions": [
+      "collector_reads_unavailable"
+    ],
+    "unknowns": [
+      "channel_state",
+      "payment_outcome"
+    ],
+    "scope": "Collector failure is not evidence that a payment or channel failed.",
+    "probability": null,
+    "probability_reason": "No calibrated causal model or representative evaluation dataset."
+  },
+  "case-013": {
+    "conditions": [
+      "node_not_synced_at_collection"
+    ],
+    "unknowns": [
+      "historical_sync_state",
+      "historical_payment_cause"
+    ],
+    "scope": "Current unsynced state does not explain an earlier successful or failed attempt by itself.",
+    "probability": null,
+    "probability_reason": "No calibrated causal model or representative evaluation dataset."
+  },
+  "case-014": {
+    "conditions": [],
+    "unknowns": [
+      "invoice_validity_at_attempt",
+      "original_request_settings",
+      "why_payment_failed"
+    ],
+    "scope": "A generic failed payment with no invoice/request context cannot establish expiry or fee exclusion.",
+    "probability": null,
+    "probability_reason": "No calibrated causal model or representative evaluation dataset."
+  }
+}
