@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "scenario_id": "outbound-liquidity",
-  "checked_at_utc": "2026-10-20T00:05:50.088563+00:00",
+  "checked_at_utc": "2026-12-26T21:37:05.180792+00:00",
   "outcome": "passed",
   "runs": [
     {
       "schema_version": 1,
-      "checked_at_utc": "2026-10-20T00:05:50.088591+00:00",
+      "checked_at_utc": "2026-12-26T21:37:05.180814+00:00",
       "outcome": "passed",
       "scope": "isolated regtest failure exercise",
       "checks": {
@@ -35,10 +35,10 @@
         "run_data_removed": true
       },
       "versions": {
-        "bitcoin": "/Satoshi:31.1.0/",
-        "alice": "0.21.4-beta commit=v0.21.4-beta",
-        "router": "0.21.4-beta commit=v0.21.4-beta",
-        "bob": "0.21.4-beta commit=v0.21.4-beta"
+        "bitcoin": "/Satoshi:31.3.0/",
+        "alice": "0.22.0-beta commit=v0.22.0-beta",
+        "router": "0.22.0-beta commit=v0.22.0-beta",
+        "bob": "0.22.0-beta commit=v0.22.0-beta"
       },
       "shutdown": {
         "bob": 0,
@@ -47,7 +47,7 @@
         "bitcoin": 0
       },
       "scenario_id": "outbound-liquidity",
-      "run_id": "check-fyl07g2r",
+      "run_id": "check-6r31g4x3",
       "scenario": {
         "scenario_id": "outbound-liquidity",
         "outcome": "passed",
@@ -80,9 +80,93 @@
           "transfer_question": "Would adding more coins only to Alice\u2019s on-chain wallet automatically fix this existing channel\u2019s outbound liquidity? Explain why.",
           "takeaway": "Channel capacity, local balance, and usable outbound liquidity are different quantities. Use evidence and verify the repair with sender and receiver results."
         },
+        "observer_input": {
+          "schema_version": 1,
+          "network": "regtest",
+          "observer_id": "node_0",
+          "captured_at_utc": "2026-12-26T21:37:22.924161+00:00",
+          "payment_history_limit": 20,
+          "evidence": {
+            "node": {
+              "state": "present",
+              "at_utc": "2026-12-26T21:37:22.831497+00:00",
+              "value": {
+                "id": "node_0",
+                "version": "0.22.0-beta",
+                "synced_to_chain": true
+              }
+            },
+            "peers": {
+              "state": "present",
+              "at_utc": "2026-12-26T21:37:22.853368+00:00",
+              "value": [
+                "node_1"
+              ]
+            },
+            "channels": {
+              "state": "present",
+              "at_utc": "2026-12-26T21:37:22.873831+00:00",
+              "value": [
+                {
+                  "id": "channel_0",
+                  "peer_id": "node_1",
+                  "active": true,
+                  "capacity_sat": 1000000,
+                  "local_balance_sat": 16528,
+                  "local_reserve_sat": 10000,
+                  "pending_htlc_count": 0,
+                  "unsettled_balance_sat": 0
+                }
+              ]
+            },
+            "payment": {
+              "state": "present",
+              "at_utc": "2026-12-26T21:37:22.901008+00:00",
+              "value": {
+                "status": "FAILED",
+                "amount_msat": 10000000,
+                "fee_msat": 0,
+                "failure_reason": "FAILURE_REASON_INSUFFICIENT_BALANCE",
+                "created_unix": 1798321042,
+                "attempts": []
+              }
+            },
+            "invoice": {
+              "state": "present",
+              "at_utc": "2026-12-26T21:37:22.924133+00:00",
+              "value": {
+                "amount_msat": 10000000,
+                "created_unix": 1798321042,
+                "expiry_seconds": 600,
+                "destination_id": "node_2"
+              }
+            },
+            "request": {
+              "state": "present",
+              "at_utc": "2026-12-26T21:37:22.924154+00:00",
+              "value": {
+                "fee_limit_msat": 100000,
+                "max_parts": 1,
+                "timeout_seconds": 10,
+                "started_at_utc": "2026-12-26T21:37:22.608320+00:00",
+                "finished_at_utc": "2026-12-26T21:37:22.635254+00:00"
+              }
+            },
+            "submission": {
+              "state": "not_collected",
+              "at_utc": null,
+              "value": null
+            },
+            "candidate_route": {
+              "state": "not_collected",
+              "at_utc": null,
+              "value": null
+            }
+          }
+        },
         "baseline": {
           "outcome": "passed",
-          "elapsed_seconds": 8.63,
+          "elapsed_seconds": 8.772,
           "confirmed_wallet_funding_sat": {
             "alice": 2000000,
             "router": 2000000,
@@ -100,13 +184,13 @@
               "router"
             ]
           },
-          "node_identity_commitment": "cee0efede935d4d5949dc42d70fee31361301d21420374b2cab0596147d0d4e8",
+          "node_identity_commitment": "401816166bede44f222241078bc98dcc7bff6e3c8a7b8f62f9ede94ff604fa5b",
           "visibility": "Known lab ground truth from scoped access to each disposable node; remote balances are not generally public.",
           "channels_before": {
             "alice": [
               {
                 "peer": "router",
-                "channel_id": "c555680d9f8421a6175db8b5b2749b0ee498dfe7bdd32af80408afb136c3aa5e",
+                "channel_id": "da369ead9038088ea327039f5449735120c9879e87270ad2a9621a698e7c620b",
                 "active": true,
                 "capacity_sat": 1000000,
                 "local_balance_sat": 996530,
@@ -118,23 +202,23 @@
             ],
             "router": [
               {
-                "peer": "alice",
-                "channel_id": "c555680d9f8421a6175db8b5b2749b0ee498dfe7bdd32af80408afb136c3aa5e",
+                "peer": "bob",
+                "channel_id": "6ca0b766c25347c9ea45221b8e7aeb314a8e9727d9c5c4d4844e4e000a49ab3c",
                 "active": true,
                 "capacity_sat": 1000000,
-                "local_balance_sat": 0,
-                "remote_balance_sat": 996530,
+                "local_balance_sat": 996530,
+                "remote_balance_sat": 0,
                 "local_reserve_sat": 10000,
                 "unsettled_balance_sat": 0,
                 "pending_htlc_count": 0
               },
               {
-                "peer": "bob",
-                "channel_id": "3ba54ef229e4a0a07ad745fe55f2af6baefb6d9b26d8377c7f25ec84fd638c96",
+                "peer": "alice",
+                "channel_id": "da369ead9038088ea327039f5449735120c9879e87270ad2a9621a698e7c620b",
                 "active": true,
                 "capacity_sat": 1000000,
-                "local_balance_sat": 996530,
-                "remote_balance_sat": 0,
+                "local_balance_sat": 0,
+                "remote_balance_sat": 996530,
                 "local_reserve_sat": 10000,
                 "unsettled_balance_sat": 0,
                 "pending_htlc_count": 0
@@ -143,7 +227,7 @@
             "bob": [
               {
                 "peer": "router",
-                "channel_id": "3ba54ef229e4a0a07ad745fe55f2af6baefb6d9b26d8377c7f25ec84fd638c96",
+                "channel_id": "6ca0b766c25347c9ea45221b8e7aeb314a8e9727d9c5c4d4844e4e000a49ab3c",
                 "active": true,
                 "capacity_sat": 1000000,
                 "local_balance_sat": 0,
@@ -158,7 +242,7 @@
             "alice": [
               {
                 "peer": "router",
-                "channel_id": "c555680d9f8421a6175db8b5b2749b0ee498dfe7bdd32af80408afb136c3aa5e",
+                "channel_id": "da369ead9038088ea327039f5449735120c9879e87270ad2a9621a698e7c620b",
                 "active": true,
                 "capacity_sat": 1000000,
                 "local_balance_sat": 986528,
@@ -170,23 +254,23 @@
             ],
             "router": [
               {
-                "peer": "alice",
-                "channel_id": "c555680d9f8421a6175db8b5b2749b0ee498dfe7bdd32af80408afb136c3aa5e",
+                "peer": "bob",
+                "channel_id": "6ca0b766c25347c9ea45221b8e7aeb314a8e9727d9c5c4d4844e4e000a49ab3c",
                 "active": true,
                 "capacity_sat": 1000000,
-                "local_balance_sat": 10001,
-                "remote_balance_sat": 986528,
+                "local_balance_sat": 986530,
+                "remote_balance_sat": 10000,
                 "local_reserve_sat": 10000,
                 "unsettled_balance_sat": 0,
                 "pending_htlc_count": 0
               },
               {
-                "peer": "bob",
-                "channel_id": "3ba54ef229e4a0a07ad745fe55f2af6baefb6d9b26d8377c7f25ec84fd638c96",
+                "peer": "alice",
+                "channel_id": "da369ead9038088ea327039f5449735120c9879e87270ad2a9621a698e7c620b",
                 "active": true,
                 "capacity_sat": 1000000,
-                "local_balance_sat": 986530,
-                "remote_balance_sat": 10000,
+                "local_balance_sat": 10001,
+                "remote_balance_sat": 986528,
                 "local_reserve_sat": 10000,
                 "unsettled_balance_sat": 0,
                 "pending_htlc_count": 0
@@ -195,7 +279,7 @@
             "bob": [
               {
                 "peer": "router",
-                "channel_id": "3ba54ef229e4a0a07ad745fe55f2af6baefb6d9b26d8377c7f25ec84fd638c96",
+                "channel_id": "6ca0b766c25347c9ea45221b8e7aeb314a8e9727d9c5c4d4844e4e000a49ab3c",
                 "active": true,
                 "capacity_sat": 1000000,
                 "local_balance_sat": 10000,
@@ -228,7 +312,7 @@
           "alice": [
             {
               "peer": "router",
-              "channel_id": "c555680d9f8421a6175db8b5b2749b0ee498dfe7bdd32af80408afb136c3aa5e",
+              "channel_id": "da369ead9038088ea327039f5449735120c9879e87270ad2a9621a698e7c620b",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 986528,
@@ -240,23 +324,23 @@
           ],
           "router": [
             {
-              "peer": "alice",
-              "channel_id": "c555680d9f8421a6175db8b5b2749b0ee498dfe7bdd32af80408afb136c3aa5e",
+              "peer": "bob",
+              "channel_id": "6ca0b766c25347c9ea45221b8e7aeb314a8e9727d9c5c4d4844e4e000a49ab3c",
               "active": true,
               "capacity_sat": 1000000,
-              "local_balance_sat": 10001,
-              "remote_balance_sat": 986528,
+              "local_balance_sat": 986530,
+              "remote_balance_sat": 10000,
               "local_reserve_sat": 10000,
               "unsettled_balance_sat": 0,
               "pending_htlc_count": 0
             },
             {
-              "peer": "bob",
-              "channel_id": "3ba54ef229e4a0a07ad745fe55f2af6baefb6d9b26d8377c7f25ec84fd638c96",
+              "peer": "alice",
+              "channel_id": "da369ead9038088ea327039f5449735120c9879e87270ad2a9621a698e7c620b",
               "active": true,
               "capacity_sat": 1000000,
-              "local_balance_sat": 986530,
-              "remote_balance_sat": 10000,
+              "local_balance_sat": 10001,
+              "remote_balance_sat": 986528,
               "local_reserve_sat": 10000,
               "unsettled_balance_sat": 0,
               "pending_htlc_count": 0
@@ -265,7 +349,7 @@
           "bob": [
             {
               "peer": "router",
-              "channel_id": "3ba54ef229e4a0a07ad745fe55f2af6baefb6d9b26d8377c7f25ec84fd638c96",
+              "channel_id": "6ca0b766c25347c9ea45221b8e7aeb314a8e9727d9c5c4d4844e4e000a49ab3c",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 10000,
@@ -278,7 +362,7 @@
         },
         "induce": {
           "source": "Sender ListPayments and receiver LookupInvoice",
-          "observed_at_utc": "2026-10-20T00:06:06.185595+00:00",
+          "observed_at_utc": "2026-12-26T21:37:22.423985+00:00",
           "amount_sat": 970000,
           "fee_msat": 0,
           "sender_status": "SUCCEEDED",
@@ -293,7 +377,7 @@
           "alice": [
             {
               "peer": "router",
-              "channel_id": "c555680d9f8421a6175db8b5b2749b0ee498dfe7bdd32af80408afb136c3aa5e",
+              "channel_id": "da369ead9038088ea327039f5449735120c9879e87270ad2a9621a698e7c620b",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 16528,
@@ -305,23 +389,23 @@
           ],
           "router": [
             {
-              "peer": "alice",
-              "channel_id": "c555680d9f8421a6175db8b5b2749b0ee498dfe7bdd32af80408afb136c3aa5e",
+              "peer": "bob",
+              "channel_id": "6ca0b766c25347c9ea45221b8e7aeb314a8e9727d9c5c4d4844e4e000a49ab3c",
               "active": true,
               "capacity_sat": 1000000,
-              "local_balance_sat": 980001,
-              "remote_balance_sat": 16528,
+              "local_balance_sat": 986530,
+              "remote_balance_sat": 10000,
               "local_reserve_sat": 10000,
               "unsettled_balance_sat": 0,
               "pending_htlc_count": 0
             },
             {
-              "peer": "bob",
-              "channel_id": "3ba54ef229e4a0a07ad745fe55f2af6baefb6d9b26d8377c7f25ec84fd638c96",
+              "peer": "alice",
+              "channel_id": "da369ead9038088ea327039f5449735120c9879e87270ad2a9621a698e7c620b",
               "active": true,
               "capacity_sat": 1000000,
-              "local_balance_sat": 986530,
-              "remote_balance_sat": 10000,
+              "local_balance_sat": 980001,
+              "remote_balance_sat": 16528,
               "local_reserve_sat": 10000,
               "unsettled_balance_sat": 0,
               "pending_htlc_count": 0
@@ -330,7 +414,7 @@
           "bob": [
             {
               "peer": "router",
-              "channel_id": "3ba54ef229e4a0a07ad745fe55f2af6baefb6d9b26d8377c7f25ec84fd638c96",
+              "channel_id": "6ca0b766c25347c9ea45221b8e7aeb314a8e9727d9c5c4d4844e4e000a49ab3c",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 10000,
@@ -343,7 +427,7 @@
         },
         "diagnosis": {
           "source": "Alice ListChannels and local constraints; Router view is a lab control",
-          "observed_at_utc": "2026-10-20T00:06:06.305276+00:00",
+          "observed_at_utc": "2026-12-26T21:37:22.550488+00:00",
           "requested_payment_sat": 10000,
           "sender_local_balance_sat": 16528,
           "sender_reserve_sat": 10000,
@@ -356,13 +440,13 @@
           "source": "Alice ListPayments and Bob LookupInvoice",
           "source_rpc": "Lightning.ListPayments",
           "result_layer": "LND payment outcome, not an RPC transport error code",
-          "observed_at_utc": "2026-10-20T00:06:06.528504+00:00",
+          "observed_at_utc": "2026-12-26T21:37:22.810056+00:00",
           "sender_status": "FAILED",
           "failure_reason": "FAILURE_REASON_INSUFFICIENT_BALANCE",
           "receiver_state": "OPEN",
           "receiver_paid_msat": 0,
           "invoice_fresh_at_check": true,
-          "invoice_creation_unix": 1792454766,
+          "invoice_creation_unix": 1798321042,
           "invoice_expiry_seconds": 600,
           "successful_htlc_count": 0,
           "cli_exit_code": 1
@@ -371,7 +455,7 @@
           "alice": [
             {
               "peer": "router",
-              "channel_id": "c555680d9f8421a6175db8b5b2749b0ee498dfe7bdd32af80408afb136c3aa5e",
+              "channel_id": "da369ead9038088ea327039f5449735120c9879e87270ad2a9621a698e7c620b",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 16528,
@@ -383,23 +467,23 @@
           ],
           "router": [
             {
-              "peer": "alice",
-              "channel_id": "c555680d9f8421a6175db8b5b2749b0ee498dfe7bdd32af80408afb136c3aa5e",
+              "peer": "bob",
+              "channel_id": "6ca0b766c25347c9ea45221b8e7aeb314a8e9727d9c5c4d4844e4e000a49ab3c",
               "active": true,
               "capacity_sat": 1000000,
-              "local_balance_sat": 980001,
-              "remote_balance_sat": 16528,
+              "local_balance_sat": 986530,
+              "remote_balance_sat": 10000,
               "local_reserve_sat": 10000,
               "unsettled_balance_sat": 0,
               "pending_htlc_count": 0
             },
             {
-              "peer": "bob",
-              "channel_id": "3ba54ef229e4a0a07ad745fe55f2af6baefb6d9b26d8377c7f25ec84fd638c96",
+              "peer": "alice",
+              "channel_id": "da369ead9038088ea327039f5449735120c9879e87270ad2a9621a698e7c620b",
               "active": true,
               "capacity_sat": 1000000,
-              "local_balance_sat": 986530,
-              "remote_balance_sat": 10000,
+              "local_balance_sat": 980001,
+              "remote_balance_sat": 16528,
               "local_reserve_sat": 10000,
               "unsettled_balance_sat": 0,
               "pending_htlc_count": 0
@@ -408,7 +492,7 @@
           "bob": [
             {
               "peer": "router",
-              "channel_id": "3ba54ef229e4a0a07ad745fe55f2af6baefb6d9b26d8377c7f25ec84fd638c96",
+              "channel_id": "6ca0b766c25347c9ea45221b8e7aeb314a8e9727d9c5c4d4844e4e000a49ab3c",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 10000,
@@ -421,7 +505,7 @@
         },
         "repair": {
           "source": "Sender ListPayments and receiver LookupInvoice",
-          "observed_at_utc": "2026-10-20T00:06:06.868577+00:00",
+          "observed_at_utc": "2026-12-26T21:37:23.310318+00:00",
           "amount_sat": 100000,
           "fee_msat": 0,
           "sender_status": "SUCCEEDED",
@@ -436,7 +520,7 @@
           "alice": [
             {
               "peer": "router",
-              "channel_id": "c555680d9f8421a6175db8b5b2749b0ee498dfe7bdd32af80408afb136c3aa5e",
+              "channel_id": "da369ead9038088ea327039f5449735120c9879e87270ad2a9621a698e7c620b",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 116528,
@@ -448,23 +532,23 @@
           ],
           "router": [
             {
-              "peer": "alice",
-              "channel_id": "c555680d9f8421a6175db8b5b2749b0ee498dfe7bdd32af80408afb136c3aa5e",
+              "peer": "bob",
+              "channel_id": "6ca0b766c25347c9ea45221b8e7aeb314a8e9727d9c5c4d4844e4e000a49ab3c",
               "active": true,
               "capacity_sat": 1000000,
-              "local_balance_sat": 880001,
-              "remote_balance_sat": 116528,
+              "local_balance_sat": 986530,
+              "remote_balance_sat": 10000,
               "local_reserve_sat": 10000,
               "unsettled_balance_sat": 0,
               "pending_htlc_count": 0
             },
             {
-              "peer": "bob",
-              "channel_id": "3ba54ef229e4a0a07ad745fe55f2af6baefb6d9b26d8377c7f25ec84fd638c96",
+              "peer": "alice",
+              "channel_id": "da369ead9038088ea327039f5449735120c9879e87270ad2a9621a698e7c620b",
               "active": true,
               "capacity_sat": 1000000,
-              "local_balance_sat": 986530,
-              "remote_balance_sat": 10000,
+              "local_balance_sat": 880001,
+              "remote_balance_sat": 116528,
               "local_reserve_sat": 10000,
               "unsettled_balance_sat": 0,
               "pending_htlc_count": 0
@@ -473,7 +557,7 @@
           "bob": [
             {
               "peer": "router",
-              "channel_id": "3ba54ef229e4a0a07ad745fe55f2af6baefb6d9b26d8377c7f25ec84fd638c96",
+              "channel_id": "6ca0b766c25347c9ea45221b8e7aeb314a8e9727d9c5c4d4844e4e000a49ab3c",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 10000,
@@ -486,7 +570,7 @@
         },
         "verification": {
           "source": "Sender ListPayments and receiver LookupInvoice",
-          "observed_at_utc": "2026-10-20T00:06:07.428391+00:00",
+          "observed_at_utc": "2026-12-26T21:37:23.940965+00:00",
           "amount_sat": 10000,
           "fee_msat": 1010,
           "sender_status": "SUCCEEDED",
@@ -502,7 +586,7 @@
           "alice": [
             {
               "peer": "router",
-              "channel_id": "c555680d9f8421a6175db8b5b2749b0ee498dfe7bdd32af80408afb136c3aa5e",
+              "channel_id": "da369ead9038088ea327039f5449735120c9879e87270ad2a9621a698e7c620b",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 106527,
@@ -514,23 +598,23 @@
           ],
           "router": [
             {
-              "peer": "alice",
-              "channel_id": "c555680d9f8421a6175db8b5b2749b0ee498dfe7bdd32af80408afb136c3aa5e",
+              "peer": "bob",
+              "channel_id": "6ca0b766c25347c9ea45221b8e7aeb314a8e9727d9c5c4d4844e4e000a49ab3c",
               "active": true,
               "capacity_sat": 1000000,
-              "local_balance_sat": 890002,
-              "remote_balance_sat": 106527,
+              "local_balance_sat": 976530,
+              "remote_balance_sat": 20000,
               "local_reserve_sat": 10000,
               "unsettled_balance_sat": 0,
               "pending_htlc_count": 0
             },
             {
-              "peer": "bob",
-              "channel_id": "3ba54ef229e4a0a07ad745fe55f2af6baefb6d9b26d8377c7f25ec84fd638c96",
+              "peer": "alice",
+              "channel_id": "da369ead9038088ea327039f5449735120c9879e87270ad2a9621a698e7c620b",
               "active": true,
               "capacity_sat": 1000000,
-              "local_balance_sat": 976530,
-              "remote_balance_sat": 20000,
+              "local_balance_sat": 890002,
+              "remote_balance_sat": 106527,
               "local_reserve_sat": 10000,
               "unsettled_balance_sat": 0,
               "pending_htlc_count": 0
@@ -539,7 +623,7 @@
           "bob": [
             {
               "peer": "router",
-              "channel_id": "3ba54ef229e4a0a07ad745fe55f2af6baefb6d9b26d8377c7f25ec84fd638c96",
+              "channel_id": "6ca0b766c25347c9ea45221b8e7aeb314a8e9727d9c5c4d4844e4e000a49ab3c",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 20000,
@@ -552,11 +636,11 @@
         },
         "channel_evidence_source": "ListChannels on each named disposable node; snapshots are sequential RPC observations, not an atomic network snapshot.",
         "observation_times_utc": {
-          "preconditions": "2026-10-20T00:06:05.858276+00:00",
-          "constrained_channels": "2026-10-20T00:06:06.305253+00:00",
-          "channels_after_failure": "2026-10-20T00:06:06.528477+00:00",
-          "repaired_channels": "2026-10-20T00:06:06.979858+00:00",
-          "final_channels": "2026-10-20T00:06:07.582412+00:00"
+          "preconditions": "2026-12-26T21:37:22.039218+00:00",
+          "constrained_channels": "2026-12-26T21:37:22.550466+00:00",
+          "channels_after_failure": "2026-12-26T21:37:22.810038+00:00",
+          "repaired_channels": "2026-12-26T21:37:23.438658+00:00",
+          "final_channels": "2026-12-26T21:37:24.117212+00:00"
         },
         "repair_policy": "A deliberate Router -> Alice payment shifts test balance back; it does not create new capacity or use mainnet funds.",
         "limitations": [
@@ -565,11 +649,17 @@
           "Fresh-invoice verification; the failed invoice remains unpaid.",
           "Full environment teardown/rebuild is the reset; persistent recovery is not tested."
         ]
+      },
+      "timings_seconds": {
+        "startup": 7.785,
+        "exercise_and_listener_check": 10.981,
+        "teardown": 0.395,
+        "total": 19.16
       }
     },
     {
       "schema_version": 1,
-      "checked_at_utc": "2026-10-20T00:06:08.094829+00:00",
+      "checked_at_utc": "2026-12-26T21:37:24.515418+00:00",
       "outcome": "passed",
       "scope": "isolated regtest failure exercise",
       "checks": {
@@ -598,10 +688,10 @@
         "run_data_removed": true
       },
       "versions": {
-        "bitcoin": "/Satoshi:31.1.0/",
-        "alice": "0.21.4-beta commit=v0.21.4-beta",
-        "router": "0.21.4-beta commit=v0.21.4-beta",
-        "bob": "0.21.4-beta commit=v0.21.4-beta"
+        "bitcoin": "/Satoshi:31.3.0/",
+        "alice": "0.22.0-beta commit=v0.22.0-beta",
+        "router": "0.22.0-beta commit=v0.22.0-beta",
+        "bob": "0.22.0-beta commit=v0.22.0-beta"
       },
       "shutdown": {
         "bob": 0,
@@ -610,7 +700,7 @@
         "bitcoin": 0
       },
       "scenario_id": "outbound-liquidity",
-      "run_id": "check-l6g6x7ti",
+      "run_id": "check-ishjie0q",
       "scenario": {
         "scenario_id": "outbound-liquidity",
         "outcome": "passed",
@@ -643,9 +733,93 @@
           "transfer_question": "Would adding more coins only to Alice\u2019s on-chain wallet automatically fix this existing channel\u2019s outbound liquidity? Explain why.",
           "takeaway": "Channel capacity, local balance, and usable outbound liquidity are different quantities. Use evidence and verify the repair with sender and receiver results."
         },
+        "observer_input": {
+          "schema_version": 1,
+          "network": "regtest",
+          "observer_id": "node_0",
+          "captured_at_utc": "2026-12-26T21:37:42.085955+00:00",
+          "payment_history_limit": 20,
+          "evidence": {
+            "node": {
+              "state": "present",
+              "at_utc": "2026-12-26T21:37:42.004447+00:00",
+              "value": {
+                "id": "node_0",
+                "version": "0.22.0-beta",
+                "synced_to_chain": true
+              }
+            },
+            "peers": {
+              "state": "present",
+              "at_utc": "2026-12-26T21:37:42.026330+00:00",
+              "value": [
+                "node_1"
+              ]
+            },
+            "channels": {
+              "state": "present",
+              "at_utc": "2026-12-26T21:37:42.045853+00:00",
+              "value": [
+                {
+                  "id": "channel_0",
+                  "peer_id": "node_1",
+                  "active": true,
+                  "capacity_sat": 1000000,
+                  "local_balance_sat": 16528,
+                  "local_reserve_sat": 10000,
+                  "pending_htlc_count": 0,
+                  "unsettled_balance_sat": 0
+                }
+              ]
+            },
+            "payment": {
+              "state": "present",
+              "at_utc": "2026-12-26T21:37:42.065932+00:00",
+              "value": {
+                "status": "FAILED",
+                "amount_msat": 10000000,
+                "fee_msat": 0,
+                "failure_reason": "FAILURE_REASON_INSUFFICIENT_BALANCE",
+                "created_unix": 1798321061,
+                "attempts": []
+              }
+            },
+            "invoice": {
+              "state": "present",
+              "at_utc": "2026-12-26T21:37:42.085929+00:00",
+              "value": {
+                "amount_msat": 10000000,
+                "created_unix": 1798321061,
+                "expiry_seconds": 600,
+                "destination_id": "node_2"
+              }
+            },
+            "request": {
+              "state": "present",
+              "at_utc": "2026-12-26T21:37:42.085948+00:00",
+              "value": {
+                "fee_limit_msat": 100000,
+                "max_parts": 1,
+                "timeout_seconds": 10,
+                "started_at_utc": "2026-12-26T21:37:41.778557+00:00",
+                "finished_at_utc": "2026-12-26T21:37:41.804452+00:00"
+              }
+            },
+            "submission": {
+              "state": "not_collected",
+              "at_utc": null,
+              "value": null
+            },
+            "candidate_route": {
+              "state": "not_collected",
+              "at_utc": null,
+              "value": null
+            }
+          }
+        },
         "baseline": {
           "outcome": "passed",
-          "elapsed_seconds": 9.169,
+          "elapsed_seconds": 8.731,
           "confirmed_wallet_funding_sat": {
             "alice": 2000000,
             "router": 2000000,
@@ -663,13 +837,13 @@
               "router"
             ]
           },
-          "node_identity_commitment": "fd0c45f143cd40bf84cc6a9f8382b89790f652a73ce0cee781bf034392e4ba13",
+          "node_identity_commitment": "ffbe0391ff3ac99d8012c3dbee53e8e3ca9bd954617fc74c7cafc7726e4136b5",
           "visibility": "Known lab ground truth from scoped access to each disposable node; remote balances are not generally public.",
           "channels_before": {
             "alice": [
               {
                 "peer": "router",
-                "channel_id": "bbbbd9a1720baf5f558ababa960d70708a1c9f77b9e612bd3e853f771ac39fbc",
+                "channel_id": "a5ae7a4bff874e1c8307e9bdca4593ae7f7f3b63b3c454cf5b300ff6a164ff2f",
                 "active": true,
                 "capacity_sat": 1000000,
                 "local_balance_sat": 996530,
@@ -682,7 +856,7 @@
             "router": [
               {
                 "peer": "bob",
-                "channel_id": "2d39cca80bd1083405cb08aba73d156ee4e144df812f1a3e5535cb2c6b5f81e7",
+                "channel_id": "6fb6a38237ef908c5953a45b8d02c8d71346b2997340d8dd2f07a1d559a71cd3",
                 "active": true,
                 "capacity_sat": 1000000,
                 "local_balance_sat": 996530,
@@ -693,7 +867,7 @@
               },
               {
                 "peer": "alice",
-                "channel_id": "bbbbd9a1720baf5f558ababa960d70708a1c9f77b9e612bd3e853f771ac39fbc",
+                "channel_id": "a5ae7a4bff874e1c8307e9bdca4593ae7f7f3b63b3c454cf5b300ff6a164ff2f",
                 "active": true,
                 "capacity_sat": 1000000,
                 "local_balance_sat": 0,
@@ -706,7 +880,7 @@
             "bob": [
               {
                 "peer": "router",
-                "channel_id": "2d39cca80bd1083405cb08aba73d156ee4e144df812f1a3e5535cb2c6b5f81e7",
+                "channel_id": "6fb6a38237ef908c5953a45b8d02c8d71346b2997340d8dd2f07a1d559a71cd3",
                 "active": true,
                 "capacity_sat": 1000000,
                 "local_balance_sat": 0,
@@ -721,7 +895,7 @@
             "alice": [
               {
                 "peer": "router",
-                "channel_id": "bbbbd9a1720baf5f558ababa960d70708a1c9f77b9e612bd3e853f771ac39fbc",
+                "channel_id": "a5ae7a4bff874e1c8307e9bdca4593ae7f7f3b63b3c454cf5b300ff6a164ff2f",
                 "active": true,
                 "capacity_sat": 1000000,
                 "local_balance_sat": 986528,
@@ -734,7 +908,7 @@
             "router": [
               {
                 "peer": "bob",
-                "channel_id": "2d39cca80bd1083405cb08aba73d156ee4e144df812f1a3e5535cb2c6b5f81e7",
+                "channel_id": "6fb6a38237ef908c5953a45b8d02c8d71346b2997340d8dd2f07a1d559a71cd3",
                 "active": true,
                 "capacity_sat": 1000000,
                 "local_balance_sat": 986530,
@@ -745,7 +919,7 @@
               },
               {
                 "peer": "alice",
-                "channel_id": "bbbbd9a1720baf5f558ababa960d70708a1c9f77b9e612bd3e853f771ac39fbc",
+                "channel_id": "a5ae7a4bff874e1c8307e9bdca4593ae7f7f3b63b3c454cf5b300ff6a164ff2f",
                 "active": true,
                 "capacity_sat": 1000000,
                 "local_balance_sat": 10001,
@@ -758,7 +932,7 @@
             "bob": [
               {
                 "peer": "router",
-                "channel_id": "2d39cca80bd1083405cb08aba73d156ee4e144df812f1a3e5535cb2c6b5f81e7",
+                "channel_id": "6fb6a38237ef908c5953a45b8d02c8d71346b2997340d8dd2f07a1d559a71cd3",
                 "active": true,
                 "capacity_sat": 1000000,
                 "local_balance_sat": 10000,
@@ -791,7 +965,7 @@
           "alice": [
             {
               "peer": "router",
-              "channel_id": "bbbbd9a1720baf5f558ababa960d70708a1c9f77b9e612bd3e853f771ac39fbc",
+              "channel_id": "a5ae7a4bff874e1c8307e9bdca4593ae7f7f3b63b3c454cf5b300ff6a164ff2f",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 986528,
@@ -804,7 +978,7 @@
           "router": [
             {
               "peer": "bob",
-              "channel_id": "2d39cca80bd1083405cb08aba73d156ee4e144df812f1a3e5535cb2c6b5f81e7",
+              "channel_id": "6fb6a38237ef908c5953a45b8d02c8d71346b2997340d8dd2f07a1d559a71cd3",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 986530,
@@ -815,7 +989,7 @@
             },
             {
               "peer": "alice",
-              "channel_id": "bbbbd9a1720baf5f558ababa960d70708a1c9f77b9e612bd3e853f771ac39fbc",
+              "channel_id": "a5ae7a4bff874e1c8307e9bdca4593ae7f7f3b63b3c454cf5b300ff6a164ff2f",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 10001,
@@ -828,7 +1002,7 @@
           "bob": [
             {
               "peer": "router",
-              "channel_id": "2d39cca80bd1083405cb08aba73d156ee4e144df812f1a3e5535cb2c6b5f81e7",
+              "channel_id": "6fb6a38237ef908c5953a45b8d02c8d71346b2997340d8dd2f07a1d559a71cd3",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 10000,
@@ -841,7 +1015,7 @@
         },
         "induce": {
           "source": "Sender ListPayments and receiver LookupInvoice",
-          "observed_at_utc": "2026-10-20T00:06:24.745337+00:00",
+          "observed_at_utc": "2026-12-26T21:37:41.588980+00:00",
           "amount_sat": 970000,
           "fee_msat": 0,
           "sender_status": "SUCCEEDED",
@@ -856,7 +1030,7 @@
           "alice": [
             {
               "peer": "router",
-              "channel_id": "bbbbd9a1720baf5f558ababa960d70708a1c9f77b9e612bd3e853f771ac39fbc",
+              "channel_id": "a5ae7a4bff874e1c8307e9bdca4593ae7f7f3b63b3c454cf5b300ff6a164ff2f",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 16528,
@@ -869,7 +1043,7 @@
           "router": [
             {
               "peer": "bob",
-              "channel_id": "2d39cca80bd1083405cb08aba73d156ee4e144df812f1a3e5535cb2c6b5f81e7",
+              "channel_id": "6fb6a38237ef908c5953a45b8d02c8d71346b2997340d8dd2f07a1d559a71cd3",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 986530,
@@ -880,7 +1054,7 @@
             },
             {
               "peer": "alice",
-              "channel_id": "bbbbd9a1720baf5f558ababa960d70708a1c9f77b9e612bd3e853f771ac39fbc",
+              "channel_id": "a5ae7a4bff874e1c8307e9bdca4593ae7f7f3b63b3c454cf5b300ff6a164ff2f",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 980001,
@@ -893,7 +1067,7 @@
           "bob": [
             {
               "peer": "router",
-              "channel_id": "2d39cca80bd1083405cb08aba73d156ee4e144df812f1a3e5535cb2c6b5f81e7",
+              "channel_id": "6fb6a38237ef908c5953a45b8d02c8d71346b2997340d8dd2f07a1d559a71cd3",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 10000,
@@ -906,7 +1080,7 @@
         },
         "diagnosis": {
           "source": "Alice ListChannels and local constraints; Router view is a lab control",
-          "observed_at_utc": "2026-10-20T00:06:24.871087+00:00",
+          "observed_at_utc": "2026-12-26T21:37:41.730173+00:00",
           "requested_payment_sat": 10000,
           "sender_local_balance_sat": 16528,
           "sender_reserve_sat": 10000,
@@ -919,13 +1093,13 @@
           "source": "Alice ListPayments and Bob LookupInvoice",
           "source_rpc": "Lightning.ListPayments",
           "result_layer": "LND payment outcome, not an RPC transport error code",
-          "observed_at_utc": "2026-10-20T00:06:25.105713+00:00",
+          "observed_at_utc": "2026-12-26T21:37:41.981016+00:00",
           "sender_status": "FAILED",
           "failure_reason": "FAILURE_REASON_INSUFFICIENT_BALANCE",
           "receiver_state": "OPEN",
           "receiver_paid_msat": 0,
           "invoice_fresh_at_check": true,
-          "invoice_creation_unix": 1792454784,
+          "invoice_creation_unix": 1798321061,
           "invoice_expiry_seconds": 600,
           "successful_htlc_count": 0,
           "cli_exit_code": 1
@@ -934,7 +1108,7 @@
           "alice": [
             {
               "peer": "router",
-              "channel_id": "bbbbd9a1720baf5f558ababa960d70708a1c9f77b9e612bd3e853f771ac39fbc",
+              "channel_id": "a5ae7a4bff874e1c8307e9bdca4593ae7f7f3b63b3c454cf5b300ff6a164ff2f",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 16528,
@@ -947,7 +1121,7 @@
           "router": [
             {
               "peer": "bob",
-              "channel_id": "2d39cca80bd1083405cb08aba73d156ee4e144df812f1a3e5535cb2c6b5f81e7",
+              "channel_id": "6fb6a38237ef908c5953a45b8d02c8d71346b2997340d8dd2f07a1d559a71cd3",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 986530,
@@ -958,7 +1132,7 @@
             },
             {
               "peer": "alice",
-              "channel_id": "bbbbd9a1720baf5f558ababa960d70708a1c9f77b9e612bd3e853f771ac39fbc",
+              "channel_id": "a5ae7a4bff874e1c8307e9bdca4593ae7f7f3b63b3c454cf5b300ff6a164ff2f",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 980001,
@@ -971,7 +1145,7 @@
           "bob": [
             {
               "peer": "router",
-              "channel_id": "2d39cca80bd1083405cb08aba73d156ee4e144df812f1a3e5535cb2c6b5f81e7",
+              "channel_id": "6fb6a38237ef908c5953a45b8d02c8d71346b2997340d8dd2f07a1d559a71cd3",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 10000,
@@ -984,7 +1158,7 @@
         },
         "repair": {
           "source": "Sender ListPayments and receiver LookupInvoice",
-          "observed_at_utc": "2026-10-20T00:06:25.445619+00:00",
+          "observed_at_utc": "2026-12-26T21:37:42.482913+00:00",
           "amount_sat": 100000,
           "fee_msat": 0,
           "sender_status": "SUCCEEDED",
@@ -999,7 +1173,7 @@
           "alice": [
             {
               "peer": "router",
-              "channel_id": "bbbbd9a1720baf5f558ababa960d70708a1c9f77b9e612bd3e853f771ac39fbc",
+              "channel_id": "a5ae7a4bff874e1c8307e9bdca4593ae7f7f3b63b3c454cf5b300ff6a164ff2f",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 116528,
@@ -1012,7 +1186,7 @@
           "router": [
             {
               "peer": "bob",
-              "channel_id": "2d39cca80bd1083405cb08aba73d156ee4e144df812f1a3e5535cb2c6b5f81e7",
+              "channel_id": "6fb6a38237ef908c5953a45b8d02c8d71346b2997340d8dd2f07a1d559a71cd3",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 986530,
@@ -1023,7 +1197,7 @@
             },
             {
               "peer": "alice",
-              "channel_id": "bbbbd9a1720baf5f558ababa960d70708a1c9f77b9e612bd3e853f771ac39fbc",
+              "channel_id": "a5ae7a4bff874e1c8307e9bdca4593ae7f7f3b63b3c454cf5b300ff6a164ff2f",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 880001,
@@ -1036,7 +1210,7 @@
           "bob": [
             {
               "peer": "router",
-              "channel_id": "2d39cca80bd1083405cb08aba73d156ee4e144df812f1a3e5535cb2c6b5f81e7",
+              "channel_id": "6fb6a38237ef908c5953a45b8d02c8d71346b2997340d8dd2f07a1d559a71cd3",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 10000,
@@ -1049,7 +1223,7 @@
         },
         "verification": {
           "source": "Sender ListPayments and receiver LookupInvoice",
-          "observed_at_utc": "2026-10-20T00:06:26.019717+00:00",
+          "observed_at_utc": "2026-12-26T21:37:43.074711+00:00",
           "amount_sat": 10000,
           "fee_msat": 1010,
           "sender_status": "SUCCEEDED",
@@ -1065,7 +1239,7 @@
           "alice": [
             {
               "peer": "router",
-              "channel_id": "bbbbd9a1720baf5f558ababa960d70708a1c9f77b9e612bd3e853f771ac39fbc",
+              "channel_id": "a5ae7a4bff874e1c8307e9bdca4593ae7f7f3b63b3c454cf5b300ff6a164ff2f",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 106527,
@@ -1078,7 +1252,7 @@
           "router": [
             {
               "peer": "bob",
-              "channel_id": "2d39cca80bd1083405cb08aba73d156ee4e144df812f1a3e5535cb2c6b5f81e7",
+              "channel_id": "6fb6a38237ef908c5953a45b8d02c8d71346b2997340d8dd2f07a1d559a71cd3",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 976530,
@@ -1089,7 +1263,7 @@
             },
             {
               "peer": "alice",
-              "channel_id": "bbbbd9a1720baf5f558ababa960d70708a1c9f77b9e612bd3e853f771ac39fbc",
+              "channel_id": "a5ae7a4bff874e1c8307e9bdca4593ae7f7f3b63b3c454cf5b300ff6a164ff2f",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 890002,
@@ -1102,7 +1276,7 @@
           "bob": [
             {
               "peer": "router",
-              "channel_id": "2d39cca80bd1083405cb08aba73d156ee4e144df812f1a3e5535cb2c6b5f81e7",
+              "channel_id": "6fb6a38237ef908c5953a45b8d02c8d71346b2997340d8dd2f07a1d559a71cd3",
               "active": true,
               "capacity_sat": 1000000,
               "local_balance_sat": 20000,
@@ -1115,11 +1289,11 @@
         },
         "channel_evidence_source": "ListChannels on each named disposable node; snapshots are sequential RPC observations, not an atomic network snapshot.",
         "observation_times_utc": {
-          "preconditions": "2026-10-20T00:06:24.396236+00:00",
-          "constrained_channels": "2026-10-20T00:06:24.871066+00:00",
-          "channels_after_failure": "2026-10-20T00:06:25.105694+00:00",
-          "repaired_channels": "2026-10-20T00:06:25.572085+00:00",
-          "final_channels": "2026-10-20T00:06:26.180254+00:00"
+          "preconditions": "2026-12-26T21:37:41.228315+00:00",
+          "constrained_channels": "2026-12-26T21:37:41.730159+00:00",
+          "channels_after_failure": "2026-12-26T21:37:41.980998+00:00",
+          "repaired_channels": "2026-12-26T21:37:42.613531+00:00",
+          "final_channels": "2026-12-26T21:37:43.251725+00:00"
         },
         "repair_policy": "A deliberate Router -> Alice payment shifts test balance back; it does not create new capacity or use mainnet funds.",
         "limitations": [
@@ -1128,6 +1302,12 @@
           "Fresh-invoice verification; the failed invoice remains unpaid.",
           "Full environment teardown/rebuild is the reset; persistent recovery is not tested."
         ]
+      },
+      "timings_seconds": {
+        "startup": 7.745,
+        "exercise_and_listener_check": 10.894,
+        "teardown": 0.426,
+        "total": 19.065
       }
     }
   ]

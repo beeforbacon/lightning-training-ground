@@ -25,16 +25,16 @@
   "provenance": {
     "kind": "recorded_regtest",
     "source": "docs/verification/step-4-outbound-liquidity.json",
-    "source_sha256": "069530bbbbb9af26757d71c392642cc3c5a794fa316660125041a71ff8abd7d8",
-    "run_id": "check-l6g6x7ti",
-    "captured_at_utc": "2026-10-20T00:06:08.094829+00:00",
+    "source_sha256": "db02495b051f9467e4f89ade472960445f05bfa1cf39b0a72fb924f50cf67ff0",
+    "run_id": "check-ishjie0q",
+    "captured_at_utc": "2026-12-26T21:37:24.515418+00:00",
     "producing_revision": null,
     "revision_note": "The original report did not record its producing Git revision.",
     "versions": {
-      "bitcoin": "/Satoshi:31.1.0/",
-      "alice": "0.21.4-beta commit=v0.21.4-beta",
-      "router": "0.21.4-beta commit=v0.21.4-beta",
-      "bob": "0.21.4-beta commit=v0.21.4-beta"
+      "bitcoin": "/Satoshi:31.3.0/",
+      "alice": "0.22.0-beta commit=v0.22.0-beta",
+      "router": "0.22.0-beta commit=v0.22.0-beta",
+      "bob": "0.22.0-beta commit=v0.22.0-beta"
     },
     "lifecycle_checks": {
       "owned_regtest_directory": true,
@@ -96,7 +96,7 @@
       "scenario_id": "outbound-liquidity",
       "phase": "baseline",
       "network": "regtest",
-      "observed_at_utc": "2026-10-20T00:06:24.396236+00:00",
+      "observed_at_utc": "2026-12-26T21:37:41.228315+00:00",
       "channels": {
         "alice": [
           {
@@ -194,7 +194,7 @@
       "scenario_id": "outbound-liquidity",
       "phase": "failure",
       "network": "regtest",
-      "observed_at_utc": "2026-10-20T00:06:25.105694+00:00",
+      "observed_at_utc": "2026-12-26T21:37:41.980998+00:00",
       "channels": {
         "alice": [
           {
@@ -278,12 +278,12 @@
         "receiver_paid_msat": 0,
         "source": "Alice ListPayments and Bob LookupInvoice",
         "source_rpc": "Lightning.ListPayments",
-        "observed_at_utc": "2026-10-20T00:06:25.105713+00:00",
+        "observed_at_utc": "2026-12-26T21:37:41.981016+00:00",
         "failure_reason": "FAILURE_REASON_INSUFFICIENT_BALANCE",
         "invoice_fresh_at_check": true,
         "successful_htlc_count": 0,
         "result_layer": "LND payment outcome, not an RPC transport error code",
-        "invoice_creation_unix": 1792454784,
+        "invoice_creation_unix": 1798321061,
         "invoice_expiry_seconds": 600
       },
       "visibility": "Known lab ground truth: sequential observations from each disposable node. Remote balances are not generally public.",
@@ -294,7 +294,7 @@
       "scenario_id": "outbound-liquidity",
       "phase": "repaired",
       "network": "regtest",
-      "observed_at_utc": "2026-10-20T00:06:25.572085+00:00",
+      "observed_at_utc": "2026-12-26T21:37:42.613531+00:00",
       "channels": {
         "alice": [
           {
@@ -384,7 +384,7 @@
           "alice"
         ],
         "source": "Sender ListPayments and receiver LookupInvoice",
-        "observed_at_utc": "2026-10-20T00:06:25.445619+00:00"
+        "observed_at_utc": "2026-12-26T21:37:42.482913+00:00"
       },
       "visibility": "Known lab ground truth: sequential observations from each disposable node. Remote balances are not generally public.",
       "source": "ListChannels; Sender ListPayments and receiver LookupInvoice"
@@ -394,7 +394,7 @@
       "scenario_id": "outbound-liquidity",
       "phase": "verified",
       "network": "regtest",
-      "observed_at_utc": "2026-10-20T00:06:26.180254+00:00",
+      "observed_at_utc": "2026-12-26T21:37:43.251725+00:00",
       "channels": {
         "alice": [
           {
@@ -483,7 +483,7 @@
           "bob"
         ],
         "source": "Sender ListPayments and receiver LookupInvoice",
-        "observed_at_utc": "2026-10-20T00:06:26.019717+00:00"
+        "observed_at_utc": "2026-12-26T21:37:43.074711+00:00"
       },
       "visibility": "Known lab ground truth: sequential observations from each disposable node. Remote balances are not generally public.",
       "source": "ListChannels; Sender ListPayments and receiver LookupInvoice"

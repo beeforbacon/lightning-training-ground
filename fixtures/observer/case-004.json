@@ -2,28 +2,28 @@
   "schema_version": 1,
   "network": "regtest",
   "observer_id": "node_0",
-  "captured_at_utc": "2026-10-20T01:02:06.652874+00:00",
+  "captured_at_utc": "2026-12-26T21:39:03.581372+00:00",
   "payment_history_limit": 20,
   "evidence": {
     "node": {
       "state": "present",
-      "at_utc": "2026-10-20T01:02:06.580042+00:00",
+      "at_utc": "2026-12-26T21:39:03.499678+00:00",
       "value": {
         "id": "node_0",
-        "version": "0.21.4-beta",
+        "version": "0.22.0-beta",
         "synced_to_chain": true
       }
     },
     "peers": {
       "state": "present",
-      "at_utc": "2026-10-20T01:02:06.598203+00:00",
+      "at_utc": "2026-12-26T21:39:03.518699+00:00",
       "value": [
         "node_1"
       ]
     },
     "channels": {
       "state": "present",
-      "at_utc": "2026-10-20T01:02:06.616678+00:00",
+      "at_utc": "2026-12-26T21:39:03.539576+00:00",
       "value": [
         {
           "id": "channel_0",
@@ -39,33 +39,33 @@
     },
     "payment": {
       "state": "absent_in_window",
-      "at_utc": "2026-10-20T01:02:06.634585+00:00",
+      "at_utc": "2026-12-26T21:39:03.560625+00:00",
       "value": null
     },
     "invoice": {
       "state": "present",
-      "at_utc": "2026-10-20T01:02:06.652839+00:00",
+      "at_utc": "2026-12-26T21:39:03.581349+00:00",
       "value": {
         "amount_msat": 10000000,
-        "created_unix": 1792458122,
+        "created_unix": 1798321139,
         "expiry_seconds": 3,
         "destination_id": "node_2"
       }
     },
     "request": {
       "state": "present",
-      "at_utc": "2026-10-20T01:02:06.652865+00:00",
+      "at_utc": "2026-12-26T21:39:03.581367+00:00",
       "value": {
         "fee_limit_msat": 100000,
         "max_parts": 1,
         "timeout_seconds": 10,
-        "started_at_utc": "2026-10-20T01:02:06.383629+00:00",
-        "finished_at_utc": "2026-10-20T01:02:06.403904+00:00"
+        "started_at_utc": "2026-12-26T21:39:03.277323+00:00",
+        "finished_at_utc": "2026-12-26T21:39:03.298004+00:00"
       }
     },
     "submission": {
       "state": "present",
-      "at_utc": "2026-10-20T01:02:06.652869+00:00",
+      "at_utc": "2026-12-26T21:39:03.581369+00:00",
       "value": {
         "source_rpc": "Router.SendPaymentV2",
         "grpc_code": "Unknown",

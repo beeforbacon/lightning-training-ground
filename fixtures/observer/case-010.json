@@ -2,28 +2,28 @@
   "schema_version": 1,
   "network": "regtest",
   "observer_id": "node_0",
-  "captured_at_utc": "2026-10-21T00:59:26.635160+00:00",
+  "captured_at_utc": "2026-12-27T21:37:42.085955+00:00",
   "payment_history_limit": 20,
   "evidence": {
     "node": {
       "state": "present",
-      "at_utc": "2026-10-20T00:59:26.556342+00:00",
+      "at_utc": "2026-12-26T21:37:42.004447+00:00",
       "value": {
         "id": "node_0",
-        "version": "0.21.4-beta",
+        "version": "0.22.0-beta",
         "synced_to_chain": true
       }
     },
     "peers": {
       "state": "present",
-      "at_utc": "2026-10-20T00:59:26.575809+00:00",
+      "at_utc": "2026-12-26T21:37:42.026330+00:00",
       "value": [
         "node_1"
       ]
     },
     "channels": {
       "state": "present",
-      "at_utc": "2026-10-20T00:59:26.594506+00:00",
+      "at_utc": "2026-12-26T21:37:42.045853+00:00",
       "value": [
         {
           "id": "channel_0",
@@ -39,35 +39,35 @@
     },
     "payment": {
       "state": "present",
-      "at_utc": "2026-10-20T00:59:26.614635+00:00",
+      "at_utc": "2026-12-26T21:37:42.065932+00:00",
       "value": {
         "status": "FAILED",
         "amount_msat": 10000000,
         "fee_msat": 0,
         "failure_reason": "FAILURE_REASON_INSUFFICIENT_BALANCE",
-        "created_unix": 1792457966,
+        "created_unix": 1798321061,
         "attempts": []
       }
     },
     "invoice": {
       "state": "present",
-      "at_utc": "2026-10-20T00:59:26.635135+00:00",
+      "at_utc": "2026-12-26T21:37:42.085929+00:00",
       "value": {
         "amount_msat": 10000000,
-        "created_unix": 1792457966,
+        "created_unix": 1798321061,
         "expiry_seconds": 600,
         "destination_id": "node_2"
       }
     },
     "request": {
       "state": "present",
-      "at_utc": "2026-10-20T00:59:26.635156+00:00",
+      "at_utc": "2026-12-26T21:37:42.085948+00:00",
       "value": {
         "fee_limit_msat": 100000,
         "max_parts": 1,
         "timeout_seconds": 10,
-        "started_at_utc": "2026-10-20T00:59:26.348770+00:00",
-        "finished_at_utc": "2026-10-20T00:59:26.374420+00:00"
+        "started_at_utc": "2026-12-26T21:37:41.778557+00:00",
+        "finished_at_utc": "2026-12-26T21:37:41.804452+00:00"
       }
     },
     "submission": {

@@ -25,16 +25,16 @@
   "provenance": {
     "kind": "recorded_regtest",
     "source": "docs/verification/step-5-disconnected-peer.json",
-    "source_sha256": "2300c462624a7840d0bd06655e33573bec4401e3bea702d88b36590b31a01394",
-    "run_id": "check-cxhb9xuf",
-    "captured_at_utc": "2026-10-20T00:22:55.774174+00:00",
+    "source_sha256": "b0ac70d413a83bfab3ee016dad2d00a2ffadfa10c0cebf5ecd48d9b2f514bdc7",
+    "run_id": "check-djv000qi",
+    "captured_at_utc": "2026-12-26T21:38:02.883212+00:00",
     "producing_revision": null,
     "revision_note": "The original report did not record its producing Git revision.",
     "versions": {
-      "bitcoin": "/Satoshi:31.1.0/",
-      "alice": "0.21.4-beta commit=v0.21.4-beta",
-      "router": "0.21.4-beta commit=v0.21.4-beta",
-      "bob": "0.21.4-beta commit=v0.21.4-beta"
+      "bitcoin": "/Satoshi:31.3.0/",
+      "alice": "0.22.0-beta commit=v0.22.0-beta",
+      "router": "0.22.0-beta commit=v0.22.0-beta",
+      "bob": "0.22.0-beta commit=v0.22.0-beta"
     },
     "lifecycle_checks": {
       "owned_regtest_directory": true,
@@ -97,7 +97,7 @@
       "scenario_id": "disconnected-peer",
       "phase": "baseline",
       "network": "regtest",
-      "observed_at_utc": "2026-10-20T00:23:12.709360+00:00",
+      "observed_at_utc": "2026-12-26T21:38:19.670517+00:00",
       "channels": {
         "alice": [
           {
@@ -195,7 +195,7 @@
       "scenario_id": "disconnected-peer",
       "phase": "failure",
       "network": "regtest",
-      "observed_at_utc": "2026-10-20T00:23:13.456086+00:00",
+      "observed_at_utc": "2026-12-26T21:38:20.472579+00:00",
       "channels": {
         "alice": [
           {
@@ -279,11 +279,11 @@
         "receiver_paid_msat": 0,
         "source": "Alice ListPayments and Bob LookupInvoice",
         "source_rpc": "Lightning.ListPayments",
-        "observed_at_utc": "2026-10-20T00:23:13.456099+00:00",
+        "observed_at_utc": "2026-12-26T21:38:20.472592+00:00",
         "failure_reason": "FAILURE_REASON_INSUFFICIENT_BALANCE",
         "invoice_fresh_at_check": true,
         "result_layer": "LND payment outcome",
-        "invoice_creation_unix": 1792455793,
+        "invoice_creation_unix": 1798321100,
         "invoice_expiry_seconds": 600
       },
       "visibility": "Known lab ground truth: sequential observations from each disposable node. Remote balances are not generally public.",
@@ -294,7 +294,7 @@
       "scenario_id": "disconnected-peer",
       "phase": "repaired",
       "network": "regtest",
-      "observed_at_utc": "2026-10-20T00:23:13.600680+00:00",
+      "observed_at_utc": "2026-12-26T21:38:21.021807+00:00",
       "channels": {
         "alice": [
           {
@@ -383,7 +383,7 @@
       "scenario_id": "disconnected-peer",
       "phase": "verified",
       "network": "regtest",
-      "observed_at_utc": "2026-10-20T00:23:14.214833+00:00",
+      "observed_at_utc": "2026-12-26T21:38:21.676996+00:00",
       "channels": {
         "alice": [
           {
@@ -472,7 +472,7 @@
           "bob"
         ],
         "source": "Sender ListPayments and receiver LookupInvoice",
-        "observed_at_utc": "2026-10-20T00:23:14.053730+00:00"
+        "observed_at_utc": "2026-12-26T21:38:21.501549+00:00"
       },
       "visibility": "Known lab ground truth: sequential observations from each disposable node. Remote balances are not generally public.",
       "source": "ListChannels; Sender ListPayments and receiver LookupInvoice"

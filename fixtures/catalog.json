@@ -1,18 +1,18 @@
 {
   "schema_version": 1,
-  "created_at_utc": "2026-10-20T01:04:57.914446+00:00",
+  "created_at_utc": "2026-12-26T21:39:04.565854+00:00",
   "source_runs": {
     "outbound-liquidity": {
-      "run_id": "check-xeb7nql_",
-      "source_input_sha256": "84b9bad862f9ba19b94a30ceda47a41d6a7d7ebc82131651170da33899a99b90"
+      "run_id": "check-ishjie0q",
+      "source_input_sha256": "c25b83b27dd26a467b250bcb27aa793e63eabdc1056601b94e8b0fa5bb9a33c4"
     },
     "disconnected-peer": {
-      "run_id": "check-wgdwt7ez",
-      "source_input_sha256": "7f7dd821f60d730b8d5df2dc5d391ec9ff137393508cb167eb44f867506e002f"
+      "run_id": "check-djv000qi",
+      "source_input_sha256": "52e44d9cc1f510b4e7507cc1b3f1c3235d48ceddccdfca5e44a08355459c1ebb"
     },
     "expired-invoice": {
-      "run_id": "check-v7hp3n8x",
-      "source_input_sha256": "fa4ed020475e8c54a348335cf4a89cc4c9e3ee4e4fc8ef8a113e7f5bd23eda65"
+      "run_id": "check-rltohw2o",
+      "source_input_sha256": "7fdf5a2ec9a84f5cc077f9057f048263fcbe40d5ee4c1f7ab17f7b3f93c3a3f8"
     },
     "healthy": {
       "run_id": "check-lbu8gy8v",
@@ -34,19 +34,19 @@
       "id": "case-002",
       "origin": "recorded_regtest",
       "source": "outbound-liquidity",
-      "input_sha256": "84b9bad862f9ba19b94a30ceda47a41d6a7d7ebc82131651170da33899a99b90"
+      "input_sha256": "c25b83b27dd26a467b250bcb27aa793e63eabdc1056601b94e8b0fa5bb9a33c4"
     },
     {
       "id": "case-003",
       "origin": "recorded_regtest",
       "source": "disconnected-peer",
-      "input_sha256": "7f7dd821f60d730b8d5df2dc5d391ec9ff137393508cb167eb44f867506e002f"
+      "input_sha256": "52e44d9cc1f510b4e7507cc1b3f1c3235d48ceddccdfca5e44a08355459c1ebb"
     },
     {
       "id": "case-004",
       "origin": "recorded_regtest",
       "source": "expired-invoice",
-      "input_sha256": "fa4ed020475e8c54a348335cf4a89cc4c9e3ee4e4fc8ef8a113e7f5bd23eda65"
+      "input_sha256": "7fdf5a2ec9a84f5cc077f9057f048263fcbe40d5ee4c1f7ab17f7b3f93c3a3f8"
     },
     {
       "id": "case-005",
@@ -70,7 +70,7 @@
       "id": "case-008",
       "origin": "synthetic",
       "source": "outbound-liquidity; supply hypothetical budget and candidate quote",
-      "input_sha256": "ac01c34bcbe8218d137551e84e21ee8b8cc951e79de93eed5d9675a8f7fc3229"
+      "input_sha256": "e157c4520ff3fb26605a7dcf3e6b40d1d50a49b9ec3545208dc0b9a32875e1ed"
     },
     {
       "id": "case-009",
@@ -82,7 +82,7 @@
       "id": "case-010",
       "origin": "synthetic",
       "source": "outbound-liquidity; simulate delayed receipt by one day",
-      "input_sha256": "55b4132bf08494b434e7edd1b507f30db5fc5ae862048c563c58b381f045dc10"
+      "input_sha256": "8b54cbca63f85fe24ba0e77ae75cc286af3eb28551c8841ab3e1f8bc80bf035e"
     },
     {
       "id": "case-011",
