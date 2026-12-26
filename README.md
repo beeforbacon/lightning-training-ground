@@ -8,6 +8,8 @@ section.
 education; licensed under the [MIT License](LICENSE).* Owner: Nathaniel Glasky.
 Independent educational project; not affiliated with or endorsed by Lightning Labs.
 
+**Try the recorded demo (no install):** https://beeforbacon.github.io/lightning-training-ground/
+
 ## What it is
 
 Learners explore how Lightning nodes behave by changing things and watching the
