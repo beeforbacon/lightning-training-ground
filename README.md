@@ -55,7 +55,8 @@ Live mode needs the pinned tools installed under `.local/tools/`; see
 Issues and pull requests are welcome — whether that's learner feedback,
 practitioner review, doc fixes, accessibility testing, or helping build the next
 stages in [docs/CURRICULUM.md](docs/CURRICULUM.md). Start with
-[CONTRIBUTING.md](CONTRIBUTING.md).
+[CONTRIBUTING.md](CONTRIBUTING.md). For design and accessibility fixes, see
+[UI and UX changes](CONTRIBUTING.md#ui-and-ux-changes).
 
 ## Known limitations & notices
 

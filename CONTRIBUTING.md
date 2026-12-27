@@ -51,6 +51,23 @@ For live regtest mode and capturing new evidence (Linux x86_64), see [docs/SETUP
 - **Never fake evidence.** Real node results come from capture scripts on fresh regtest nodes; never hand-edit `docs/verification/`, `web/recordings/`, or `fixtures/`.
 - **Never include secrets** (seeds, keys, macaroons, auth headers, passwords) or anything from a mainnet node.
 
+## UI and UX changes
+
+Start with the learner’s task. For example: “On a phone, I can see the network but can’t find the button to connect two nodes.” You can [report a UX problem](https://github.com/beeforbacon/lightning-training-ground/issues/new?template=ux.yml) without proposing a fix or installing LND.
+
+- **Small fix:** For a typo, clipped label or missing focus indicator, fork the repo, branch from `main` and open a focused PR against `main`. Include steps to reproduce it. No separate proposal needed.
+- **Larger change:** For shared navigation, new interactions or a redesign, open a UX issue first. Describe the current and proposed flow, what should stay unchanged and how to check success. For a redesign, show alternatives and trade-offs with sketches or screenshots. Wait for maintainer agreement before building.
+- **Protect the lesson:** Reuse `web/shared/tokens.css`, existing controls and [teaching conventions](docs/LESSON_DESIGN.md). Keep illustrations, recorded evidence and live regtest actions distinguishable. Keep safety, stop and recovery controls visible. Never change a recording to make a screen look better.
+
+### What to include in a UI PR
+
+1. Link the agreed issue when required. State the problem, the smallest change that solves it and how a reviewer can reproduce the result.
+2. For visible changes, attach **before and after** images to the PR, using the same recording, step and viewport. Include desktop (1280×720) and phone (390×844) for layout changes. For a nonvisual fix, give keyboard or assistive-technology steps instead. Use sanitized examples only.
+3. Test the affected path with keyboard and pointer. Check focus, wrapping, contrast, text alternatives to color and relevant loading, error, disabled and recovery states. For shared layouts, also check 768, 1024 and 1440px widths and other pages using the component.
+4. Report the browser, widths, mode, results and gaps. Run the [common gate](docs/PROCESS.md#common-gate-every-kind), including `python3 scripts/build_site.py` and `node --check` on changed scripts. Recorded mode is enough for presentation-only fixes. Flag changes to live behavior for separate regtest verification; never use real funds.
+
+Reviewers should replay the task, compare the matched views and check that the change still teaches the same concept. If a check is missing, say so in the PR so a reviewer can help. The maintainer decides whether to merge.
+
 ## Using AI tools
 
 AI assistance is welcome, with conditions:

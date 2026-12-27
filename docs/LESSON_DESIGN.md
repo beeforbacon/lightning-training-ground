@@ -2,7 +2,7 @@
 
 This document defines how a lesson in Lightning Training Ground should look, feel and behave.
 
-What the curriculum covers, the lesson contract and requirements OT-01 to OT-11 are in [CURRICULUM.md](CURRICULUM.md#lesson-contract); this document extends them and does not replace them. How a lesson moves from idea to acceptance is in [PROCESS.md](PROCESS.md#the-lifecycle-same-for-every-kind). Principles 1–13 are a draft pending Nathaniel's acceptance (see [HANDOFF.md](HANDOFF.md)). Nothing here authorizes new implementation work.
+What the curriculum covers, the lesson contract and requirements OT-01 to OT-11 are in [CURRICULUM.md](CURRICULUM.md#lesson-contract); this document extends them and does not replace them. How a lesson moves from idea to acceptance is in [PROCESS.md](PROCESS.md#the-lifecycle-same-for-every-kind). Principles 1–13 are a draft pending Nathaniel's acceptance. Nothing here authorizes new implementation work.
 
 ## Audience and direction
 
@@ -67,7 +67,7 @@ Principles 1–9 are ordered by expected impact for concept lessons. Principles 
   | Surface | Color meanings |
   | --- | --- |
   | Failure Lab | cyan = channel balance; striped amber = reserve; violet = payment amount; coral = failure; mint = verified success |
-  | F1 network map | dotted violet = peer connection; solid cyan = active funded channel; dashed amber = inactive funded channel |
+  | F1 network map | dotted neutral ink = peer connection; solid cyan = active funded channel; dashed amber = inactive funded channel |
 
   A proportional balance diagram shows reserve, remaining balance and requested payment on the same scale.
 - **Direct labels and plain titles.** No promotional slogans. Technical detail (RPC evidence, provenance) goes behind expandable views.

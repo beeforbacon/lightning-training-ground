@@ -2,7 +2,7 @@
 
 <!-- One kind of work (lesson, revision, maintenance, refactor or docs) and one topic. Link the issue that agreed the scope. -->
 
-Closes #
+<!-- Link the agreed issue when required. For a small fix, include reproduction steps. -->
 
 ## Kind of work
 
@@ -20,7 +20,7 @@ Closes #
 - [ ] `uvx ruff@0.17.8 format --check .` and `uvx ruff@0.17.8 check .`
 - [ ] `npx --yes prettier@3.10.3 --check "web/**/*.{js,css,html}"`
 - [ ] `git diff --check`
-- [ ] Extra gate for this kind of work ([docs/PROCESS.md](../docs/PROCESS.md))
+- [ ] Extra gate for this kind of work ([docs/PROCESS.md](https://github.com/beeforbacon/lightning-training-ground/blob/main/docs/PROCESS.md))
 
 ## Evidence and safety
 
@@ -33,6 +33,12 @@ Closes #
 
 <!-- Which parts did an AI tool write, and what did you verify yourself? Write "none" if none. -->
 
-## Screenshots
+## UI and UX (omit if unrelated)
 
-<!-- For visible UI changes. -->
+[UI review guide](https://github.com/beeforbacon/lightning-training-ground/blob/main/CONTRIBUTING.md#ui-and-ux-changes)
+
+- Learner task and steps to verify:
+- Before / after (same state and viewport; desktop and phone for layout changes):
+- Browser, widths, mode and other affected pages:
+- Keyboard, focus, loading, error and recovery checks, including any gaps:
+- Any impact on evidence, live actions or safety controls:

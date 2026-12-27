@@ -51,19 +51,20 @@ Every piece of work is one of these. Each has its own starting point and
    - what was not verified
    - what is deferred
 
-   Then update [HANDOFF.md](HANDOFF.md) so another agent can continue from it
-   alone.
+   For outside contributions, put review notes in the PR. The maintainer
+   handles the private handoff.
 5. **Review.** Report to Nathaniel: what changed, checks and results,
    limitations or blockers, and the proposed next step. He reviews the diff and
    does hands-on testing. Where relevant, add a learner test or practitioner
    review.
-6. **Accept.** Nathaniel gives explicit acceptance. Record it in HANDOFF.md and
+6. **Accept.** Nathaniel gives explicit acceptance. The maintainer records it
    in the status table in [CURRICULUM.md](CURRICULUM.md). Until then the work is
    "awaiting acceptance", however green the tests are. Do not start the next
    checkpoint before acceptance.
 7. **Commit.** Use one local commit per piece of work, with a message naming
    it. Do not mix kinds of work in one commit (for example, a revision and a
-   refactor). Push only when Nathaniel asks.
+   refactor). Outside contributors push to their forks and open a PR against `main`.
+   Agents working in the maintainer’s checkout push only when Nathaniel asks.
 
 ### Common gate (every kind)
 
@@ -178,7 +179,7 @@ decisions by Nathaniel (see [MAINTENANCE.md](MAINTENANCE.md)).
 
 - **Create a new document only when no existing one fits.** Prefer a section or
   a table row in the document that owns the subject.
-- **Status lives only in [HANDOFF.md](HANDOFF.md)** and the status table in
+- **Public lesson status** belongs in the status table in
   [CURRICULUM.md](CURRICULUM.md). Other documents describe; they don't carry
   status or "paused/awaiting" paragraphs.
 - **Each document states its single purpose in its first line.**
@@ -189,8 +190,7 @@ decisions by Nathaniel (see [MAINTENANCE.md](MAINTENANCE.md)).
 - Create a reusable code framework only after a pattern has appeared in two or
   three real lessons.
 
-Document map: [README](../README.md) (start here) · [HANDOFF](HANDOFF.md) (current
-state) · this page (how we work) · [CURRICULUM](CURRICULUM.md) (what we teach) ·
+Document map: [README](../README.md) (start here) · [Contributing](../CONTRIBUTING.md) · this page (how we work) · [CURRICULUM](CURRICULUM.md) (what we teach) ·
 [LESSON_DESIGN](LESSON_DESIGN.md) (how lessons look and behave) · [SETUP](SETUP.md)
 (run it) · [ARCHITECTURE](ARCHITECTURE.md) (code structure) ·
 [MAINTENANCE](MAINTENANCE.md) (versions, updates, release) ·

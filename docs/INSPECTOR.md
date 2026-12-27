@@ -2,7 +2,7 @@
 
 This document defines how this repository relates to the separate Support Inspector companion: what the Inspector is for, its boundaries, and the observer-fixture contract this lab supplies to it.
 
-Inspector checkpoints I1–I3 are complete for loopback regtest ([I3 evidence](verification/inspector-i3-results.md)); I4 is not. Current status lives only in [HANDOFF.md](HANDOFF.md).
+Inspector checkpoints I1–I3 are complete for loopback regtest ([I3 evidence](verification/inspector-i3-results.md)); I4 is not.
 
 ## Relationship
 

@@ -2,7 +2,7 @@
 
 This document explains how the project stays correct and releasable over time: pinned versions, the compatibility record, upstream updates, version-specific claims, the stack decision, and the open-source release plan.
 
-The short update path and its place in the project lifecycle are in [PROCESS.md](PROCESS.md#lnd-and-bitcoin-core-update-ingestion). Suspected LND bugs take priority and follow [PROCESS.md](PROCESS.md#suspected-lnd-bugs). Current status and acceptance live only in [HANDOFF.md](HANDOFF.md).
+The short update path and its place in the project lifecycle are in [PROCESS.md](PROCESS.md#lnd-and-bitcoin-core-update-ingestion). Suspected LND bugs take priority and follow [PROCESS.md](PROCESS.md#suspected-lnd-bugs).
 
 ## Pinned stack
 
@@ -46,7 +46,7 @@ Pitfalls found: Core's `connect` setting must be inside the `[regtest]` section;
 | Step 6 permissions/TLS | Six scenario runs plus two permission/TLS runs; read-only macaroon captures, mutation rejected, correct TLS trust succeeds, another node's certificate fails; 14 observer inputs (5 recorded, 9 synthetic) | 66 | [step-6-results.md](verification/step-6-results.md) |
 | Inspector I2 | Optional owned TLS REST listeners via `enable_rest=True` (default stays REST-disabled); two routed three-node and one empty two-node collector runs | 66 | [INSPECTOR.md](INSPECTOR.md) |
 
-Later work (dashboard, Foundations, rename) is recorded in [HANDOFF.md](HANDOFF.md) and `docs/verification/` (step-7, step-8, foundations-*, project-rename); the suite reached 87 tests there.
+Later work (dashboard, Foundations, rename) is recorded in [verification/](verification/) (step-7, step-8, foundations-*, project-rename); the suite reached 87 tests there.
 
 ### Stack upgrade: Bitcoin Core 31.3 + LND 0.22.0-beta (December 21, 2026)
 
