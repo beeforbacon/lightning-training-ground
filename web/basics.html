@@ -18,27 +18,15 @@
   <body class="foundations-page basics-page">
     <aside class="sidebar">
       <a class="brand" href="welcome.html"
-        ><span class="brand-icon">ϟ</span
+        ><span class="brand-icon" aria-hidden="true">ϟ</span
         ><span>LIGHTNING<span class="brand-second">TRAINING GROUND</span></span></a
       >
-      <div class="side-label">LEARNING SPACE</div>
+
       <nav class="foundation-nav" aria-label="Learning areas">
-        <a class="selected" href="basics.html" aria-current="page"
-          ><span>00</span> Lightning basics<small>Concepts before you start</small></a
-        >
-        <a href="foundations.html"
-          ><span>01</span> Network foundations<small>Nodes, peers &amp; channels</small></a
-        >
-        <a href="index.html"
-          ><span>02</span> Failure Lab<small>Three experiments to explore</small></a
-        >
+        <a class="selected" href="basics.html" aria-current="page"> Lightning basics</a>
+        <a href="foundations.html"> Network foundations</a>
+        <a href="index.html"> Failure Lab</a>
       </nav>
-      <div class="side-bottom"
-        ><span class="outline-dot"></span> CONCEPT ILLUSTRATIONS<div
-          >Step through each picture.<br />Try the other choice.<br />Start over whenever you
-          like.</div
-        ><span class="version-label">STAGE 00 · BEFORE YOU START</span></div
-      >
     </aside>
     <div class="main-shell">
       <header class="topbar"
@@ -46,40 +34,27 @@
         ><a href="help.html">Setup &amp; help</a></header
       >
       <main>
-        <div class="eyebrow">LIGHTNING BASICS <span>STAGE 00</span></div>
         <div class="title-row"
-          ><div
-            ><h1>Lightning basics</h1
-            ><p class="intro"
-              >The ideas you need before you run or manage a Lightning node. Five short parts.</p
-            ></div
-          ></div
+          ><div><h1>Lightning basics</h1></div></div
         >
         <div class="mode-banner"
-          ><span class="mode-label">CONCEPT ILLUSTRATION</span
-          ><p
-            >These pictures explain ideas. No nodes, commands or payments run on this page, and the
-            amounts are examples. From Network foundations on, you work with real test nodes.</p
-          ></div
+          ><span class="mode-label">Concept illustration</span
+          ><p>Amounts are examples. No nodes run or payments move here.</p></div
         >
 
         <nav class="basics-parts" aria-label="Parts of Lightning basics">
-          <a href="#bitcoin" data-part="bitcoin"><span>START</span>Bitcoin background</a>
-          <a href="#why" data-part="why"><span>0.1</span>Why Lightning exists</a>
-          <a href="#channel" data-part="channel"><span>0.2</span>A channel is a shared balance</a>
-          <a href="#through" data-part="through"><span>0.3</span>Paying through other nodes</a>
-          <a href="#node" data-part="node"><span>0.4</span>What node software is</a>
+          <a href="#bitcoin" data-part="bitcoin">Bitcoin</a>
+          <a href="#why" data-part="why">Why Lightning?</a>
+          <a href="#channel" data-part="channel">Channels</a>
+          <a href="#through" data-part="through">Routing</a>
+          <a href="#node" data-part="node">Node software</a>
         </nav>
 
         <!-- Bitcoin primer -->
         <section id="bitcoin" class="basics-part" aria-labelledby="bitcoin-heading">
           <div class="part-heading"
-            ><span class="eyebrow">START HERE</span
             ><h2 id="bitcoin-heading" tabindex="-1">Bitcoin background</h2
-            ><p
-              >Lightning is built on Bitcoin. You don’t need to own any bitcoin for this course, and
-              you don’t need to be an expert. These five ideas come up everywhere.</p
-            ></div
+            ><p>Lightning runs on Bitcoin. You don’t need any bitcoin for these lessons.</p></div
           >
           <div class="primer-grid">
             <article class="primer-card"
@@ -135,7 +110,6 @@
         <!-- 0.1 Why Lightning exists -->
         <section id="why" class="basics-part" aria-labelledby="why-heading" hidden>
           <div class="part-heading"
-            ><span class="eyebrow">PART 0.1</span
             ><h2 id="why-heading" tabindex="-1">Why Lightning exists</h2
             ><p
               >Bitcoin is very good at secure, final settlement, but it can’t carry everyone’s
@@ -311,7 +285,6 @@
         <!-- 0.2 A channel is a shared balance -->
         <section id="channel" class="basics-part" aria-labelledby="channel-heading" hidden>
           <div class="part-heading"
-            ><span class="eyebrow">PART 0.2</span
             ><h2 id="channel-heading" tabindex="-1">A channel is a shared balance</h2
             ><p
               >A channel is how two people pay each other without recording every payment on
@@ -345,7 +318,7 @@
               ></li
             >
           </ol>
-          <h3 class="try-heading">Try it</h3>
+          <h3 class="try-heading">Try a channel payment</h3>
           <p class="try-intro"
             >Alice opened a channel with Bob and put in 100,000 sats. Send payments both ways, then
             close it, or see what happens if Alice tries to cheat.</p
@@ -479,7 +452,6 @@
         <!-- 0.3 Paying through other nodes -->
         <section id="through" class="basics-part" aria-labelledby="through-heading" hidden>
           <div class="part-heading"
-            ><span class="eyebrow">PART 0.3</span
             ><h2 id="through-heading" tabindex="-1">Paying through a node you don’t trust</h2
             ><p
               >Alice wants to pay Bob 10,000 sats, but she has no channel with Bob. Router has a
@@ -565,7 +537,6 @@
         <!-- 0.4 What Lightning node software is -->
         <section id="node" class="basics-part" aria-labelledby="node-heading" hidden>
           <div class="part-heading"
-            ><span class="eyebrow">PART 0.4</span
             ><h2 id="node-heading" tabindex="-1">What Lightning node software is</h2
             ><p
               >Alice, Router and Bob are each a Lightning node: software running on a computer.
@@ -611,7 +582,7 @@
           </div>
           <div class="duty-grid" id="duty-operator">
             <article class="duty"
-              ><span>01</span><h4>Stay online</h4
+              ><h4>Stay online</h4
               ><p
                 >Peers can’t reach a node that’s offline, so payments to it or through it fail.
                 Channels stay funded but can’t be used.</p
@@ -621,7 +592,7 @@
               ></article
             >
             <article class="duty"
-              ><span>02</span><h4>Liquidity in the right place</h4
+              ><h4>Liquidity in the right place</h4
               ><p
                 >You can send only what’s on your side of your channels, and receive only what’s on
                 the other side.</p
@@ -630,7 +601,7 @@
               ></article
             >
             <article class="duty"
-              ><span>03</span><h4>Keys and backups</h4
+              ><h4>Keys and backups</h4
               ><p
                 >The seed restores on-chain funds. Channel funds need a separate channel backup.
                 Never restore an old copy of the node’s data: it can lose funds.</p
@@ -688,8 +659,8 @@
         </section>
 
         <footer
-          ><a href="welcome.html">Overview</a><a href="foundations.html">Network foundations →</a
-          ><span>OPEN SOURCE · CONCEPT ILLUSTRATIONS</span></footer
+          ><a href="welcome.html">Overview</a
+          ><a href="foundations.html">Network foundations →</a></footer
         >
       </main>
     </div>

@@ -139,11 +139,16 @@ function render() {
     },
     mode === 'live',
     mode === 'recorded'
-      ? 'Replays observations captured from real regtest nodes. Clicking runs no nodes, commands or payments.'
+      ? 'Explore a recording without running nodes or sending payments.'
       : 'Your controls act on disposable Bitcoin Core and LND nodes. Changes appear only after the nodes confirm them.'
   );
   setUnavailable('practice-mode', posting || activeSession());
   setUnavailable('foundation-live-mode', posting);
+  LTG.dom.showWorkspace(mode === 'live' || Boolean(recording));
+  if (mode === 'recorded' && !recording) {
+    setUnavailable('connection-action', true);
+    return;
+  }
   byId('network-map').classList.toggle('unobserved', !state);
   for (const pair of pairs) {
     const link = state?.links.find((item) => item.id === pair);
@@ -159,7 +164,9 @@ function render() {
     const button = document.querySelector(`[data-pair="${CSS.escape(pair)}"]`);
     button.setAttribute('aria-pressed', String(pair === selectedPair));
     button.querySelector('.map-peer-status').textContent = link
-      ? `${link.connected ? 'Peer connection present' : 'No peer connection'}`
+      ? link.connected
+        ? 'Peer: connected'
+        : 'Peer: disconnected'
       : 'Peer: Not observed';
     const channelLabel = button.querySelector('.map-channel-status');
     channelLabel.textContent = link
@@ -188,10 +195,12 @@ function render() {
             `${pairName(link.id)}: peer connection ${link.connected ? 'present' : 'absent'}; ${link.channel_count ? (link.active ? 'active funded channel' : 'inactive funded channel') : 'no direct channel'}.`
         )
         .join(' ')
-    : 'No node observations yet. Start the live lab to inspect the network.';
+    : mode === 'recorded'
+      ? 'Recording unavailable.'
+      : 'Start the live lab to inspect the network.';
   byId('network-status').textContent =
     mode === 'recorded'
-      ? 'VERIFIED RECORDING'
+      ? 'Verified recording'
       : !liveAvailable
         ? 'LIVE STATE UNAVAILABLE'
         : live?.phase === 'ready'
@@ -201,7 +210,7 @@ function render() {
           : state
             ? 'LAST OBSERVED · SESSION ENDED'
             : 'AWAITING LIVE NODES';
-  byId('pair-title').textContent = pairName(selectedPair);
+
   byId('pair-connected').textContent = selected
     ? selected.connected
       ? 'Connected'
@@ -218,11 +227,11 @@ function render() {
       ? 'Start the live lab to inspect and change this pair.'
       : !selected.channel_count
         ? selected.connected
-          ? 'These nodes can communicate, but they have no direct payment channel. Connecting them did not move funds or open a channel; a connection is the step before opening one.'
-          : 'There is no peer connection between these nodes, and they have no direct payment channel. Connect them and compare the two states: opening a channel is a separate funding action.'
+          ? 'The nodes can now communicate. Connecting them didn’t open a channel or move funds.'
+          : 'Connect the peers. Does the channel count change?'
         : selected.active
           ? 'These peers are connected and share a funded channel. Disconnect them to see what happens to that channel.'
-          : 'The peer connection is gone, so the funded channel is inactive, though its capacity and balances are unchanged. Reconnect the peers to watch it return to active (see Observations below for how LND retries connections on a real node).'
+          : 'The channel is inactive, but its capacity and balances are unchanged. Reconnect the peers to reactivate it.'
   );
   byId('pair-next').hidden = !(selected?.channel_count && !selected.active);
   byId('connection-action').textContent = selected
@@ -269,12 +278,7 @@ function render() {
   setUnavailable('stop-foundation', posting || live?.phase === 'stopping');
   setText(
     byId('foundation-operation'),
-    notice ||
-      (mode === 'recorded'
-        ? recording
-          ? 'Select a pair, change its connection, and compare. Reset whenever you like.'
-          : 'Loading recorded observations…'
-        : live?.message || 'Connecting to the local backend…')
+    notice || (mode === 'recorded' ? '' : live?.message || 'Connecting to the local backend…')
   );
   if (selectedNode && state) {
     const info = state.node_info?.[selectedNode];
@@ -299,7 +303,9 @@ function render() {
       (mode === 'recorded'
         ? ` Recording: ${recording.provenance.source} (SHA-256 ${recording.provenance.source_sha256}), all 24 connection changes plus reset and checks from all eight states captured on real nodes.`
         : ' A snapshot, not continuous monitoring; Check nodes inspects again.')
-    : 'No live observations yet. The recorded demo remains available without running nodes.';
+    : mode === 'recorded'
+      ? 'Recording unavailable.'
+      : 'No live observations yet. The recorded demo remains available without running nodes.';
   const rows = (state?.links || []).map((link) => {
     const row = element('tr');
     for (const value of [
@@ -441,10 +447,11 @@ async function setMode(next) {
   if (mode === 'live') url.searchParams.set('mode', 'live');
   else url.searchParams.delete('mode');
   history.replaceState(null, '', url);
-  showError();
+  showError(mode === 'recorded' && !recording ? 'The recording could not be loaded.' : '');
   render();
   if (mode === 'live') await poll();
 }
+byId('retry-recording').addEventListener('click', () => location.reload());
 byId('practice-mode').addEventListener('click', () => setMode('recorded'));
 byId('foundation-live-mode').addEventListener('click', () => setMode('live'));
 byId('pair-select').addEventListener('change', (event) => selectPair(event.target.value));
@@ -620,11 +627,7 @@ function renderTrace(log) {
     const details = element('details', undefined, 'command-result');
     const summary = element('summary');
     summary.append(
-      element(
-        'span',
-        `${String(index + 1).padStart(2, '0')} · ${nodeName(entry.node)}`,
-        'command-node'
-      ),
+      element('span', `${index + 1} · ${nodeName(entry.node)}`, 'command-node'),
       element('code', entry.command)
     );
     if (change) summary.append(element('span', 'Changed: ' + change, 'command-change'));
@@ -667,7 +670,7 @@ function renderCommands() {
   byId('next-command-note').textContent = currentTargets
     ? 'Exact subcommand and arguments for this node. The lab adds its RPC, TLS and macaroon options.'
     : mode === 'recorded'
-      ? 'Recorded template. $NAME placeholders stand for the captured run’s keys and ports.'
+      ? 'In this recording, $NAME replaces a node key or port.'
       : 'Template until the live lab is ready.';
   const plan = plannedCommands(byId('command-plan-action').value);
   byId('command-plan').textContent = plan.length
@@ -728,7 +731,7 @@ byId('view-command-results').addEventListener('click', () => {
     recording = await request(
       'recordings/network-foundations.json',
       undefined,
-      'The recorded evidence could not be loaded. Reload the page to try again.'
+      'The recording could not be loaded.'
     );
     validateRecording(recording);
     recordedLog = recording.initial_checks;

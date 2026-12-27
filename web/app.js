@@ -196,7 +196,7 @@ async function loadScenario(id) {
     const data = await request(
       `recordings/${id}.json`,
       undefined,
-      'The recorded evidence could not be loaded. Reload the page to try again.'
+      'The recording could not be loaded.'
     );
     validateRecording(data);
     recordings[id] = data;
@@ -310,12 +310,9 @@ function render() {
   const phase = current.phase;
   const scenario = recording.scenario_id,
     ui = recording.ui;
-  const index = scenarioIds.indexOf(scenario) + 1;
   byId('lab-title').textContent = ui.title + ' lab';
   byId('lab-intro').textContent = ui.intro;
-  byId('learning-objective').textContent = recording.lesson.objective;
-  byId('experiment-number').textContent = `EXPERIMENT 00${index}`;
-  byId('lab-index').replaceChildren(document.createTextNode(`0${index}`), element('span', '/03'));
+  setDisabled(byId('export'), posting);
   byId('scenario-select').value = scenario;
   setDisabled(byId('scenario-select'), Boolean(posting || activeSession()), 'lab-title');
   for (const button of document.querySelectorAll('[data-scenario]')) {
@@ -345,7 +342,7 @@ function render() {
     live,
     live
       ? 'Controls run disposable local nodes. Each pause expires after 3 minutes; closed tabs do not immediately stop the session.'
-      : 'Explore a verified recording. No nodes or payments run when you click.'
+      : 'Explore a recording without running nodes or sending payments.'
   );
   setDisabled(byId('recorded-mode'), Boolean(posting || activeLive));
   setDisabled(byId('live-mode'), Boolean(posting || (activeLive && !live)));
@@ -502,52 +499,43 @@ function render() {
   );
   const content = {
     idle: [
-      'START WITH SUCCESS',
-      'Set up the payment baseline.',
-      'Alice pays Bob 10,000 sat through Router. Confirm a healthy payment before changing one condition.',
+      'Check the first payment.',
+      'Alice pays Bob 10,000 sat through Router. Compare what Alice sent with what Bob received.',
     ],
     starting: [
-      'PREPARING THE LAB',
       'Starting the local lab.',
-      'The harness verifies the pinned tools, creates isolated nodes, opens channels, and checks sender and receiver results.',
+      'The lab checks the tools, starts isolated nodes, opens channels and verifies the first payment.',
     ],
     baseline: [
-      'BASELINE VERIFIED',
       'Baseline payment verified.',
       'Alice paid Bob through one forwarding node, Router, using two channels. Next: ' + ui.change,
     ],
     failure: [
-      scenario === 'expired-invoice' ? 'REQUEST REJECTED' : 'INVESTIGATE THE FAILURE',
       scenario === 'expired-invoice'
         ? 'Investigate the rejected request.'
         : 'Investigate the failed payment.',
       recording.lesson.story,
     ],
-    repaired: ['REPAIR APPLIED', ui.repaired_title, ui.repaired_story],
+    repaired: [ui.repaired_title, ui.repaired_story],
     verified: [
-      'VERIFICATION PASSED',
       'The fresh payment settled.',
       'Sender success and receiver settlement agree. Compare the evidence, then reset the disposable environment.',
     ],
-    complete: ['EXPERIMENT COMPLETE', 'Experiment complete.', recording.lesson.takeaway],
+    complete: ['Scenario complete.', recording.lesson.takeaway],
     stopped: [
-      'SESSION STOPPED',
       'Review the cleanup receipt.',
       'Cancelled runs retain private diagnostic files. Successful reset removes only the owned disposable environment.',
     ],
     failed: [
-      'RUN NEEDS ATTENTION',
       'The lab could not verify this run.',
       'Inspect the private lifecycle receipt and logs. No failed operation is presented as a successful repair.',
     ],
   }[phase] || [
-    'WAITING',
     'Recovering operation state.',
     'Refresh retrieves the current state without repeating actions.',
   ];
-  byId('stage-kicker').textContent = content[0];
-  byId('stage-title').textContent = content[1];
-  byId('stage-story').textContent = content[2];
+  byId('stage-title').textContent = content[0];
+  byId('stage-story').textContent = content[1];
   setHidden(byId('prediction'), phase !== 'baseline');
   byId('prediction-select').value = prediction;
   setText(
@@ -632,10 +620,7 @@ function render() {
   setDisabled(byId('cancel-action'), posting || !connected);
   setText(
     byId('operation-message'),
-    current.message ||
-      (live
-        ? 'Live state is retrieved from the local server.'
-        : 'Every displayed outcome comes from the saved verified run.')
+    current.message || (live ? 'Live state is retrieved from the local server.' : '')
   );
   // #results is a persistent live region: rebuild it only when its text changes.
   const results = [];
@@ -742,6 +727,7 @@ async function act(actionOverride) {
     render();
   }
 }
+byId('retry-recording').addEventListener('click', () => location.reload());
 byId('scenario-select').addEventListener('change', (e) =>
   selectScenario(e.target.value, 'scenario-select')
 );
@@ -756,6 +742,9 @@ byId('prediction-select').addEventListener('change', (e) => {
 byId('recorded-mode').addEventListener('click', () => switchAdapter('recorded'));
 byId('live-mode').addEventListener('click', () => switchAdapter('live'));
 byId('learning').addEventListener('change', () => {
+  const url = new URL(location.href);
+  url.searchParams.set('learning', byId('learning').value);
+  history.replaceState(null, '', url);
   clearChoices();
   render();
 });
@@ -774,6 +763,7 @@ byId('repair-select').addEventListener('change', (e) => {
 byId('primary-action').addEventListener('click', () => act());
 byId('cancel-action').addEventListener('click', () => act('cancel'));
 byId('export').addEventListener('click', () => {
+  if (!recording || posting) return;
   const payload = {
     schema_version: 1,
     mode: adapter === 'live' ? 'live_local_regtest' : 'recorded_regtest',
@@ -792,9 +782,13 @@ byId('export').addEventListener('click', () => {
 });
 (async () => {
   try {
-    const wanted = new URLSearchParams(location.search).get('scenario');
+    const params = new URLSearchParams(location.search);
+    if (params.get('learning') === 'exercise') byId('learning').value = 'exercise';
+    const wanted = params.get('scenario');
     const known = !wanted || scenarioIds.includes(wanted);
     await loadScenario(known ? wanted || scenarioIds[0] : scenarioIds[0]);
+    LTG.dom.showWorkspace(true);
+    byId('learning').disabled = false;
     if (!known) error('That scenario link is not available, so the first scenario is shown.');
     render();
     // Read-only discovery recovers an existing live operation; it never starts one.
@@ -819,6 +813,7 @@ byId('export').addEventListener('click', () => {
     error(
       err instanceof LoadError ? err.message : `Cannot load the recorded evidence: ${err.message}`
     );
+    LTG.dom.showWorkspace(false);
     byId('primary-action').disabled = true;
     byId('live-mode').disabled = true;
   }

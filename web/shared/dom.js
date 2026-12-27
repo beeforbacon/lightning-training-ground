@@ -22,8 +22,15 @@
   function renderModeBanner(ids, live, description) {
     byId(ids.recorded).setAttribute('aria-pressed', String(!live));
     byId(ids.live).setAttribute('aria-pressed', String(live));
-    byId(ids.label).textContent = live ? 'LIVE LOCAL REGTEST' : 'RECORDED REGTEST DEMO';
+    byId(ids.label).textContent = live ? 'Live regtest' : 'Recorded regtest';
     byId(ids.description).textContent = description;
   }
-  LTG.dom = {byId, element, setText, showMessage, renderModeBanner};
+  // Keep the first layout in place while loading, but never expose an unverified scene.
+  function showWorkspace(available) {
+    byId('recording-load').hidden = true;
+    byId('lesson-work').hidden = !available;
+    byId('lesson-work').setAttribute('aria-busy', 'false');
+    byId('retry-recording').hidden = available;
+  }
+  LTG.dom = {showWorkspace, byId, element, setText, showMessage, renderModeBanner};
 })();

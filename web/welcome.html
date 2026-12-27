@@ -15,64 +15,38 @@
       ><a class="brand" href="welcome.html"
         ><span class="brand-icon">ϟ</span
         ><span>LIGHTNING<span class="brand-second">TRAINING GROUND</span></span></a
-      ><div class="eyebrow">INTERACTIVE LIGHTNING EDUCATION · WORKING NAME</div
-      ><h1>Lightning Training Ground</h1
-      ><p class="info-lead"
-        >Explore how Lightning nodes, connections and channels work. Try different choices in a
-        practice network, then investigate three controlled payment failures.</p
-      ><div class="info-actions"
+      ><h1>Lightning Training Ground</h1>
+      <p class="info-lead">Learn how channels work, then diagnose a failed Lightning payment.</p>
+      <div class="info-actions"
         ><a class="primary" href="basics.html">Start with Lightning basics →</a
-        ><a class="secondary-link" href="foundations.html">Skip to network foundations</a
-        ><a class="secondary-link" href="help.html#local">Run the live lab locally</a></div
-      ><p class="info-notice"
-        >Recorded demos use verified regtest observations. Clicking through a recording does not run
-        nodes or send payments. Live mode requires the local backend and disposable regtest
-        tools.</p
-      ><h2>New to Lightning?</h2
-      ><a class="catalog-card" href="basics.html"
-        ><span>BASICS · STAGE 00</span><h3>Lightning basics</h3
-        ><p
-          >Why Lightning exists, what a channel is, how payments pass through other nodes, and what
-          node software does. Illustrated, no install needed.</p
-        ><strong>Start here →</strong></a
-      ><h2>Start with the network</h2
-      ><a class="catalog-card" href="foundations.html"
-        ><span>FOUNDATIONS · ACTIVITY 01</span><h3>Nodes, peers &amp; channels</h3
-        ><p
-          >Connect peers, disconnect them, and compare the visible results. Explore in any order and
-          reset whenever you like.</p
-        ><strong>Open activity →</strong></a
-      ><h2>Explore Failure Lab</h2
-      ><div class="catalog-grid"
+        ><a class="secondary-link" href="foundations.html">Explore nodes and channels</a></div
+      >
+      <p class="info-notice"
+        >Basics uses illustrations. The labs replay real regtest recordings without sending
+        payments. <a href="help.html#local">Run your own local lab</a> to control disposable
+        nodes.</p
+      >
+      <h2>Failure Lab</h2
+      ><p
+        >Choose a scenario. Compare the failed payment with a successful one, then test a repair.</p
+      >
+      <div class="catalog-grid"
         ><a class="catalog-card" href="index.html?scenario=outbound-liquidity"
-          ><span>01 · BALANCE</span><h3>Outbound liquidity</h3
-          ><p>Compare channel capacity, the balance on each side, and Alice’s required reserve.</p
-          ><strong>Open experiment →</strong></a
-        ><a class="catalog-card" href="index.html?scenario=disconnected-peer"
-          ><span>02 · CONNECTIVITY</span><h3>Disconnected peer</h3
-          ><p>See why a funded channel remains unusable while its peer is disconnected.</p
-          ><strong>Open experiment →</strong></a
-        ><a class="catalog-card" href="index.html?scenario=expired-invoice"
-          ><span>03 · TIMING</span><h3>Expired invoice</h3
+          ><h3>Outbound liquidity</h3
           ><p
-            >Compare expiry with submission time and distinguish a rejected request from a stored
-            failed payment.</p
-          ><strong>Open experiment →</strong></a
+            >Compare channel capacity, the balance on each side, and Alice’s required reserve.</p
+          ></a
+        ><a class="catalog-card" href="index.html?scenario=disconnected-peer"
+          ><h3>Disconnected peer</h3
+          ><p>See why a funded channel remains unusable while its peer is disconnected.</p></a
+        ><a class="catalog-card" href="index.html?scenario=expired-invoice"
+          ><h3>Expired invoice</h3
+          ><p>Check whether the invoice expired before Alice tried to pay.</p></a
         ></div
-      ><h2>Inside Failure Lab</h2
-      ><ol class="info-list"
-        ><li>Verify a successful Alice → Router → Bob baseline.</li
-        ><li>Predict what happens after one controlled change.</li
-        ><li>Inspect evidence and try a diagnosis or a hint.</li
-        ><li>Choose a repair, verify a fresh payment, then reset.</li></ol
-      ><p class="info-notice"
-        >Scope: one forwarding node, two channels, and three controlled mechanisms. This lab does
-        not measure public-network diagnostic accuracy or reveal arbitrary remote channel
-        balances.</p
       ><footer
         ><a href="help.html">Setup, versions &amp; limitations</a
         ><a href="https://github.com/beeforbacon/lightning-training-ground"
-          >Source repository (private during development)</a
+          >Project source</a
         ></footer
       ></main
     ></body
