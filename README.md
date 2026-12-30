@@ -13,15 +13,15 @@ Independent educational project; not affiliated with or endorsed by Lightning La
 ## What it is
 
 Learners explore how Lightning nodes behave by changing things and watching the
-consequences: connections, channels, balances, payments and failures. Every state
-shown comes from real Bitcoin Core and LND nodes, either live on your machine or as
+consequences: connections, channels, balances, payments and failures. Every reported node result
+comes from real Bitcoin Core and LND nodes, either live on your machine or as
 a labeled recording of a real run. The goal is practical operator intuition, not a
 textbook or a test.
 
 - **Audience:** prospective and early-stage LND operators first, plus managers.
   Experienced operators, support teams and developers are welcome.
 - **Implementation:** LND only for now (pinned LND 0.22.0-beta, Bitcoin Core 31.3).
-- **Safety:** everything runs on disposable loopback regtest nodes. Nothing here
+- **Safety:** live actions run only on disposable loopback regtest nodes. Nothing here
   touches mainnet or a real wallet.
 
 ## What's in it
@@ -31,10 +31,13 @@ textbook or a test.
 | Lightning basics: illustrated concepts before the first lab (Stage 0) | `/basics.html` | [lessons/basics.md](docs/lessons/basics.md) |
 | Foundations: nodes, peer connections and channels, with the commands behind each action | `/foundations.html` | [lessons/foundations.md](docs/lessons/foundations.md) |
 | Failure Lab: outbound liquidity, disconnected peer, expired invoice | `/` | [lessons/](docs/lessons/) |
+| Playground: interactive network sketch | `/playground.html` | [Contributing](CONTRIBUTING.md#playground) |
 | Bonus round: could Lightning retire the channel reserve? | (written quiz) | [lessons/bonus-reserve-trivia.md](docs/lessons/bonus-reserve-trivia.md) |
 | Overview and help | `/welcome.html`, `/help.html` | |
 
-Each web area works in two modes: **Recorded demo** (no installation) and **Live
+[Open Playground](https://beeforbacon.github.io/lightning-training-ground/playground.html) to sketch a network in your browser. Trace Alice → Bob, switch off Atlas, then trace again. Swap endpoints to explore the reverse direction. Link costs are symmetric points, not routing fees. The sketch runs no nodes or payments and resets on reload.
+
+Foundations and Failure Lab work in two modes: **Recorded demo** (no installation) and **Live
 local lab** (real disposable nodes, after [setup](docs/SETUP.md)).
 
 ## Quick start

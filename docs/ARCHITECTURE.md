@@ -14,7 +14,9 @@ Two runtimes, no third-party code at run time:
   services. An existing LiT install is an experience reference, never a fault target.
 - **A browser** runs a buildless plain HTML/CSS/JS frontend. No framework, no bundler.
 
-Topology is fixed: Alice → Router → Bob on disposable loopback regtest nodes that the
+`web/playground.html`, `playground.css` and `playground.js` implement a browser-only graph sketch. Nodes and weighted, undirected links live in memory. The path search excludes disabled nodes and links and minimizes the sum of positive integer costs. The sketch is independent of the live controller and recordings. See [Playground contribution checks](../CONTRIBUTING.md#playground).
+
+The prepared live lab topology is fixed: Alice → Router → Bob on disposable loopback regtest nodes that the
 project starts, owns and removes. No real node is ever a target; no arbitrary RPC,
 configuration or shell input is accepted anywhere.
 

@@ -37,6 +37,9 @@ def build(root=ROOT, output=None):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(web / name, target)
     pages = {
+        'playground.html': (web / 'playground.html')
+        .read_text()
+        .replace('index.html', 'sandbox.html'),
         'foundations.html': (web / 'foundations.html')
         .read_text()
         .replace('index.html', 'sandbox.html'),

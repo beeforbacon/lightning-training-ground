@@ -68,6 +68,18 @@ Start with the learner’s task. For example: “On a phone, I can see the netwo
 
 Reviewers should replay the task, compare the matched views and check that the change still teaches the same concept. If a check is missing, say so in the PR so a reviewer can help. The maintainer decides whether to merge.
 
+## Playground
+
+Open `/playground.html` on the local dashboard. No LND installation is needed. The map is an **illustration**. Keep this distinction visible: costs are points, not fees, and a traced path is not a payment. Do not wire this page to a shell, node or RPC endpoint.
+
+For a small PR, describe the exact starting preset and actions. Check the affected flow:
+
+- **Paths:** Trace Alice to Bob on Split route, switch off Atlas, then trace again. Swap endpoints and check the new direction. Isolate an endpoint and verify no stale route remains.
+- **Editing:** Start blank, add two nodes, link them, change cost, remove one and undo. Try keyboard selection, arrow-key movement, touch and reduced motion.
+- **Publishing:** Check both the local page and the static build under a subpath. Keep navigation consistent and add any assets to `scripts/site_assets.py`. Use the common gate above.
+
+Propose real regtest deployment or new execution controls in a separate issue before coding.
+
 ## Using AI tools
 
 AI assistance is welcome, with conditions:

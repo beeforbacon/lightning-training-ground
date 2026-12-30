@@ -13,6 +13,8 @@ Lightning Training Ground teaches people to run and manage LND nodes. Lessons ar
 
 Do not duplicate those rules elsewhere; link to them.
 
+For Playground changes, follow the [Playground checklist](CONTRIBUTING.md#playground) and [architecture](docs/ARCHITECTURE.md#shape). Preserve the boundary between a browser sketch and observed regtest evidence.
+
 ## Hard rules
 
 - **Never fake evidence.** Don't present invented command output, node state, balances, errors or timings as observed. Real results come from the regtest lab and its capture scripts. Illustrations and models are labeled as illustrations.

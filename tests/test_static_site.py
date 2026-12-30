@@ -102,6 +102,7 @@ class StaticSite(unittest.TestCase):
                 'foundations.html',
                 'help.html',
                 'index.html',
+                'playground.html',
                 'sandbox.html',
                 'welcome.html',
             ],
@@ -110,6 +111,18 @@ class StaticSite(unittest.TestCase):
             self.assertIn('data-static-build', html_flags(path), path.name)
         for path in sorted((ROOT / 'web').glob('*.html')):
             self.assertNotIn('data-static-build', html_flags(path), path.name)
+
+    def test_playground_is_reachable_and_separate_from_regtest(self):
+        site = build(ROOT, Path(self.temporary.name) / 'dist')
+        for page in site.glob('*.html'):
+            links = Links()
+            links.feed(page.read_text())
+            self.assertIn('playground.html', links.targets, page.name)
+        html = (site / 'playground.html').read_text()
+        self.assertIn('Network sketch', html)
+        self.assertIn('sandbox.html', html)
+        self.assertNotIn('shared/api.js', html)
+        self.assertNotRegex((site / 'playground.js').read_text(), r'fetch\s*\(|/api/|postAction')
 
     def test_learner_pages_do_not_use_bare_blockchain(self):
         # AGENTS.md: say "Bitcoin" or "the Bitcoin blockchain", never a bare "blockchain".

@@ -85,6 +85,8 @@ Start with the task the learner should complete. For a worked example, open **Fo
 - Reuse `web/shared/tokens.css` and `web/style.css`. Use `--paper` for the canvas, `--console` for control surfaces, `--grid-lines` only behind diagrams, `--surface-radius` for panels, and the shared font scale. Use amber for the primary action. Keep the evidence palette above; a node light alone is never a channel or payment status.
 - A `.rack` is decorative: three empty `i` layers and a `b` initial inside an `aria-hidden` span. Keep a visible name outside it. Interactive nodes use a real button with an accessible action name and a visible selected/focus state. Do not attach events to the artwork. Keep the channel and peer paths independent. If a peer disconnects, remove its peer path, not its funded channel.
 
+In [Playground](../CONTRIBUTING.md#playground), cyan links, dashed interruptions and violet path highlights describe the editable sketch only. Never present graph reachability as proof of liquidity or settlement.
+
 **Motion explains a change.** Never delay an action, focus move or announcement for an animation. No ambient loops, invented progress, or data fetched just for decoration. Use CSS `prefers-reduced-motion` and guard scripted animations too. The still frame must communicate the same result.
 
 | Observed event | Visual response | Do not imply |

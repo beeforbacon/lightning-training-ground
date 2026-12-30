@@ -1863,6 +1863,7 @@ select,
     padding: 6px 18px 0;
   }
   .console-head nav {
+    flex-wrap: wrap;
     justify-content: space-between;
     gap: 6px;
   }

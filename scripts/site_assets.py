@@ -4,9 +4,18 @@ from pathlib import PurePosixPath
 
 from catalog import CATALOG
 
-PAGES = ('index.html', 'welcome.html', 'help.html', 'foundations.html', 'basics.html')
+PAGES = (
+    'index.html',
+    'welcome.html',
+    'help.html',
+    'foundations.html',
+    'basics.html',
+    'playground.html',
+)
 # Add new scripts, styles and fonts here; both the live server and the static build use it.
 STATIC_FILES = (
+    'playground.js',
+    'playground.css',
     'app.js',
     'style.css',
     'foundations.js',
