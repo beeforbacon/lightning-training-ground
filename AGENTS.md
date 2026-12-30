@@ -7,7 +7,7 @@ Lightning Training Ground teaches people to run and manage LND nodes. Lessons ar
 ## Read before changing anything
 
 1. [docs/PROCESS.md](docs/PROCESS.md): how every kind of work is scoped, verified, recorded and accepted. It wins over any other document.
-2. [docs/LESSON_DESIGN.md](docs/LESSON_DESIGN.md): the rules for lessons and learner-facing copy.
+2. [docs/LESSON_DESIGN.md](docs/LESSON_DESIGN.md): the rules for lessons and learner-facing copy. For any interface change, follow the [Command Center design guide](docs/LESSON_DESIGN.md#command-center-design-guide-for-contributors-and-agents) before editing.
 3. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): code structure and the coding standard.
 4. [docs/CURRICULUM.md](docs/CURRICULUM.md): stages, lesson scopes and the competency map.
 

@@ -57,7 +57,7 @@ Start with the learner’s task. For example: “On a phone, I can see the netwo
 
 - **Small fix:** For a typo, clipped label or missing focus indicator, fork the repo, branch from `main` and open a focused PR against `main`. Include steps to reproduce it. No separate proposal needed.
 - **Larger change:** For shared navigation, new interactions or a redesign, open a UX issue first. Describe the current and proposed flow, what should stay unchanged and how to check success. For a redesign, show alternatives and trade-offs with sketches or screenshots. Wait for maintainer agreement before building.
-- **Protect the lesson:** Reuse `web/shared/tokens.css`, existing controls and [teaching conventions](docs/LESSON_DESIGN.md). Keep illustrations, recorded evidence and live regtest actions distinguishable. Keep safety, stop and recovery controls visible. Never change a recording to make a screen look better.
+- **Protect the lesson:** Reuse `web/shared/tokens.css`, existing controls and [Command Center design guide](docs/LESSON_DESIGN.md#command-center-design-guide-for-contributors-and-agents). Keep illustrations, recorded evidence and live regtest actions distinguishable. Keep safety, stop and recovery controls visible. Never change a recording to make a screen look better.
 
 ### What to include in a UI PR
 

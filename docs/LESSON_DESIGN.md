@@ -74,6 +74,29 @@ Principles 1–9 are ordered by expected impact for concept lessons. Principles 
 - **States:** represent loading, empty, pending, successful, failed, timed-out, disconnected and partial-data states, each with a useful next step. Disable conflicting operations. Preserve live operation state across refresh without automatically repeating mutations.
 - Measure performance before publishing any timing claim. Evaluate usability in the actual GUI, not in documents.
 
+### Command Center design guide for contributors and agents
+
+Start with the task the learner should complete. For a worked example, open **Foundations**, choose Alice ↔ Router, disconnect, then reconnect. On a phone, use the link to jump to the controls. Compare with **Failure Lab → Outbound liquidity** for a payment rather than a connection change.
+
+**Reuse before adding.**
+
+- Use the shared `.console-head` and `.wordmark` from `web/foundations.html`. Keep the home link, link order and `aria-current="page"`. Use relative links so both the local dashboard and the static subpath work. Keep the selected lesson separate from the recorded/live switch.
+- Start a lesson with one question or task. Put the network or illustration first, with its controls beside it on wide screens. Stack on narrow screens, preserve reading order and provide a keyboard-accessible jump to distant controls. Keep live stop, recovery and mode information visible. Use a native `details` for secondary evidence.
+- Reuse `web/shared/tokens.css` and `web/style.css`. Use `--paper` for the canvas, `--console` for control surfaces, `--grid-lines` only behind diagrams, `--surface-radius` for panels, and the shared font scale. Use amber for the primary action. Keep the evidence palette above; a node light alone is never a channel or payment status.
+- A `.rack` is decorative: three empty `i` layers and a `b` initial inside an `aria-hidden` span. Keep a visible name outside it. Interactive nodes use a real button with an accessible action name and a visible selected/focus state. Do not attach events to the artwork. Keep the channel and peer paths independent. If a peer disconnects, remove its peer path, not its funded channel.
+
+**Motion explains a change.** Never delay an action, focus move or announcement for an animation. No ambient loops, invented progress, or data fetched just for decoration. Use CSS `prefers-reduced-motion` and guard scripted animations too. The still frame must communicate the same result.
+
+| Observed event | Visual response | Do not imply |
+| --- | --- | --- |
+| A peer returns | Briefly highlight the dotted wire after confirmation | Channel creation, or a new event on every poll |
+| A funded channel becomes inactive | Keep capacity visible; use dashed amber and the inactive label | Channel closure or lost funds |
+| A payment succeeds and the receiver settles | One violet pulse per recorded hop in route order, about 320 ms per hop. Router → Alice is a reverse transfer. | Measured latency, or settlement from sender status alone |
+| Payment fails or the invoice is rejected before submission to the route | Brief coral cue at the sender, no traveling pulse. Keep the recorded error and explanation. | An unobserved failing hop or a stored payment for a rejected invoice |
+| Balances change | Interpolate proportional widths for about 300 ms. Set labels to the final values immediately. | Intermediate values were observed on nodes |
+
+**Before submitting:** test the same recorded state at 390, 768, 1024, 1280 and 1440 px. Check keyboard focus, selected state, diagram overlap, reduced motion, fast consecutive actions and recovery. Confirm the static build makes no live API requests. For live behavior changes, follow [PROCESS.md](PROCESS.md); report untested paths. Attach matched screenshots and follow the [UI PR checklist](../CONTRIBUTING.md#ui-and-ux-changes).
+
 ## Recorded vs live presentation
 
 The finished product is a polished public website plus a downloadable live regtest lab that use the same web dashboard. A CLI-only release is an intermediate preview.

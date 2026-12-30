@@ -213,7 +213,7 @@
 .segment {
   height: 100%;
   box-shadow: inset -1px 0 0 var(--slate-19);
-  transition: width 0.4s ease;
+  transition: width 0.3s ease;
 }
 .segment.alice {
   background: var(--cyan);
@@ -514,6 +514,10 @@
   border: 1px solid var(--slate-41);
   border-radius: 10px;
   background: var(--slate-28d);
+}
+.route-node .rack {
+  width: 72px;
+  margin: 0 auto 6px;
 }
 .route-node strong {
   font: 500 var(--text-15) var(--font-display);

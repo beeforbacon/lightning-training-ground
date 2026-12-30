@@ -17,26 +17,23 @@
     ><script src="foundations.js" defer></script>
   </head>
   <body class="foundations-page">
-    <aside class="sidebar">
-      <a class="brand" href="welcome.html"
-        ><span class="brand-icon" aria-hidden="true">ϟ</span
-        ><span>LIGHTNING<span class="brand-second">TRAINING GROUND</span></span></a
-      >
-
-      <nav class="foundation-nav" aria-label="Learning areas">
-        <a href="basics.html"> Lightning basics</a>
-        <a class="selected" href="foundations.html" aria-current="page"> Network foundations</a>
-        <a href="index.html"> Failure Lab</a>
-      </nav>
-    </aside>
-    <div class="main-shell">
-      <header class="topbar"
-        ><div><a href="welcome.html">Overview</a> <span>/</span> Network foundations</div
-        ><a href="help.html">Setup &amp; help</a></header
-      >
-      <main>
+    <header class="console-head"
+      ><a class="wordmark" href="welcome.html" aria-label="Lightning Training Ground home"
+        ><svg aria-hidden="true" viewBox="0 0 32 42">
+          <path d="M20 1L1 24H13L8 41L31 16H19L26 1Z" /></svg
+        >Lightning Training Ground</a
+      ><nav aria-label="Learning areas"
+        ><a href="basics.html">Basics</a
+        ><a href="foundations.html" aria-current="page">Foundations</a
+        ><a href="index.html">Failure Lab</a><a href="help.html">Help</a></nav
+      ></header
+    ><div class="main-shell"
+      ><main>
         <div class="title-row"
-          ><div><h1>Nodes, peers &amp; channels</h1></div></div
+          ><div
+            ><h1>Nodes, peers &amp; channels</h1
+            ><p class="intro">Disconnect a peer. What happens to its channel?</p></div
+          ></div
         >
         <div class="foundation-mode-row">
           <div class="segmented" role="group" aria-label="Execution mode"
@@ -61,78 +58,94 @@
           ><div class="foundation-layout">
             <section class="panel network-panel" aria-labelledby="network-heading">
               <div class="panel-heading"
-                ><h2 id="network-heading">Your practice network</h2
+                ><h2 id="network-heading">Network map</h2
                 ><span id="network-status" class="mono">LOADING OBSERVATIONS</span></div
+              >
+              <div class="board"
+                ><div class="network-map" id="network-map">
+                  <svg viewBox="0 0 800 390" role="img" aria-labelledby="map-title map-description">
+                    <title id="map-title">Lightning nodes, connections and channels</title>
+                    <desc id="map-description">Loading verified node observations.</desc>
+                    <g class="network-edge" id="edge-alice-router">
+                      <path class="peer-wire" d="M140 211 L400 81" />
+                      <path class="funded-wire" d="M140 227 L400 97" />
+                      <g class="break-mark" transform="translate(270,162)">
+                        <circle r="15" />
+                        <path d="M-5 -5L5 5M-5 5L5 -5" />
+                      </g>
+                    </g>
+                    <g class="network-edge" id="edge-router-bob">
+                      <path class="peer-wire" d="M400 81 L660 211" />
+                      <path class="funded-wire" d="M400 97 L660 227" />
+                      <g class="break-mark" transform="translate(530,162)">
+                        <circle r="15" />
+                        <path d="M-5 -5L5 5M-5 5L5 -5" />
+                      </g>
+                    </g>
+                    <g class="network-edge" id="edge-alice-bob">
+                      <path class="peer-wire" d="M140 235 H660" />
+                    </g>
+                  </svg>
+                  <button
+                    class="map-node map-alice"
+                    data-node="alice"
+                    aria-label="Inspect Alice"
+                    aria-pressed="false"
+                    ><span class="rack" aria-hidden="true"><i></i><i></i><i></i><b>A</b></span
+                    ><strong>Alice</strong></button
+                  >
+                  <button
+                    class="map-node map-router"
+                    data-node="router"
+                    aria-label="Inspect Router"
+                    aria-pressed="false"
+                    ><span class="rack" aria-hidden="true"><i></i><i></i><i></i><b>R</b></span
+                    ><strong>Router</strong></button
+                  >
+                  <button
+                    class="map-node map-bob"
+                    data-node="bob"
+                    aria-label="Inspect Bob"
+                    aria-pressed="false"
+                    ><span class="rack" aria-hidden="true"><i></i><i></i><i></i><b>B</b></span
+                    ><strong>Bob</strong></button
+                  > </div
+                ><div class="pair-strip" role="group" aria-label="Select a connection"
+                  ><button
+                    class="map-pair pair-alice-router"
+                    data-pair="alice-router"
+                    aria-pressed="false"
+                    >Alice ↔ Router <span class="map-peer-status">Peer: —</span
+                    ><span class="map-channel-status">Channel: —</span></button
+                  >
+                  <button
+                    class="map-pair pair-router-bob"
+                    data-pair="router-bob"
+                    aria-pressed="false"
+                    >Router ↔ Bob <span class="map-peer-status">Peer: —</span
+                    ><span class="map-channel-status">Channel: —</span></button
+                  >
+                  <button class="map-pair pair-alice-bob" data-pair="alice-bob" aria-pressed="true"
+                    >Alice ↔ Bob <span class="map-peer-status">Peer: —</span
+                    ><span class="map-channel-status">Channel: —</span></button
+                  >
+                </div>
+                <div class="network-legend"
+                  ><span><i class="legend-peer"></i> Peer connection</span
+                  ><span><i class="legend-channel"></i> Active funded channel</span
+                  ><span><i class="legend-inactive"></i> Inactive funded channel</span></div
+                > </div
+              ><div class="network-counts"
+                ><div><strong id="peer-count">—</strong><span>peer connections</span></div
+                ><div><strong id="funded-count">—</strong><span>funded channels</span></div
+                ><div><strong id="active-count">—</strong><span>active channels</span></div></div
               >
               <div class="backend-strip"
                 ><span class="backend-icon">₿</span
                 ><div
                   ><strong>Bitcoin Core</strong
-                  ><span>Shared Bitcoin regtest blockchain for all three Lightning nodes</span></div
+                  ><span>Shared regtest backend for all three nodes</span></div
                 ></div
-              >
-              <div class="network-map" id="network-map">
-                <svg viewBox="0 0 800 370" role="img" aria-labelledby="map-title map-description">
-                  <title id="map-title">Lightning nodes, connections and channels</title>
-                  <desc id="map-description">Loading verified node observations.</desc>
-                  <g class="network-edge" id="edge-alice-router">
-                    <path class="peer-wire" d="M140 140 H360" />
-                    <path class="funded-wire" d="M140 181 H360" />
-                  </g>
-                  <g class="network-edge" id="edge-router-bob">
-                    <path class="peer-wire" d="M440 140 H660" />
-                    <path class="funded-wire" d="M440 181 H660" />
-                  </g>
-                  <g class="network-edge" id="edge-alice-bob">
-                    <path class="peer-wire" d="M100 203 C100 345 700 345 700 203" />
-                  </g>
-                </svg>
-                <button
-                  class="map-node map-alice"
-                  data-node="alice"
-                  aria-label="Inspect Alice"
-                  aria-pressed="false"
-                  ><span>A</span><strong>Alice</strong></button
-                >
-                <button
-                  class="map-node map-router"
-                  data-node="router"
-                  aria-label="Inspect Router"
-                  aria-pressed="false"
-                  ><span>R</span><strong>Router</strong></button
-                >
-                <button
-                  class="map-node map-bob"
-                  data-node="bob"
-                  aria-label="Inspect Bob"
-                  aria-pressed="false"
-                  ><span>B</span><strong>Bob</strong></button
-                >
-                <button
-                  class="map-pair pair-alice-router"
-                  data-pair="alice-router"
-                  aria-pressed="false"
-                  >Alice ↔ Router <span class="map-peer-status">Peer: —</span
-                  ><span class="map-channel-status">Channel: —</span></button
-                >
-                <button class="map-pair pair-router-bob" data-pair="router-bob" aria-pressed="false"
-                  >Router ↔ Bob <span class="map-peer-status">Peer: —</span
-                  ><span class="map-channel-status">Channel: —</span></button
-                >
-                <button class="map-pair pair-alice-bob" data-pair="alice-bob" aria-pressed="true"
-                  >Alice ↔ Bob <span class="map-peer-status">Peer: —</span
-                  ><span class="map-channel-status">Channel: —</span></button
-                >
-              </div>
-              <div class="network-legend"
-                ><span><i class="legend-peer"></i> Peer connection</span
-                ><span><i class="legend-channel"></i> Active funded channel</span
-                ><span><i class="legend-inactive"></i> Inactive funded channel</span></div
-              >
-              <div class="network-counts"
-                ><div><strong id="peer-count">—</strong><span>peer connections</span></div
-                ><div><strong id="funded-count">—</strong><span>funded channels</span></div
-                ><div><strong id="active-count">—</strong><span>active channels</span></div></div
               >
               <p class="network-note" id="node-inspection" aria-live="polite"
                 >Each Lightning node uses the Bitcoin backend. Select a node to inspect it, or
@@ -140,11 +153,9 @@
               >
             </section>
             <section class="panel connection-panel" aria-labelledby="pair-title">
-              <div class="panel-heading"
-                ><h2 id="pair-title" tabindex="-1">Change a connection</h2></div
-              >
+              <div class="panel-heading"><h2 id="pair-title" tabindex="-1">Selected pair</h2></div>
               <div class="connection-body">
-                <label for="pair-select">Node pair</label
+                <label for="pair-select" class="sr-only">Node pair</label
                 ><select id="pair-select"
                   ><option value="alice-bob">Alice ↔ Bob</option
                   ><option value="alice-router">Alice ↔ Router</option
@@ -153,7 +164,8 @@
 
                 <dl class="pair-facts"
                   ><div><dt>Peer connection</dt><dd id="pair-connected">—</dd></div
-                  ><div><dt>Funded channel</dt><dd id="pair-funded">—</dd></div></dl
+                  ><div><dt>Funded channel</dt><dd id="pair-funded">—</dd></div
+                  ><div><dt>Capacity</dt><dd id="pair-capacity">—</dd></div></dl
                 >
                 <p id="pair-explanation" aria-live="polite">Loading observations…</p>
                 <a
@@ -164,12 +176,6 @@
                   >See what an inactive channel does to a payment: Failure Lab · Disconnected peer
                   →</a
                 >
-                <div class="next-command"
-                  ><div class="next-command-heading"
-                    ><h3>lncli command</h3><span id="next-command-node"></span></div
-                  ><pre id="next-command">Loading command preview…</pre
-                  ><p id="next-command-note"></p
-                ></div>
                 <button id="connection-action" class="primary" disabled>Loading recording…</button>
                 <div class="foundation-secondary"
                   ><button id="restore-network" class="text-button" disabled
@@ -180,6 +186,12 @@
                 ><button id="stop-foundation" class="text-button stop-button" hidden
                   >Stop live session</button
                 >
+                <div class="next-command"
+                  ><div class="next-command-heading"
+                    ><h3>lncli command</h3><span id="next-command-node"></span></div
+                  ><pre id="next-command">Loading command preview…</pre
+                  ><p id="next-command-note"></p
+                ></div>
                 <button id="view-command-results" class="text-button command-results-link"
                   >View commands &amp; results ↓</button
                 >

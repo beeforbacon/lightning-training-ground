@@ -153,8 +153,17 @@ function render() {
   for (const pair of pairs) {
     const link = state?.links.find((item) => item.id === pair);
     const edge = byId('edge-' + pair);
+    // Only animate a change between observed states, not startup or repeated polls.
+    const previous = edge.dataset.mode === mode ? edge.dataset.peer : undefined;
+    edge.dataset.mode = mode;
+    const peer = link ? String(link.connected) : '';
+    if (previous !== peer) {
+      edge.classList.toggle('energized', previous === 'false' && peer === 'true');
+      edge.dataset.peer = peer;
+    }
     edge.classList.toggle('connected', Boolean(link?.connected));
     edge.classList.toggle('active', Boolean(link?.active));
+    edge.classList.toggle('funded', Boolean(link?.channel_count));
     edge.classList.toggle('selected', pair === selectedPair);
     // No channel is drawn without observations. The unconnected third pair never has a funded line.
     // SVG elements have no `hidden` property; inline display is what hides the wire.
@@ -181,6 +190,7 @@ function render() {
           : 'inactive';
   }
   for (const button of document.querySelectorAll('[data-node]')) {
+    button.classList.toggle('isolated', state?.peers[button.dataset.node].length === 0);
     button.setAttribute('aria-pressed', String(button.dataset.node === selectedNode));
   }
   const totals = state ? counts(state) : ['—', '—', '—'];
@@ -211,14 +221,22 @@ function render() {
             ? 'LAST OBSERVED · SESSION ENDED'
             : 'AWAITING LIVE NODES';
 
+  byId('pair-funded').classList.toggle(
+    'inactive',
+    Boolean(selected?.channel_count && !selected.active)
+  );
   byId('pair-connected').textContent = selected
     ? selected.connected
       ? 'Connected'
-      : 'No peer connection'
+      : 'Disconnected'
     : 'Not observed';
+  byId('pair-funded').classList.toggle('active', Boolean(selected?.active));
+  byId('pair-capacity').textContent = selected?.channel_count ? sat(selected.capacity_sat) : '—';
   byId('pair-funded').textContent = selected
     ? selected.channel_count
-      ? `${selected.active ? 'Active' : 'Inactive'} · ${sat(selected.capacity_sat)}`
+      ? selected.active
+        ? 'Active'
+        : 'Inactive'
       : 'None'
     : 'Not observed';
   setText(
@@ -235,7 +253,7 @@ function render() {
   );
   byId('pair-next').hidden = !(selected?.channel_count && !selected.active);
   byId('connection-action').textContent = selected
-    ? `${selected.connected ? 'Disconnect' : 'Connect'} ${selectedPair
+    ? `${selected.connected ? 'Disconnect' : selected.channel_count ? 'Reconnect' : 'Connect'} ${selectedPair
         .split('-')
         .map(nodeName)
         .join(' & ')}`

@@ -168,6 +168,18 @@ function renderPath(stage) {
       segment.style.width = `${(100 * balance) / link.capacity_sat}%`;
       bar.append(segment);
     }
+    const oldBar = previous[linkIndex]?.parentElement.querySelector('.channel-balance-bar');
+    if (
+      oldBar &&
+      typeof bar.animate === 'function' &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      [...bar.children].forEach((part, i) => {
+        const from = oldBar.children[i]?.style.width;
+        if (from && from !== part.style.width)
+          part.animate([{width: from}, {width: part.style.width}], 300);
+      });
+    }
     const details = element('details', undefined, 'channel-accounting');
     details.open = Boolean(previous[linkIndex]?.open);
     details.append(
@@ -304,6 +316,16 @@ async function switchAdapter(mode) {
   }
   render();
 }
+// Only play observed outcomes. Never infer a failed hop or measure time from the animation.
+function paymentCue(payment) {
+  if (payment?.invoice_expired_at_attempt || payment?.sender_status === 'FAILED') return 'reject';
+  if (payment?.sender_status !== 'SUCCEEDED' || payment.receiver_state !== 'SETTLED') return '';
+  const route = payment.route?.join('>');
+  if (route === 'alice>router>bob') return 'forward';
+  if (route === 'router>alice') return 'return';
+  return '';
+}
+
 function render() {
   if (!recording) return;
   const current = state() || {phase: 'idle', busy: false, stages: {}, allowed_action: 'start'};
@@ -378,7 +400,10 @@ function render() {
       : 'Inactive channel'
     : 'Awaiting evidence';
   const inactive = Boolean(stage && !stage.payment_path.links[0].active);
-  byId('payment-topology').classList.toggle('disconnected', inactive);
+  const topology = byId('payment-topology');
+  topology.classList.toggle('disconnected', inactive);
+  topology.dataset.cue = paymentCue(current.stages?.[phase]?.payment);
+  topology.classList.toggle('observed', Boolean(stage));
   byId('payment-topology').setAttribute(
     'aria-label',
     `Alice → Router → Bob: one forwarding node, two channels. Alice–Router ${stage ? (inactive ? 'inactive' : 'active') : 'not observed'}.`

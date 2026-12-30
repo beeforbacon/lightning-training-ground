@@ -23,13 +23,15 @@
 
   // A channel drawn as segments on one scale: [{value, kind, label}], kinds styled in CSS.
   function renderBar(bar, capacity, segments) {
-    bar.replaceChildren(
-      ...segments.map(({value, kind}) => {
-        const segment = element('div', '', 'segment ' + kind);
-        segment.style.width = `${(100 * value) / capacity}%`;
-        return segment;
-      })
-    );
+    // Stable segment order lets CSS interpolate from the previous split.
+    segments.forEach(({value, kind}, index) => {
+      let segment = bar.children[index];
+      if (!segment) {
+        segment = element('div', '', 'segment ' + kind);
+        bar.append(segment);
+      }
+      segment.style.width = `${(100 * value) / capacity}%`;
+    });
     bar.setAttribute('role', 'img');
     bar.setAttribute(
       'aria-label',

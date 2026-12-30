@@ -16,36 +16,36 @@
     ><script src="app.js" defer></script>
   </head>
   <body>
-    <aside class="sidebar">
-      <a class="brand" href="welcome.html" aria-label="Lightning Training Ground home"
-        ><span class="brand-icon" aria-hidden="true">ϟ</span
-        ><span>LIGHTNING<span class="brand-second">TRAINING GROUND</span></span></a
-      >
-
-      <a class="scenario-nav" href="basics.html"><strong>Lightning basics</strong></a>
-      <a class="scenario-nav" href="foundations.html"><strong>Network foundations</strong></a>
-      <div class="side-label">Failure Lab</div
-      ><nav id="scenario-buttons" aria-label="Lab scenarios">
-        <button
-          disabled
-          class="scenario-nav selected"
-          data-scenario="outbound-liquidity"
-          aria-pressed="true"
-          ><strong>Outbound liquidity</strong></button
-        >
-        <button disabled class="scenario-nav" data-scenario="disconnected-peer" aria-pressed="false"
-          ><strong>Disconnected peer</strong></button
-        >
-        <button disabled class="scenario-nav" data-scenario="expired-invoice" aria-pressed="false"
-          ><strong>Expired invoice</strong></button
-        >
-      </nav>
-    </aside>
-    <div class="main-shell">
-      <header class="topbar"
-        ><div><a href="welcome.html">Overview</a> <span>/</span> Failure Lab</div
-        ><a href="help.html">Setup &amp; help</a></header
-      ><main>
+    <header class="console-head"
+      ><a class="wordmark" href="welcome.html" aria-label="Lightning Training Ground home"
+        ><svg aria-hidden="true" viewBox="0 0 32 42">
+          <path d="M20 1L1 24H13L8 41L31 16H19L26 1Z" /></svg
+        >Lightning Training Ground</a
+      ><nav aria-label="Learning areas"
+        ><a href="basics.html">Basics</a><a href="foundations.html">Foundations</a
+        ><a href="index.html" aria-current="page">Failure Lab</a><a href="help.html">Help</a></nav
+      ></header
+    ><div class="main-shell"
+      ><main
+        ><nav id="scenario-buttons" aria-label="Lab scenarios">
+          <button
+            disabled
+            class="scenario-nav selected"
+            data-scenario="outbound-liquidity"
+            aria-pressed="true"
+            ><strong>Outbound liquidity</strong></button
+          >
+          <button
+            disabled
+            class="scenario-nav"
+            data-scenario="disconnected-peer"
+            aria-pressed="false"
+            ><strong>Disconnected peer</strong></button
+          >
+          <button disabled class="scenario-nav" data-scenario="expired-invoice" aria-pressed="false"
+            ><strong>Expired invoice</strong></button
+          >
+        </nav>
         <div class="title-row"
           ><div
             ><h1 id="lab-title" tabindex="-1">Failure Lab</h1
@@ -108,21 +108,25 @@
                 aria-label="Alice sends through Router to Bob across two channels; one forwarding intermediary."
               >
                 <div class="node"
-                  ><div class="node-circle">A</div><strong>Alice</strong><span>Sender</span></div
+                  ><span class="rack" aria-hidden="true"><i></i><i></i><i></i><b>A</b></span
+                  ><strong>Alice</strong><span>Sender</span></div
                 ><div class="channel"
                   ><span>1,000,000 sat</span><div class="channel-line"><i></i></div
                   ><small id="channel-one">Awaiting evidence</small></div
                 ><div class="node"
-                  ><div class="node-circle router">R</div><strong>Router</strong
-                  ><span>Forwarder</span></div
+                  ><span class="rack" aria-hidden="true"><i></i><i></i><i></i><b>R</b></span
+                  ><strong>Router</strong><span>Forwarder</span></div
                 ><div class="channel"
                   ><span>1,000,000 sat</span><div class="channel-line"><i></i></div
                   ><small id="channel-two">Awaiting evidence</small></div
                 ><div class="node"
-                  ><div class="node-circle">B</div><strong>Bob</strong><span>Receiver</span></div
+                  ><span class="rack" aria-hidden="true"><i></i><i></i><i></i><b>B</b></span
+                  ><strong>Bob</strong><span>Receiver</span></div
                 >
               </div>
-              <p class="topology-note">Channel capacity stays fixed as balances change.</p
+              <p class="topology-note"
+                >Capacity stays fixed as balances change. Pulses illustrate settled routes, not
+                payment speed.</p
               ><section class="path-liquidity" aria-labelledby="path-liquidity-title">
                 <div class="path-capacity"
                   ><div

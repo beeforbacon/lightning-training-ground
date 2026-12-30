@@ -1,32 +1,43 @@
-/* Design tokens. Loaded first by every page; style.css and foundations.css use only these.
- * Values are exactly the ones the pages already rendered: near-duplicate colours are kept
- * distinct on purpose (merging them would change pixels and is a separate design decision). */
+/* Command Center: shared surfaces, teaching roles and type. */
 :root {
   /* Semantic teaching colours (always paired with a text label): cyan = balance / active
      channel, amber = reserve / inactive channel, violet = payment amount, neutral ink =
      peer connection, coral = failure, mint = verified success. */
-  --cyan: #70d9ec;
-  --amber: #ffc76b;
+  --cyan: #64ebfa;
+  --amber: #ffc064;
   --violet: #b5a2ff;
   --coral: #ff9694;
   --mint: #67dfb4;
   /* Surface roles */
-  --ink: #e8eaf5;
-  --muted: #a3a8bf;
-  --line: #2c3046;
-  --paper: #111320;
-  --accent: #ffc76b;
+  --ink: #f1f5ff;
+  --muted: #abbad1;
+  --line: #303b52;
+  --paper: #0a0f1b;
+  --console: #151c2d;
+  --board: #0c1221;
+  --grid: #354b6966;
+  --board-center: #192942;
+  --rack-top: #314260;
+  --rack-face: #202e46;
+  --rack-outline: #627592;
+  --rack-light: #64ebfa66;
+  --surface-radius: 16px;
+  --grid-lines:
+    repeating-linear-gradient(26.565deg, var(--grid) 0 1px, transparent 1px 36px),
+    repeating-linear-gradient(-26.565deg, var(--grid) 0 1px, transparent 1px 36px),
+    radial-gradient(ellipse, var(--board-center), var(--board) 80%);
+  --accent: #ffc064;
   --green: #67dfb4;
   --white: #fff;
   /* Alpha tints of the colours above (suffix = hex alpha) */
-  --amber-a09: #ffc76b09;
-  --amber-a0d: #ffc76b0d;
+  --amber-a09: #ffc06409;
+  --amber-a0d: #ffc0640d;
   --black-a12: #00000012;
   --black-a33: #00000033;
   --coral-a12: #ff969412;
-  --cyan-a0a: #70d9ec0a;
-  --cyan-a13: #70d9ec13;
-  --cyan-a66: #70d9ec66;
+  --cyan-a0a: #64ebfa0a;
+  --cyan-a13: #64ebfa13;
+  --cyan-a66: #64ebfa66;
   --mint-a13: #67dfb413;
   --white-a13: #ffffff13;
   /* Palette: family-lightness (OKLCH L x 100); letters separate distinct colours that share a name */

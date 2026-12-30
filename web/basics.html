@@ -16,24 +16,18 @@
     ><script src="basics.js" defer></script>
   </head>
   <body class="foundations-page basics-page">
-    <aside class="sidebar">
-      <a class="brand" href="welcome.html"
-        ><span class="brand-icon" aria-hidden="true">ϟ</span
-        ><span>LIGHTNING<span class="brand-second">TRAINING GROUND</span></span></a
-      >
-
-      <nav class="foundation-nav" aria-label="Learning areas">
-        <a class="selected" href="basics.html" aria-current="page"> Lightning basics</a>
-        <a href="foundations.html"> Network foundations</a>
-        <a href="index.html"> Failure Lab</a>
-      </nav>
-    </aside>
-    <div class="main-shell">
-      <header class="topbar"
-        ><div><a href="welcome.html">Overview</a> <span>/</span> Lightning basics</div
-        ><a href="help.html">Setup &amp; help</a></header
-      >
-      <main>
+    <header class="console-head"
+      ><a class="wordmark" href="welcome.html" aria-label="Lightning Training Ground home"
+        ><svg aria-hidden="true" viewBox="0 0 32 42">
+          <path d="M20 1L1 24H13L8 41L31 16H19L26 1Z" /></svg
+        >Lightning Training Ground</a
+      ><nav aria-label="Learning areas"
+        ><a href="basics.html" aria-current="page">Basics</a
+        ><a href="foundations.html">Foundations</a><a href="index.html">Failure Lab</a
+        ><a href="help.html">Help</a></nav
+      ></header
+    ><div class="main-shell"
+      ><main>
         <div class="title-row"
           ><div><h1>Lightning basics</h1></div></div
         >
@@ -465,6 +459,7 @@
             <ol class="steps" id="through-steps" aria-label="Payment steps"></ol>
             <div class="route">
               <div class="route-node" id="node-alice"
+                ><span class="rack" aria-hidden="true"><i></i><i></i><i></i><b>A</b></span
                 ><strong>Alice</strong><small>Pays</small></div
               >
               <div class="route-channel"
@@ -473,6 +468,7 @@
                 ><div class="lock-slot" id="through-lock-ar"></div
               ></div>
               <div class="route-node" id="node-router"
+                ><span class="rack" aria-hidden="true"><i></i><i></i><i></i><b>R</b></span
                 ><strong>Router</strong><small>Forwards · fee 10&nbsp;sats</small></div
               >
               <div class="route-channel"
@@ -481,6 +477,7 @@
                 ><div class="lock-slot" id="through-lock-rb"></div
               ></div>
               <div class="route-node" id="node-bob"
+                ><span class="rack" aria-hidden="true"><i></i><i></i><i></i><b>B</b></span
                 ><strong>Bob</strong><small>Gets paid</small></div
               >
             </div>
