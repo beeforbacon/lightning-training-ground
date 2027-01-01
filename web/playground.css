@@ -92,8 +92,7 @@ button[aria-pressed='true'] {
 .stage {
   position: relative;
   background: var(--grid-lines);
-  min-height: 510px;
-  height: clamp(520px, 70vh, 900px);
+  min-height: clamp(470px, 67vh, 900px);
   overflow: hidden;
   isolation: isolate;
   touch-action: none;
@@ -186,7 +185,7 @@ button[aria-pressed='true'] {
   top: 108%;
   left: 50%;
   transform: translateX(-50%);
-  font-size: var(--text-17);
+  font-size: calc(var(--text-17) * var(--label-scale, 1));
   font-weight: 600;
   white-space: nowrap;
   pointer-events: none;
@@ -369,9 +368,6 @@ label[hidden] {
   .title {
     margin: 12px 0;
   }
-  .station .alias {
-    font-size: var(--text-20);
-  }
 }
 @media (max-width: 560px) {
   aside {
@@ -410,9 +406,7 @@ label[hidden] {
     bottom: 8px;
     left: 8px;
   }
-  .station .alias {
-    font-size: var(--text-24);
-  }
+
   .station {
     width: 122px;
   }
@@ -427,9 +421,50 @@ label[hidden] {
     font-size: var(--text-11);
   }
 }
-.stage {
-  height: auto;
-  min-height: clamp(530px, 70vh, 900px);
+#wires rect,
+#wires text {
+  transform: scale(var(--label-scale, 1));
+}
+#trace:empty {
+  display: none;
+}
+@media (min-width: 901px) and (max-height: 820px) {
+  .title {
+    margin: 8px 0;
+  }
+  aside {
+    padding: 12px 16px;
+    gap: 8px;
+  }
+  aside section {
+    padding-top: 8px;
+    gap: 6px;
+  }
+  aside section:first-child {
+    border: 0;
+    padding-top: 0;
+  }
+  aside section:last-of-type {
+    grid-template-columns: 1fr 1fr;
+  }
+  aside section:last-of-type > :not(button) {
+    grid-column: 1/-1;
+  }
+  aside button {
+    padding: 6px;
+    font-size: var(--text-13);
+  }
+  aside input,
+  aside select {
+    margin-top: 2px;
+    padding: 5px;
+  }
+  #selection {
+    font-size: var(--text-18);
+  }
+  #msg {
+    min-height: 0;
+  }
 }
 .station.sel {
   background: transparent;
@@ -467,11 +502,8 @@ label[hidden] {
   main nav select {
     max-width: none;
   }
-  .station .alias {
-    font-size: var(--text-28);
-  }
   .station .rack b {
-    font-size: var(--text-16);
+    font-size: var(--text-36);
   }
 }
 @media (prefers-reduced-motion: reduce) {

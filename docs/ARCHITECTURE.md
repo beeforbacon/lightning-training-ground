@@ -60,7 +60,12 @@ Presentation and serving
   controller, and mutual exclusion between activities. It keeps Python in memory:
   restart it after Python changes (web files are re-read per request).
 - `site_assets.py`: the one list of web assets, used by the server and the static build.
-- `build_site.py`: the static recorded build.
+- `build_site.py`: the static recorded build. Local CSS and JS URLs get a content-derived
+  `?v=` key at build time so a cached stylesheet cannot mask changed graphics. Keep
+  intrinsic logo dimensions on each page even when the stylesheet is unavailable.
+- Playground places new nodes away from existing nodes and cable segments. Display
+  names are independent of internal link IDs. At fit zoom, the map compensates for
+  shrinking labels; use zoom controls for dense sketches.
 
 Entry points that create evidence (each runs only on disposable regtest nodes)
 - `check_stack.py`, `check_baseline.py`, `check_reliability.py`, `run_scenario.py`.

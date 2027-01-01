@@ -1657,6 +1657,8 @@ select,
 }
 .wordmark svg {
   width: 25px;
+  height: auto;
+  flex-shrink: 0;
   fill: var(--amber);
 }
 .console-head nav {

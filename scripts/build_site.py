@@ -49,8 +49,22 @@ def build(root=ROOT, output=None):
     }
     landing = (web / 'welcome.html').read_text().replace('index.html', 'sandbox.html')
     pages['index.html'] = pages['welcome.html'] = landing.replace('welcome.html', 'index.html')
+    # A newly published page must not reuse a previous build's cached CSS or JS.
+    versions = {
+        name: hashlib.sha256((output / name).read_bytes()).hexdigest()[:12]
+        for name in STATIC_FILES
+        if name.endswith(('.css', '.js'))
+    }
+
+    def version_asset(match):
+        name = match['name']
+        return f'{match[0]}?v={versions[name]}'
+
     for name, html in pages.items():
-        (output / name).write_text(static_page(html))
+        versioned = re.sub(
+            r'(?:href|src)="(?P<name>[\w./-]+\.(?:css|js))(?=")', version_asset, html
+        )
+        (output / name).write_text(static_page(versioned))
     (output / 'recordings').mkdir()
     for scenario in CATALOG:
         # Regenerate from validated source, not from an unchecked hand-edited bundle.

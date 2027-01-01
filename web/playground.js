@@ -86,6 +86,7 @@
   }
   function transform() {
     plane.style.transform = `translate(${panX}px,${panY}px) scale(${z})`;
+    plane.style.setProperty('--label-scale', Math.min(2.25, Math.max(1, 0.72 / z)));
     $('zoom').textContent = Math.round(z * 100) + '%';
   }
   function fit() {
@@ -389,16 +390,35 @@
     fit();
     say('Last edit undone.');
   };
+  // Look for space near the viewport center without hiding a cable or its cost.
+  function freePoint() {
+    const centerX = (stage.clientWidth / 2 - panX) / z;
+    const centerY = (stage.clientHeight / 2 - panY) / z;
+    const cables = edges.map((e) => [node(e.a), node(e.b)]);
+    for (let i = 0; i < 200; i++) {
+      const radius = 55 * Math.sqrt(i);
+      const x = centerX + radius * Math.cos(i * 2.4);
+      const y = centerY + radius * Math.sin(i * 2.4);
+      if (nodes.some((n) => Math.hypot(x - n.x, y - n.y) < 170)) continue;
+      const blocked = cables.some(([a, b]) => {
+        const dx = b.x - a.x,
+          dy = b.y - a.y;
+        const projection = ((x - a.x) * dx + (y - a.y) * dy) / (dx * dx + dy * dy || 1);
+        const t = Math.max(0, Math.min(1, projection));
+        return Math.hypot(x - a.x - t * dx, y - a.y - t * dy) < 115;
+      });
+      if (!blocked) return {x, y};
+    }
+    return {x: Math.max(centerX, ...nodes.map((n) => n.x)) + 200, y: centerY};
+  }
+
   $('add').onclick = () => {
     save();
     stopLink();
-    let x = (stage.clientWidth / 2 - panX) / z,
-      y = (stage.clientHeight / 2 - panY) / z;
-    while (nodes.some((n) => Math.hypot(x - n.x, y - n.y) < 155)) {
-      x += 120;
-      y -= 110;
-    }
-    sel = make('Node ' + (counter + 1), x, y);
+    const {x, y} = freePoint();
+    let number = nodes.length + 1;
+    while (nodes.some((n) => n.name === `Node ${number}`)) number++;
+    sel = make(`Node ${number}`, x, y);
     render();
     if (nodes.length === 2) $('end').value = sel;
     fit();

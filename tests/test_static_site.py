@@ -112,6 +112,20 @@ class StaticSite(unittest.TestCase):
         for path in sorted((ROOT / 'web').glob('*.html')):
             self.assertNotIn('data-static-build', html_flags(path), path.name)
 
+    def test_assets_follow_content_and_logo_is_bounded_without_css(self):
+        site = build(ROOT, Path(self.temporary.name) / 'dist')
+        for page in site.glob('*.html'):
+            html = page.read_text()
+            logo = re.search(r'<svg[^>]*viewBox="0 0 32 42"[^>]*>', html)
+            self.assertIsNotNone(logo, page.name)
+            for attr in ('width="25"', 'height="33"', 'fill="currentColor"'):
+                self.assertIn(attr, logo.group(), page.name)
+            assets = re.findall(r'(?:href|src)="([^"?]+\.(?:css|js))([^" ]*)"', html)
+            self.assertIn('style.css', dict(assets))
+            for name, query in assets:
+                digest = hashlib.sha256((site / name).read_bytes()).hexdigest()[:12]
+                self.assertEqual(query, '?v=' + digest, (page.name, name))
+
     def test_playground_is_reachable_and_separate_from_regtest(self):
         site = build(ROOT, Path(self.temporary.name) / 'dist')
         for page in site.glob('*.html'):
