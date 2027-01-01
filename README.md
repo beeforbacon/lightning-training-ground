@@ -56,6 +56,11 @@ local lab** (real disposable nodes, after [setup](docs/SETUP.md)).
 
 ## Quick start
 
+To start on Overview like the hosted demo, run `python3 scripts/serve_dashboard.py`
+and open `http://127.0.0.1:8765/welcome.html`. The local root `/` opens Failure Lab.
+In the static build, `index.html` opens Overview and `sandbox.html` opens Failure Lab.
+Recorded examples need no LND node.
+
 ```bash
 python3 scripts/serve_dashboard.py          # then open http://127.0.0.1:8765/
 python3 scripts/build_site.py               # static recorded-only build in dist/
