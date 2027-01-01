@@ -10,6 +10,20 @@ Independent educational project; not affiliated with or endorsed by Lightning La
 
 **Try the recorded demo (no install):** https://beeforbacon.github.io/lightning-training-ground/
 
+## Project update — January 1, 2027
+
+**Shipped:** The demo now versions its stylesheets and scripts to prevent stale files
+from hiding node graphics. The lightning bolt stays small even if styles fail to load.
+In [Playground](https://beeforbacon.github.io/lightning-training-ground/playground.html),
+new nodes avoid existing cables, names no longer skip numbers when you add links,
+and the map labels and laptop controls are easier to read.
+[View the fixes](https://github.com/beeforbacon/lightning-training-ground/commit/c0e8bdf4fe0170b681ee81554d691a3f1282eebf).
+
+**Planned, not built:** The [Playground roadmap](docs/CURRICULUM.md#playground-development-plan)
+proposes local regtest nodes, a per-node `lncli` console, channel and fee controls,
+and a map that reflects verified payments. Today’s Playground is still a browser-only
+sketch. It does not run nodes, execute commands or send payments.
+
 ## What it is
 
 Learners explore how Lightning nodes behave by changing things and watching the

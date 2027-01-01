@@ -173,6 +173,8 @@ The only place status is tracked in this document.
 
 ## Build order
 
+See the separate [Playground development plan](#playground-development-plan) for free-form local practice.
+
 1. Agree the learning map, lesson contract and a bounded first foundations lesson, without broadly rebuilding the site to express the plan.
 2. Build one complete universal-concept loop on real LND regtest: visual state, meaningful controls, consequences and reset (F1/C1).
 3. Observe a prospective operator using it; improve the interaction before copying the pattern into the remaining foundations lessons (Stages 1–3).
@@ -183,6 +185,27 @@ The only place status is tracked in this document.
 There is no calendar promise and no need to build the whole curriculum before releasing a useful, honestly scoped subset. The first release's lesson subset must be agreed; do not advertise complete operator readiness from three scenarios.
 
 **Teaching review:** observe whether a learner can explain what changed, find the next useful action and apply the idea in a related situation. Record the actual sample size and points of confusion. Do not infer teaching effectiveness from an animation, a quiz score or the author's familiarity; passing software tests does not show that a lesson teaches well.
+
+### Playground development plan
+
+**Planning only — no implementation approved.** This is a parallel practice track for OT-11, not a prerequisite for the guided lessons. A learner should be able to build a disposable network, select a node, inspect it visually or by typing `lncli`, change one condition and verify the result from both ends.
+
+**Boundary:** Keep the existing [browser sketch](../CONTRIBUTING.md#playground) usable offline and on GitHub Pages. Its undirected links and cost points are illustrations, never evidence of channels, liquidity or LND fees. Real execution would require an explicit **Start local regtest** action on the learner’s machine. Show a deployment preview and validate it before starting anything. Never deploy on page load, import, selection or refresh. Reuse the existing pinned toolchain and [design guide](LESSON_DESIGN.md#command-center-design-guide-for-contributors-and-agents).
+
+| Checkpoint | Scope | Evidence required before acceptance |
+| --- | --- | --- |
+| P1 · Local lifecycle | Start with a prepared Alice–Router–Bob network. One owned session shared exclusively with the other labs. Specify resource limits, idle timeout, stop and reset. | Fresh start → refresh → stop → restart. Verify pin and network checks, isolation, released ports and owned-process cleanup, including partial startup failure. Block restart if cleanup is uncertain. |
+| P2 · Node inspector | Select a node to see identity, sync, wallet, peers, active/pending channels and last observation. Separate that node’s view from lab-wide information. | Compare each panel with its node’s actual results. Switching nodes during a request must not relabel late results. Show stale/unavailable data explicitly. |
+| P3 · Read-only console | Select node → Terminal → type a supported command. First candidates: `lncli getinfo`, `walletbalance`, `listpeers`, `listchannels`, `pendingchannels`, `feereport`. Offer help, completion and sanitized session history. | Verify supported forms against pinned `lncli`. Compare output with inspector and direct lab observations. Reject unsupported input before execution. No writes or automatic retries of mutations. |
+| P4 · Network builder | Turn a bounded sketch into a deployment plan. Add named nodes, connect peers, fund wallets, mine blocks, open and cooperatively close channels. Specify capacity and initial allocation separately from connectivity. | Build two distinct topologies from scratch. Confirm funding, pending → active, disconnect vs close, balance accounting and teardown. Reject out-of-bounds plans without starting nodes. |
+| P5 · Routing and payments | Configure directional base fees and ppm, create lab invoices and pay between owned nodes. Expose mutations through controls first; enable individual typed equivalents only after separate review. | Verify the intended direction and policy propagation. Compare actual route, amount and fee with sender history and receiver settlement. Include a failure and ambiguous timeout; never resend to resolve uncertainty. |
+| P6 · Linked map and console | Both input methods use the same validated action and refresh path. Show command previews, actual results and changed fields. Keep drag, pan and zoom visual only. | Compare equivalent actions from both interfaces on fresh runs. Only animate observed changes and confirmed routes; no invented failing hop. Check reduced motion, keyboard, narrow screens and rapid node switching. |
+
+**Console contract:** A command-shaped input, never an OS shell or unrestricted `lncli` passthrough. The server binds the pinned binary, session, node, regtest network and credentials. Accept only explicitly supported verbs, flags and typed values. No user-supplied endpoints, paths, credentials, external peers or wallets. Keep execution loopback-only, with request protections, bounded output and redaction. Require explicit target, impact preview, confirmation and duplicate protection for mutations. No secrets in browser history, screenshots, logs or exports.
+
+**Later, not in P1–P6:** individual node restarts and fault drills, larger network limits, shareable topology recipes without wallets or credentials, and a recorded console tutorial. No hosted execution or real funds.
+
+**Decision gate:** Before P1, agree the resource budget, cleanup policy and first topology. Before P3, approve the command list and rejection tests. Before each write capability, approve its safety and verification criteria. Each checkpoint needs its own scope agreement, [process checks](PROCESS.md) and explicit maintainer acceptance. No implementation is implied by this plan.
 
 ## Delivery history: Steps 1–8
 
